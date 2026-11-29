@@ -758,7 +758,7 @@ footer{border-top:1px solid var(--rule);padding:2rem;max-width:1060px;margin:0 a
       </div>
 
       <!-- Rakenteilla oleva kapasiteetti -->
-      <div class="struct-panel">
+      <div class="struct-panel" data-paivitetty="2026-08-31" data-max-ika="120">
         <div class="struct-panel-title">Rakenteilla/suunnitteilla oleva kapasiteetti (kontekstitieto — ei EPP:ssä)</div>
         <div style="font-family:var(--mono);font-size:.6rem;color:var(--muted);line-height:1.6;">
           <strong>Tuulivoima</strong> (Suomen uusiutuvat ry): asennettu ~9 430 MW (loppu 2025) · rakenteilla 2026 ~100 MW · vireillä 2027 ~250 MW · suunnitteilla julkaistu &gt;100 GW (varhaisen vaiheen hankkeita, suurin osa ei toteudu — vrt. §13: datakeskusten liittymissopimukset &gt;5 GW, uusiutuvaa liitetty 510 MW 1–6/2026). Rakentaminen hiipumassa — Suomen uusiutuvat ry:n oma arvio.<br><br>
@@ -904,7 +904,7 @@ footer{border-top:1px solid var(--rule);padding:2rem;max-width:1060px;margin:0 a
   <div style="margin-top:.8rem"><button class="btn" onclick="loadBESS()">&#9654;&nbsp; Hae akkudata</button></div>
 </div>
 
-  <div class="v4-section" id="s13">
+  <div class="v4-section" id="s13" data-paivitetty="2026-11-29" data-max-ika="100">
   <div class="shdr"><span class="snum">&sect; 13</span><span class="stit">Institutionaalinen taso — SM-015 Omistusrakennemonitori</span></div>
   <p class="snote">WEM mittaa fyysisen tason (EPP, CHP-paine, DC-kuorma). §13 täydentää tätä institutionaalisella tasolla: kuka omistaa järjestelmän osat, miten investoidaan, miten silmukka kiihtyy. Päivitetään kvartaaleittain. <a href="/tools/sm015-ownership-monitor.html" style="color:#8b2500">Täysi monitori →</a></p>
 
@@ -4524,7 +4524,7 @@ setInterval(init, 30 * 60 * 1000);
 
 // ── Version & build stamp ─────────────────────────────────────────────────────
 const WEM_VERSION = '2.16.5';
-const WEM_BUILD   = '2026-11-29c'; // päivitä aina kun teet muutoksia
+const WEM_BUILD   = '2026-11-29d'; // päivitä aina kun teet muutoksia
 // HUOM (2026-07-08): WEM_VERSION oli aiemmin kiinteasti '2.7.2' vaikka
 // changelog listasi jo muutoksia versioihin 2.7.3-2.7.5 asti, ja nama
 // ominaisuudet (persistenssipreemio, DS 188 Loviisa-korjaus, NTC-korjaus)
@@ -5618,5 +5618,35 @@ async function loadBESS(){
 
 
 
+<script>
+// Vanhenemisvaroitus (2026-11-29): käsin päivitettävät osiot kantavat
+// data-paivitetty="VVVV-KK-PP" ja data-max-ika="vrk". Ikä näytetään aina;
+// rajan ylittyessä punainen huomautus. Syy: §13 jäi Q2/2026:een ilman
+// että kukaan huomasi (Q3-päivitys puuttui), ja 250 GW kulki vuoden 2023
+// lähteestä ajantasaisena lukuna.
+(function(){
+  function merkitse(){
+    document.querySelectorAll('[data-paivitetty]').forEach(function(el){
+      if (el.querySelector(':scope > .stale-note')) return;
+      var d = new Date(el.getAttribute('data-paivitetty') + 'T00:00:00');
+      var max = parseInt(el.getAttribute('data-max-ika') || '100', 10);
+      var ika = Math.floor((Date.now() - d.getTime()) / 864e5);
+      if (isNaN(ika)) return;
+      var pvm = d.toLocaleDateString('fi-FI');
+      var b = document.createElement('div');
+      b.className = 'stale-note';
+      var myoh = ika > max;
+      b.style.cssText = 'font-family:"DM Mono",monospace;font-size:.62rem;margin:.3rem 0 .5rem;padding:.25rem .5rem;' +
+        (myoh ? 'background:#fbeaea;border-left:3px solid #b00020;color:#7a0015' : 'color:#777');
+      b.textContent = myoh
+        ? 'PÄIVITYS MYÖHÄSSÄ: viimeksi päivitetty ' + pvm + ', ' + ika + ' vrk sitten (raja ' + max + ' vrk). Luvut voivat olla vanhentuneita.'
+        : 'Käsin päivitetty ' + pvm + ' (' + ika + ' vrk sitten, raja ' + max + ' vrk).';
+      el.insertBefore(b, el.firstChild);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', merkitse);
+  else merkitse();
+})();
+</script>
 </body>
 </html>

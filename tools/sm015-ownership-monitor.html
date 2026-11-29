@@ -108,7 +108,7 @@ WEM-täydennys — fyysinen taso: <a href="/tools/ACI-INSTRUMENT-v2.html" style=
 <div style="font-family:'DM Mono',monospace;font-size:.68rem;margin-bottom:.8rem">
   <a href="/papers/sm015-monitor-methodology.html" style="color:#8b2500">→ Metodologia: laskentaperiaatteet · B→C-siirtymäsäännöt · päivitysprotokolla</a>
 </div>
-<div class="update-note">
+<div class="update-note" data-paivitetty="2026-11-29" data-max-ika="100">
   <strong>Päivitys Q4/2026 (29.11.2026)</strong> · Manuaalinen · Seuraava päivitys: helmikuu 2027<br>
   <strong>Q3/2026-päivitys jäi tekemättä.</strong> Aikasarjassa on siis kaksi pistettä (Q2 ja Q4), ei kolmea. Muuttuneet luvut ja niiden lähteet ovat alla; luvut, joita ei laskettu uudelleen, on merkitty.<br>
   Lähteet: Energiavirasto · Fingrid · Kauppalehti · Kuntaliitto · julkiset vuosikertomukset
@@ -331,5 +331,35 @@ WEM-täydennys — fyysinen taso: <a href="/tools/ACI-INSTRUMENT-v2.html" style=
   <a href="/supplements/ACI_DA-001_v1_1.html">DA-001 — Diagnostiikka</a>
 </div>
 
+<script>
+// Vanhenemisvaroitus (2026-11-29): käsin päivitettävät osiot kantavat
+// data-paivitetty="VVVV-KK-PP" ja data-max-ika="vrk". Ikä näytetään aina;
+// rajan ylittyessä punainen huomautus. Syy: §13 jäi Q2/2026:een ilman
+// että kukaan huomasi (Q3-päivitys puuttui), ja 250 GW kulki vuoden 2023
+// lähteestä ajantasaisena lukuna.
+(function(){
+  function merkitse(){
+    document.querySelectorAll('[data-paivitetty]').forEach(function(el){
+      if (el.querySelector(':scope > .stale-note')) return;
+      var d = new Date(el.getAttribute('data-paivitetty') + 'T00:00:00');
+      var max = parseInt(el.getAttribute('data-max-ika') || '100', 10);
+      var ika = Math.floor((Date.now() - d.getTime()) / 864e5);
+      if (isNaN(ika)) return;
+      var pvm = d.toLocaleDateString('fi-FI');
+      var b = document.createElement('div');
+      b.className = 'stale-note';
+      var myoh = ika > max;
+      b.style.cssText = 'font-family:"DM Mono",monospace;font-size:.62rem;margin:.3rem 0 .5rem;padding:.25rem .5rem;' +
+        (myoh ? 'background:#fbeaea;border-left:3px solid #b00020;color:#7a0015' : 'color:#777');
+      b.textContent = myoh
+        ? 'PÄIVITYS MYÖHÄSSÄ: viimeksi päivitetty ' + pvm + ', ' + ika + ' vrk sitten (raja ' + max + ' vrk). Luvut voivat olla vanhentuneita.'
+        : 'Käsin päivitetty ' + pvm + ' (' + ika + ' vrk sitten, raja ' + max + ' vrk).';
+      el.insertBefore(b, el.firstChild);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', merkitse);
+  else merkitse();
+})();
+</script>
 </body>
 </html>
