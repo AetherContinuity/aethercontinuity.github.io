@@ -3514,7 +3514,14 @@ async function init() {
   // layerErrors-taulukon (esim. ydinvoimakerroksen fallback-kaytto) nakymattomiin.
   // Korjattu: ei ylikirjoiteta jos kerroskohtaisia virheita on.
   if (rawData.length >= 48) {
-    const isReal = rawData.some(d => d.c > 5000 && d.c < 16000 && d.p > 3000);
+    // KORJATTU 2026-11-29 (2.16.5): synteettinen varadata (kulutus ~9 200 MW)
+    // läpäisi tämän tarkistuksen, joten Fingrid-haun epäonnistuessa demo-data
+    // nimettiin "Live (puskuri)" -dataksi ja virheet pyyhittiin statuksesta.
+    // 29.11.2026 sivu näytti −28…−39 °C pakkasia (synteettinen kausiaalto),
+    // vaikka etelässä oli plussaa. Synteettinen rivi merkitään nyt
+    // synthetic: true, eikä sitä koskaan nimetä liveksi.
+    const isReal = !rawData.some(d => d.synthetic) &&
+      rawData.some(d => d.c > 5000 && d.c < 16000 && d.p > 3000);
     const sDot = document.getElementById('sDot');
     if (isReal && sDot && sDot.className.includes('demo') && !layerErrors.length) {
       setStatus('live', [
@@ -3642,7 +3649,7 @@ function generateSynthetic(hours = 168) {
     const hyd = Math.max(400, targetP - nuc - wnd - chp);
     const p = nuc + hyd + wnd + chp;
 
-    out.push({ time: t, c, p, gap: c - p, nuc, hyd, wnd, chp, temp, tempHki, tempKuo, tempRov });
+    out.push({ time: t, c, p, gap: c - p, nuc, hyd, wnd, chp, temp, tempHki, tempKuo, tempRov, synthetic: true });
   }
   return out;
 }
@@ -4515,8 +4522,8 @@ window.addEventListener('resize', () => {
 setInterval(init, 30 * 60 * 1000);
 
 // ── Version & build stamp ─────────────────────────────────────────────────────
-const WEM_VERSION = '2.16.4';
-const WEM_BUILD   = '2026-10-18a'; // päivitä aina kun teet muutoksia
+const WEM_VERSION = '2.16.5';
+const WEM_BUILD   = '2026-11-29a'; // päivitä aina kun teet muutoksia
 // HUOM (2026-07-08): WEM_VERSION oli aiemmin kiinteasti '2.7.2' vaikka
 // changelog listasi jo muutoksia versioihin 2.7.3-2.7.5 asti, ja nama
 // ominaisuudet (persistenssipreemio, DS 188 Loviisa-korjaus, NTC-korjaus)
