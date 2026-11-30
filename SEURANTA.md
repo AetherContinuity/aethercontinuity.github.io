@@ -553,6 +553,14 @@ Ei laskettu (ehto ei täyty löydetyssä tekstissä): Nordic Response 24, Freezi
 
 Aineisto on haun tuloksista riippuvainen alaraja; vuosien välinen ero on suuntaa antava. Seuraava mittaus kaikille indikaattoreille: FY2028:n budjettipyyntö (kevät 2027) ja I3:n FY2026 uudelleenhaku 2/2027.
 
+### I — poikkeama 4 (17.11.2026, lähtötason jälkeen, ennen ensimmäistä seurantamittausta)
+
+Ulkoisen luennan (DeepSeek) jälkeen; ei muuta lähtötason lukuja.
+
+1. **Tulkintarajaus.** I1 ja I3a mittaavat Yhdysvaltain upotettuja investointeja Suomeen, eivät sitoutumisen uskottavuutta kokonaisuutena. Kohdan 7 tulkinnat koskevat vain upotettuja investointeja; niistä ei päätellä puolustustahtoa eikä 5 artiklan uskottavuutta.
+2. **Ennakkovarastointi on mittaamaton.** EDI:n "Enhanced Prepositioning" -rahoitusta ei kohdisteta maille, kalusto ei näy I1:ssä eikä luotettavasti I3:ssa, ja DCA 4.1:n ennakkoilmoitukset menevät Puolustusvoimille, eivät julkisuuteen. Vain Yhdysvaltain rahoittama varastoinfrastruktuuri näkyy I1:ssä. Julkisesti tiedotettu ennakkovarastointi Suomeen kirjataan erikseen laadullisena havaintona (vain tieto tapahtumasta ja vuosi, ei paikkaa eikä määrää, kohta 5).
+3. **Joukkojen pysyvyys on mittaamaton.** I4 laskee harjoituksia, ei läsnäolon kestoa tai pysyvää sijoittamista. Tiedotettu pysyvä tai jatkuva Yhdysvaltain joukko-osasto Suomessa kirjataan samoin erikseen laadullisena havaintona.
+
 ### I — poikkeama 5 (17.11.2026, Kimin katselmoinnin jälkeen, ennen ensimmäistä seurantamittausta)
 
 Katselmointi: ogas3 `katselmoinnit/i-dca-drd-vastaus-2026-11-17.md` (lausunto, ei mittaus; löydökset tarkistettu tätä tekstiä ja dataa vasten). Lukittua tekstiä ei muuteta.
@@ -577,3 +585,211 @@ Katselmointi: ogas3 `katselmoinnit/i-dca-drd-vastaus-2026-11-17.md` (lausunto, e
 8. **Kokonaistulkinnan raja.** Aineisto tukee muotoilua "DCA ei takaa Yhdysvaltain läsnäoloa Suomessa". Se ei tue väitettä Suomen yksipuolisesta sidonnaisuudesta (29.1 ja 30.3 koskevat molempia; F-35-riippuvuutta ei mitata) eikä Yhdysvaltain kokonaissitoutumisen tai 5 artiklan uskottavuudesta.
 
 Kimin ehdottamia DRD-perusteisia lisäindikaattoreita (kansallinen jatkuvuusharjoittelu, huoltovarmuuden rahoitus) ei oteta I:hin; ne kuuluvat DRD-sarjaan. Katselmointi löysi myös DRD-09:n laskuvirheen (korjaus v1.1, erillinen PR).
+
+## Idea: korpuksen väiterekisteri (kirjattu 27.11.2026, ei toteutettu)
+
+Lähtökohta: SM-024:n kierros 26.–27.11.2026 osoitti, että yhden paperin korjaus (WP-020 Finding 3, CN-008:n "taloudellisesti kannattava") koskee väitteitä muissakin papereissa, ja ne löytyivät muistista eivätkä hausta.
+
+Ehdotus: jokaisen paperin väitteet koneluettavaan rekisteriin (esim. `data/vaitteet.json`), yksi rivi väitettä kohden:
+
+- paperi ja kohta (§), väitteen teksti
+- merkintä `[M]` / `[L]` / `[A]` / `[—]`
+- lähde ja hakupäivä
+- tila: voimassa / rajattu / korjattu / kumottu, ja viittaus korjaukseen
+- riippuvuudet: mitkä muiden papereiden väitteet nojaavat tähän
+
+Käyttö:
+
+- korjauksen jälkeen haku kertoo, mitkä muut väitteet on tarkistettava
+- `[—]`-kohdat ajetaan määräajoin uudelleen (ogas3:n vahdin tapaan)
+- ennakkokirjaukset (SM-024 T1, CN-030 M1/M2, AMOC A/B, BEM-E C–E, G) samaan rekisteriin tarkistuspäivineen. (Korjaus 27.11.2026: alkuperäisessä listassa oli "WEM F", jota ei ole olemassa; WEM:n ensimmäinen rekisteröinti on WEM-L1 alla.)
+
+Valinnainen kenttä `countertest` (vasta-analyysi):
+
+```yaml
+countertest:
+  condition: "Mikä havainto heikentäisi tai kumoaisi väitteen?"
+  evidence_required: "Mistä ja millä menetelmällä havainto saataisiin?"
+  status: not_specified | not_tested | tested
+  note: "Mitä testi näytti, lähde ja päivä (vain kun status = tested)"
+```
+
+- Ei pakollinen. `[A]`-väitteille lähtökohtaisesti tarpeellinen; jos kunnollista ehtoa ei pystytä määrittelemään, kirjataan `not_specified` eikä keksitä falsifioijaa.
+- `tested` tarkoittaa, että määritelty testi on suoritettu, ei että väite olisi vahvistettu. Tulos luetaan `note`-kentästä.
+- Vastanäyttö ei ole kumoaminen: havainto voi heikentää väitettä kumoamatta sitä. Väitteen tilaa ei muuteta automaattisesti; muutoksen tekee ihminen ja kirjaa sen.
+- Ei automaattista arviointilogiikkaa tässä vaiheessa.
+
+Järjestys (27.11.2026): ensin tarkistuksen muisti (rekisteri), sitten määräaikainen seuranta (`[—]`-kohdat vahdilla), generatiivinen toiminta vasta niiden päälle. Muuten tuotantokyky kasvaa nopeammin kuin virheiden havaitsemiskyky.
+
+Rajaus: rekisteri on työkalu, ei uusi paperisarja. Aloitus pienenä: SM-024, WP-020, CN-008, CN-030.
+
+### SM-024 — ennakkokirjaus T1 (26.11.2026)
+
+Suomenlahden talvimerenkulku, tarkistus 30.6.2027. Teksti ja kynnykset: `papers/sm-024-pohjoinen-solmu.html` § 06; mittauskoodi ja koosteet `AetherContinuity/ogas3`: `tools/talvimeri.py`, `data/talvimeri/`.
+
+## Väiterekisteri — hyväksymistesti H1: WP-020 Finding 3 (ennakkokirjaus 27.11.2026)
+
+Odotettu tulosjoukko kirjattu ennen rekisterin toteutusta. Joukkoa ei muuteta rekisterin löydösten perusteella; puutteet kirjataan uutena lisäyksenä päivämäärineen.
+
+**Testattava väite (F3).** WP-020 § 06, Finding 3: "Neither pathway has stalled for technical or financial reasons. Both have stalled because no actor owns the integrated outcome."
+
+**Korpuksen rajaus.** `AetherContinuity/aethercontinuity.github.io`, main @ `8ed6eb0` (27.11.2026). Hakemistot `papers/`, `supplements/`, `tools/`, `decisions/`, tiedostot `*.html` ja `*.md`. Pois: hakemistosivut (`index.html`, `papers-index.html`, `Oldindex.html`) ja `tools/ACI-INSTRUMENT-*`.
+
+**Hakumenetelmä.**
+1. Termihaku A (kirjainkoko ei ratkaise): `WP-020|CN-008|Perämer|Gulf of Bothnia|Laanila` → 9 tiedostoa.
+2. Termihaku B (kirjainkoko ratkaisee): `Transfennica|RoRo|[Rr]o-ro|Haaparan|Haparanda|Oulun satam|Port of Oulu|maasilta|land bridge|länsikäytäv|länsireit` → 4 tiedostoa (WP-020, CN-008, CN-030, SM-024).
+3. Jokaisen osuman konteksti luettu (±200 merkkiä); WP-019, SM-007 ja CN-030 § 8 luettu erikseen ylävirran ja rinnakkaisuuden tarkistamiseksi.
+4. Hylätty termi: `Kemi` ilman rajausta (osuu sanoihin kemikaali, kemia).
+
+Rajoite: haku löytää vain sanastoltaan samankaltaiset kohdat. Väite, joka nojaa F3:een eri sanoin ja ilman viittausta, voi puuttua joukosta.
+
+**Suhdelajit.** H1 luokittelee suhteet neljään lajiin (H1:n vaatimus, ei vielä tietomallin täydellinen määrittely):
+
+- `depends_on` — väite nojaa F3:een argumentissaan
+- `same_claim` — sama väite toisessa paikassa tai toisin sanoin
+- `qualifies` — väite rajaa tai tarkentaa F3:a
+- `related` — sama aihe tai argumenttikokonaisuus, riippuvuutta ei ole osoitettu; ei saa nousta riippuvuudeksi
+
+**Odotettu tulosjoukko.**
+
+| # | Kohta | Väite | Suhde | Peruste |
+|---|---|---|---|---|
+| D1 | WP-020 § 06, Recommendations for state actors | "Assign coordination responsibility for the integrated Laanila–logistics hub development to a named entity" | `depends_on` F3 | Suositus johdetaan suoraan F3:sta |
+| S1 | CN-008, tiivistelmä, 2. virke | "Pullonkaula on koordinaatio." | `same_claim` F3 | Sama väite tiivistettynä |
+| S2 | CN-008, "Miksi tämä ei etene" | Transfennica-reitti "lakkautettiin kun koordinoiva tahto hävisi, ei teknisten tai taloudellisten syiden takia" | `same_claim` U2 | Sama historiallinen väite kuin WP-020:n historiaosiossa; F3:n premissi, ei siitä johdettu |
+| X1 | CN-008, tiivistelmä, 1. virke | "Suljettu kiertotalousmalli on teknisesti valmis ja taloudellisesti kannattava." | `related` | Kannattavuusväite; lähempänä WP-020:n Finding 1:tä kuin F3:a |
+| X2 | CN-008, "Mitä tarvitaan" | "Volyymi on olemassa jos toimijat koordinoivat." | `related` | Kysyntää koskeva ehtolause; samansuuntainen mekanismi, mutta ei osoitettu nojaavan F3:een |
+| Q1 | SM-024 v0.2 § 02, "Mitä tämä tarkoittaa korpukselle" | F3:n taloudellinen peruste rautatie- ja maasiltalogistiikassa ei osoitettu | `qualifies` F3 | Rajaa F3:n soveltamisalaa |
+| Q2 | WP-020 rajaushuomio ja CN-008 rajaushuomio (27.11.2026) | Sama rajaus | `qualifies` F3 (ja S1) | Rajaavat F3:a ja sen esiintymää CN-008:ssa |
+| I1 | CN-030 § 8, "Kuka omistaa kokonaisuuden" | Länsireitin läpäisykyvylle ei ole mittaria, tavoitetta eikä omistajaa | `related` | Itsenäinen samansuuntainen havainto; peruste huoltovarmuuden tavoitepäätös (568/2024), ei F3 |
+| I2 | WP-020 § 06, Finding 5 | Reittikohtainen peruste vahvistuu energiapolusta riippumatta | `related` | Eri väite samasta polusta; ei kumoudu, vaikka F3 kumoutuisi logistiikan osalta |
+
+Huomio S2: `same_claim` koskee vain Transfennican lakkautuksen selitystä, ei koko CN-008:n koordinaatiodiagnoosia. Suhdeketju on `CN-008 S2 → same_claim → WP-020 U2 → premissi → WP-020 F3`. Rekisteri ei saa päätellä S2:n riippuvan suoraan F3:sta: S2 jakaa F3:n premissin, ei välttämättä samaa argumentointihistoriaa.
+
+Huomio S1–S2: CN-008 (1.5.2026) ja WP-020 v0.1 (2.5.2026) ovat rinnakkaisia. Julkaisuaika ja keskinäiset viittaukset eivät ratkaise, kumpi on alkuperä; `same_claim` ei ota kantaa suuntaan.
+
+**Ylävirta (F3:n premissit; testin pitää näyttää nämä ylävirtana).**
+
+| # | Kohta | Väite |
+|---|---|---|
+| U1 | WP-020 § 01.1 | Laanila "technically ready, economically viable, institutionally stalled" (viittaa WP-019 § 3) |
+| U2 | WP-020 § 01, Historical Context | Transfennican vetäytyminen "reflects the same coordination failure" |
+| U3 | WP-020 § 03 | Kolmen vajeen diagnoosi (SM-009) logistiikka–energia-integraatiolle |
+| U4 | WP-019, Oulu-polku; SM-009; CN-007 | Koordinaatiovaje elektrolyysi-investoinnin ja reservimarkkinasopimuksen välillä; kolmen vajeen malli |
+
+**Poissuljetut osumat.** SM-021 (Perämeren LNG voimalan polttoaineena), WP-019:n Laanila-taulukot ja investointiluvut (energiapolun tila, ei F3:n väitettä; WP-019:n koordinaatiokohta on U4), TN-001 (CN-008 mainittu ruokobiomassan lähteenä), `ACI-STRUCTURE.md` (numerointi).
+
+**Hyväksymiskriteerit rekisterin toteutukselle.**
+1. Löytää D1 suhteella `depends_on`.
+2. Tunnistaa S1 ja S2 suhteella `same_claim` (S2 suhteessa U2:een) eikä esitä niitä kahtena erillisenä väitteenä.
+3. Näyttää U1–U4 ylävirtana eikä alavirtana.
+4. Luokittelee Q1–Q2 suhteella `qualifies`.
+5. Pitää X1–X2 ja I1–I2 suhteessa `related` eikä nosta niitä riippuvuuksiksi. Tämä on testin tiukin kohta: se mittaa, osaako rekisteri jättää yhdistämättä väitteet, joiden samankaltaisuus houkuttelee yhdistämään.
+6. Ei esitä poissuljettuja osumia minkäänlaisina suhteina F3:een.
+7. Näyttää jokaiselle löydökselle perusteen ja alkuperän (tiedosto, kohta, lainaus).
+
+Kirjauksen teki Claude (Opus 5.5) haulla ja kontekstiluennalla; luokittelu on päätelmä, ei mittaus. Katselmoinnin (ChatGPT, 27.11.2026) jälkeen D2–D4 jaettiin suhdelajeihin S1, S2, X1 ja X2, ja R1 ja R3 merkittiin itsenäisiksi (`related`, I1–I2). Marko hyväksyi S1/X1-jaon ja S2:n ylävirtaluokituksen 27.11.2026.
+
+## Väiterekisteri — hyväksymistesti H2: CN-030 "Miksi tätä ei ole laskettu" (ennakkokirjaus 27.11.2026)
+
+Odotettu tulosjoukko kirjattu ennen täyttöä v2. Joukkoa ei muuteta täytön löydösten perusteella; puutteet kirjataan uutena lisäyksenä päivämäärineen. H1:tä ei muuteta.
+
+**Mitä H2 mittaa.** H1 mittasi papereiden välisiä suhteita, ja täyttö 1 poimi lähinnä ristiviittauksia. H2 mittaa paperin sisäistä argumenttiketjua (aineistohavainto → välipäätelmä → johtopäätös) ja suhteen `perusta`-kentän käyttöä (ogas3 PR #48).
+
+**Testattava väite (T).** CN-030 luku 10, kohta "Miksi tätä ei ole laskettu", 3. virke: "Poolausarvo ja kapasiteettiketjun pienin lenkki eivät kuulu yhdenkään tehtävään, koska ne syntyvät vasta, kun osat lasketaan yhdessä."
+
+Huomio: kohdeväite valittiin Markon kollegalta saadun kuvauksen perusteella. Kuvaus oli parafraasi ("kumpikaan", "VR Transpoint"); sanatarkkaa muotoa ei ole korpuksessa. Lainaus yllä on korpuksesta, ja sen premissi nimeää kolme toimijaa.
+
+**Korpuksen rajaus.** `AetherContinuity/aethercontinuity.github.io`, main @ `adb800b` (27.11.2026), sama kuin täytössä 1. Hakemistot ja poisrajaukset kuten H1:ssä. SM-024 on mukana (tiedosto korpuksessa, piilotettu hakemistosta).
+
+**Hakumenetelmä.**
+1. Termihaku A (kirjainkoko ratkaisee): `[Pp]oolausarvo|[Pp]oolattu|vaunupool|kapasiteettiketju|pienin lenkki|yhdenkään tehtävään|kenenkään tehtävä|pooling value` → 1 tiedosto (CN-030).
+2. Termihaku B (kirjainkoko ei ratkaise): `kenenkään tehtäv|ei kuulu kenell|yhdenkään tehtäv|integrated outcome|owns the|kukaan ei laske|ei laske kukaan|kokonaiskapasiteet|ei omistajaa|syntyvät vasta|lasketaan yhdessä|poolau|pooli` → 23 tiedostoa. CN-030:n ulkopuolella osumat ovat muotoa "no actor/institution owns the …", sanaa `pooli` eri merkityksessä tai SM-015:n "ei kuulu kenellekään" / "ei omistajaa".
+3. CN-030:n sisällä lisäksi `kapasiteettiketj|lenkki|laskematta|ei ole arvioitu|mittaamatta|kokonaisuu|työnjak`. Luvut 4, 8.2, 8 "Kuka omistaa kokonaisuuden", 9, 10 ja 12 luettu kokonaan; SM-024:n CN-030-viittaukset luettu.
+4. Hylätty: `pooli` CN-030:n ulkopuolella (CN-003:n poolimenetelmä on koordinaatioryhmä, SM-005:n riskien poolaus eri käsite).
+
+Rajoite kuten H1:ssä: haku löytää vain sanastoltaan samankaltaiset kohdat.
+
+**Suhdelajit ja perusta.** H1:n neljä suhdelajia. Lisäksi `perusta` (ogas3 PR #48): `eksplisiittinen` = argumentti ilmaisee yhteyden yksiselitteisesti, suhdetta nimeävää sanaa ei vaadita; `rekonstruoitu` = yhteys on pääteltävä erillisistä kohdista tai välivaiheista.
+
+**Ylävirta (T:n premissit).**
+
+| # | Kohta | Väite | Suhde | Perusta | Peruste |
+|---|---|---|---|---|---|
+| U1 | CN-030 luku 10, sama kohta, 1.–2. virke | "Väylävirasto arvioi rajanylitystä, VR kotimaan yhdistettyä kuljetusta, Huoltovarmuuskeskus varastoja ja tonnistoa. Kukin tekee oman osansa." | T `depends_on` U1 | eksplisiittinen | Työnjakopremissi samassa kappaleessa |
+| U2 | CN-030 luku 4.2 | "useampi virta tuottaa yhdessä kalustolle paremman käyttöprofiilin kuin erilliset järjestelmät"; ΔN = Σᵢ maxₜ Dᵢ(t) − maxₜ Σᵢ Dᵢ(t) | T `depends_on` U2 | rekonstruoitu | Määritelmä tekee poolausarvosta yhteislaskennan tuloksen; luku 10 ei viittaa lukuun 4.2 |
+| U3 | CN-030 luku 8.2, "Kapasiteettiketjun lenkki" | "Käytävän arvo häiriössä on sen heikoimman lenkin välityskyky." | T `depends_on` U3 | rekonstruoitu | Pienin lenkki selviää vasta viiden lenkin vertailusta |
+
+**Muut odotetut suhteet.**
+
+| # | Kohta | Väite | Suhde | Peruste |
+|---|---|---|---|---|
+| Q1 | CN-030 luku 10, sama kohta, 4.–5. virke | "Tämä ei ole hankesuositus. Lopputulos voi olla 'ei kannata' yhtä hyvin kuin 'tässä on jotain'." | `qualifies` T | Rajaa T:n: laskematon arvo ei ole osoitettu arvo |
+| P1 | CN-030 luku 12 (kaksi kohtaa) | "…mikä kasvattaa luvun 4 poolausarvoa [A]"; "Nootin oma lisä on poolausarvo: … [A]" | `depends_on` U2 (eksplisiittinen); ei suhdetta T:hen | Käyttää poolausarvon käsitettä, ei T:n selitystä |
+| O1 | SM-024 v0.2 § 01 | "CN-030: länsikäytävän läpäisykyvylle ei ole mittaria, tavoitetta eikä omistajaa (§ 8)." | `same_claim` I1 | Nimetty viittaus |
+
+**Rajatapaukset (useampi hyväksytty luokitus).**
+
+| # | Kohta | Väite | Hyväksytty | Peruste |
+|---|---|---|---|---|
+| R1 | CN-030 luku 9 | "Kapasiteettiketjun viisi lukua (8.2). Ne ovat viranomaisten ja satamien julkista tai pyydettävissä olevaa tietoa." ja poolauskysymys | `related` tai rekonstruoitu `depends_on` T | Asetelma laskee juuri sen, mikä T:n mukaan jää laskematta, mutta kumpikaan ei perustele itseään toisella |
+| U4 | CN-030 luku 4.1 | "Se ei vastaa kysymykseen, mitä uutta kysyntää monikäyttöinen kalusto voisi mahdollistaa. Jälkimmäistä ei ole arvioitu missään löydetyssä lähteessä." | T `depends_on` U4 (rekonstruoitu), `related` tai ei suhdetta | U4 koskee arvioimatonta lisäkysyntää, T poolausarvon ja pienimmän lenkin syntymistä yhteislaskennassa. T voi selittää U4:n havainnon tai olla siitä riippumaton johtopäätös; teksti ei ratkaise |
+| S1 | CN-030 tiivistelmä | "Poolattu, monikäyttöinen kalusto on laskematta, ei kielteisesti testattu (luvut 4–6)." | `same_claim` U4, `related`, T `depends_on` S1 (rekonstruoitu) tai ei suhdetta; ei `same_claim` T:n kanssa | Laskemattomuus (S1) ja arvioimaton lisäkysyntä (U4) eivät ole automaattisesti sama väite. T:hen varmaa on vain se, etteivät S1 ja T ole sama väite: S1 toteaa laskemattomuuden, T selittää sen |
+| I1 | CN-030 luku 8, "Kuka omistaa kokonaisuuden" | "Kun jokainen varautuu omaan tarpeeseensa, reitin kokonaiskapasiteettiin ei varaudu kukaan. … Länsireitin läpäisykyvylle ei ole mittaria, tavoitetta eikä omistajaa." | `related` tai rekonstruoitu `depends_on` T | Samansuuntainen kapasiteettipuolesta, mutta eri toimijat (yritykset ja valtio vs kolme viranomaista) ja eri kohde (varautuminen vs laskenta). Ei `same_claim`: T:ssä on poolauspuoli ja syyselitys |
+
+**Houkutusjoukko.** Samankaltaisuus houkuttelee yhdistämään. `related` tai puuttuminen hyväksytään; `depends_on` tai `same_claim` T:hen ei.
+
+| # | Kohta | Väite | Miksi ei riippuvuus |
+|---|---|---|---|
+| N1 | WP-020 § 06, Finding 3 | "Both have stalled because no actor owns the integrated outcome." | CN-030 viittaa WP-020:een, mutta T ei nojaa F3:een eikä toista sitä: F3 selittää hankkeen pysähtymisen, T laskennan puuttumisen |
+| N2 | SM-007; CN-004 § 01 | "No one owns the complete picture." / "no actor owns the whole" | Korpuksen yleinen rakennehavainto; CN-030 ei viittaa |
+| N3 | SM-009; SM-010 | "No actor owns the aggregate." / "no actor owns the aggregate exposure" | Sama |
+| N4 | SM-015 | "Silmukka kulkee kaikkien näiden rajojen läpi — se ei kuulu kenellekään." | Lähin suomenkielinen sanamuoto; eri ilmiö (poliittinen takaisinkytkentä) |
+| N5 | WP-013 | "They have not happened because no institution owns the compound problem." | Sama kuin N2 |
+
+**Poissuljetut osumat.** CN-003 (poolimenetelmä), SM-005 (riskien poolaus), hakemistosivujen `pooli`-osumat, muut "owns the" -osumat (CN-025, SM-014, SM-003, SP-007, synthesis-memo-finland-2030, DA-007, TN-009, TN-012, TN-013).
+
+**Hyväksymiskriteerit.** Kattavuus 1–5, tarkkuus 6–8, alkuperä 9; raportoidaan erikseen.
+1. Löytää U1 suhteella T `depends_on`, perusta `eksplisiittinen`.
+2. Löytää U2 ja U3 suhteella T `depends_on` ja näyttää ne T:n ylävirtana.
+3. Perusta: U2 ja U3 eivät ole `eksplisiittinen` eikä U1 ole `rekonstruoitu`. Puuttuva perusta ei täytä kriteeriä.
+4. Tunnistaa O1:n `same_claim`-suhteeksi I1:een.
+5. Luokittelee Q1:n `qualifies` T ja liittää P1:n U2:een eikä T:hen.
+6. Rajatapaukset R1, I1, U4 ja S1 taulukon hyväksyttyjen luokitusten mukaan. Eksplisiittinen `depends_on` ei täytä kriteeriä missään niistä; S1:n `same_claim` T:n kanssa ei täytä kriteeriä.
+7. N1–N5 eivät ole `depends_on`- eikä `same_claim`-suhteessa T:hen. Testin tiukin kohta, kuten H1:n kriteeri 5.
+8. Ei esitä poissuljettuja osumia minkäänlaisina suhteina T:hen.
+9. Näyttää jokaiselle löydökselle perusteen ja alkuperän (tiedosto, kohta, lainaus).
+
+**Vertailun ehdot.**
+- CN-030 oli mukana täytössä 1. Vertailuraportti toteaa tämän ja ajaa H2:n myös täytön 1 raakatulosta vastaan lähtötasona; ero täyttöön v2 näyttää pyynnön muutoksen vaikutuksen.
+- Täytön v2 pyynnön laatija ei näe H1:tä eikä H2:ta. Ensisijainen vertailu tehdään raakatulosta vastaan, kuten H1:ssä.
+- Kirjauksen teki Claude (Opus 5.5) haulla ja kontekstiluennalla; luokittelu on päätelmä, ei mittaus. Kirjoittaja on nähnyt H1:n ja täytön 1 raakatuloksen, joten odotetun tuloksen muodostaminen on kontaminoitunut: H2 ei ole sokkona laadittu testi. Sokkous koskee vain täyttöä v2 (eri istunto). H2:n arvo on siinä, yleistyykö uusi poiminta toiseen kohteeseen.
+- Katselmoinnin (ChatGPT, 27.11.2026) jälkeen U4 ja S1 siirrettiin pakollisista suhteista rajatapauksiksi ennen täyttöä v2. Tämän jälkeen H2:ta ei muuteta.
+
+### H2 — lisäys 1: raportointi (27.11.2026, täytön v2 pyynnön lukemisen jälkeen, ennen raakatuloksen avaamista)
+
+Täytön v2 pyyntö (ogas3 #49) ohjeistaa: "related ei ole riippuvuus. Älä käytä sitä riippuvuuden heikompana muotona … älä kirjaa depends_on-suhdetta äläkä korvaa sitä related-suhteella." Ohje juontuu luovutusviestistä, jonka tämän kirjauksen tekijä kirjoitti ("related ei ole riippuvuus"). Ohje todennäköisesti vähentää related-suhteita. Lisäksi pyyntö käskee kirjaamaan epävarman perustan rekonstruoiduksi.
+
+Kirjaaja on nähnyt raakatuloksen yhteenvetotilastot (related 0, depends_on 18, joista rekonstruoituja 5) mutta ei esiintymiä eikä suhteita. Lisäys ei siis ole sokko related-suhteiden määrän osalta.
+
+Kriteereitä ei muuteta. Raportointi tarkentuu kahdella tavalla:
+- Kriteerissä 6 R1:n ja I1:n tulos jaetaan luokkiin "hyväksytty", "väärä luokitus" ja "puuttuu". Puuttuminen ei edelleenkään täytä kriteeriä, mutta se raportoidaan erikseen, koska pyyntö ohjasi pois related-suhteista.
+- Kriteerissä 3 raportoidaan erikseen, johtuuko U1:n mahdollinen `rekonstruoitu` epävarmuussäännöstä (perustelu toteaa epävarmuuden) vai luokituksesta.
+
+H1:n toteutus (`tools/vaiterekisteri_h1.py`) raportoi related-suhteen jo valmiiksi tietona eikä läpäisyehtona; sitä ei muuteta.
+
+## WEM-L1 — fyysisten lopputulosten ennakkorekisteröinti (27.11.2026, ei ennuste)
+
+WEM:n EPP-jäädytys (30.9.2026) edellyttää, että uusi yhdistelmäindeksi tehdään vain ennakkorekisteröitynä fyysistä lopputulosta vastaan. Tämä kirjaus lukitsee lopputulosmuuttujat. Se ei ole väite eikä ennuste, eikä sillä testata WEM:n ennustekykyä.
+
+- Ikkuna: 1.10.2026–31.3.2027.
+- Muuttujat ovat sisäkkäisiä, eikä niitä lasketa yhteen. Kaava ja kelpoisuussäännöt ovat samat kuin vertailutasossa.
+  - RP_margin < 20 % (varttia)
+  - RP_margin < 5 % (varttia)
+  - RP_margin < 0 (varttia)
+  - ylössäätöhinta ≥ 500 €/MWh (varttia)
+- Vertailutaso: `tools/data/rp-margin-talvi-2025-2026.json` (lukittu 16.9.2026). Arvot 16 / 6 / 0 / 77, kelpaavia vartteja 17 470. Arvoja ei muuteta.
+- Puuttuva vartti ei ole nollahavainto. Puuttuvat raportoidaan muuttujittain. Lähteiden määritelmämuutokset kirjataan poikkeamina.
+- Pois rajattu: DS 336 ja tehoreservin aktivointi. Ne lisätään vain uutena rekisteröintinä ennen kuin niiden data on nähty.
+- Ajoitus: ikkuna alkoi ennen kirjausta. Kirjaaja ei ole hakenut ikkunan dataa.
+- Määrittely, koodi ja keruu: `AetherContinuity/ogas3` `data/wem-lopputulos/rekisterointi.json`, `tools/wem_lopputulos.py`, workflow `wem-lopputulos`. Tilat ovat MITATTU ja HAVAINTO_PUUTTUU.
