@@ -793,3 +793,23 @@ WEM:n EPP-jäädytys (30.9.2026) edellyttää, että uusi yhdistelmäindeksi teh
 - Pois rajattu: DS 336 ja tehoreservin aktivointi. Ne lisätään vain uutena rekisteröintinä ennen kuin niiden data on nähty.
 - Ajoitus: ikkuna alkoi ennen kirjausta. Kirjaaja ei ole hakenut ikkunan dataa.
 - Määrittely, koodi ja keruu: `AetherContinuity/ogas3` `data/wem-lopputulos/rekisterointi.json`, `tools/wem_lopputulos.py`, workflow `wem-lopputulos`. Tilat ovat MITATTU ja HAVAINTO_PUUTTUU.
+
+## Vertailuaineisto: Irlannin datakeskukset, MUSSI WP 31 (kirjattu 1.12.2026, aineisto, ei ennakkokirjaus)
+
+SM-023:n nettokierrosta varten (§ 10: verkkokustannukset, hintavaikutus, syrjäytyminen). Tämä kirjaus luetteloi lähteen. Se ei lukitse laskentasääntöjä eikä lupaa laskentaa.
+
+**Lähde.** Fearon, S., Bresnihan, P. & Brodie, P. (2026): *How we all pay for Big Tech: The social, economic, and environmental costs of data centres in Ireland.* MUSSI Working Paper 31, syyskuu 2026, Maynooth University Social Sciences Institute. https://mural.maynoothuniversity.ie/id/eprint/21841/
+
+**Luonne.** Argumentoiva raportti. Tekijät ajavat uusien datakeskusten moratoriota. Luvut on erotettava kolmeen ryhmään: lähteistä otetut [M] (esim. CSO: datakeskukset 23 % sähköstä 2025, 9,4 TWh), tekijöiden laskelmat [L] (esim. 144 työpaikkaa / 1 % sähkönkysynnästä; 2 120 MWh / työpaikka; 620 t CO₂ / suora työntekijä) ja lainatut mallinnukset [A] (esim. tukkuhintavaikutus 360 € / kotitalous 2015–2023). Jokainen luku tarkistetaan alkuperäislähteestä ennen käyttöä.
+
+**Mikä siirtyy Suomeen (menetelmä):**
+- Työpaikat ja verotulot suhteessa sähkönkulutukseen. SM-023:n Liite B:n työpaikkaoletus (120 / 400 per TWh, [A]) voidaan asettaa Irlannin mitattua suhdetta vasten.
+- Verkkokustannusten kohdentuminen: kuka maksaa kantaverkon vahvistukset, kun kasvu tulee suurista liittyjistä (Fingridin tariffirakenne, SM-016).
+- Hyötyselvitysten kritiikki: input-output-mallit, joissa ICT-sektorin arvonlisää vääristävät voitonsiirrot, ja kyselyosuuksien yleistäminen koko sektoriin (KPMG 2025). Suomalaiset datakeskusselvitykset tarkistetaan samoista kohdista.
+
+**Mikä ei siirry (rakenne):**
+- Verkon eristyneisyys. Irlannin heikot rajayhteydet ohjaavat uuden kulutuksen kaasuun. Suomi on kytketty pohjoismaiseen vesivoimaan ja Baltiaan, joten vaikutus kulkee hintojen, tuonnin ja pakkashuipun (CHP-eroosio) kautta.
+- Veropohja. Irlannissa samat yhtiöt maksavat merkittävän osan yhteisöverosta (Microsoft ja Apple yli 40 %, tekijät lainaavat). Suomessa vastaavaa vastaerää ei ole.
+- Hukkalämpö. Suomessa sen voi hyödyntää kaukolämmössä, Irlannissa tuskin. Hyödyn jakautumisessa on huomioitava SM-009:n verovapausaukko.
+
+**Rajoitukset (tekijöiden omat).** Datakeskukset eivät julkaise energia- ja vesitietoja. Vain 11 Irlannin datakeskuksista on EU:n tietokannassa. Vaihtoehtoiskustannuslaskelmat ovat hypoteettisia.
