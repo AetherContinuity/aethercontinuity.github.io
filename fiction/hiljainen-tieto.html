@@ -1834,20 +1834,20 @@ ACI — aethercontinuity.org</p>
         var box = document.getElementById('tavm-status-box');
         if (tavm) {
           box.innerHTML = '<span style="color:#1a6a2a; font-weight:bold;">✓ Mietintö julkaistu ' + (tavm.laadintapvm || '').substring(0,10) + '</span><br>' +
-            '<a href="https://www2.eduskunta.fi/FI/vaski/Mietinto/Sivut/' + tavm.edktunnus + '.aspx" ' +
+            '<a href="https://www.eduskunta.fi/fi/asiat-ja-aanestykset/valtiopaivaasiat/asiakirjat/edktunnus/' + tavm.edktunnus + '" ' +
             'style="color:#2a2a6a;" target="_blank">→ Avaa talousvaliokunnan mietintö</a>';
         } else {
           box.innerHTML = '<span style="color:#8a5a00;">⏳ Mietintö ei vielä julkaistu</span><br>' +
             '<span style="color:#666; font-size:0.82rem;">Viimeisin vaihe: ' + vaihe + '</span><br>' +
-            '<a href="https://www2.eduskunta.fi/FI/vaski/KasittelytiedotValtiopaivaasia/Sivut/VNS_8+2025.aspx" ' +
-            'style="color:#2a2a6a; font-size:0.82rem;" target="_blank">→ Seuraa käsittelyä eduskunta.fi:ssä</a>';
+            '<a href="https://www.eduskunta.fi/fi/asiat-ja-aanestykset/valtiopaivaasiat/asiakirjat/eduskuntatunnus/VNS%208%2F2025%20vp/pdf" ' +
+            'style="color:#2a2a6a; font-size:0.82rem;" target="_blank">→ Selonteko VNS 8/2025 vp (PDF)</a>';
         }
       })
       .catch(function() {
         document.getElementById('tavm-status-box').innerHTML =
-          '<span style="color:#666;">⏳ Mietintö ei vielä julkaistu</span><br>' +
-          '<a href="https://www2.eduskunta.fi/FI/vaski/KasittelytiedotValtiopaivaasia/Sivut/VNS_8+2025.aspx" ' +
-          'style="color:#2a2a6a; font-size:0.82rem;" target="_blank">→ Seuraa käsittelyä eduskunta.fi:ssä</a>';
+          '<span style="color:#666;">Automaattinen haku ei onnistunut</span><br>' +
+          '<a href="https://www.eduskunta.fi/fi/asiat-ja-aanestykset/valtiopaivaasiat/asiakirjat/eduskuntatunnus/TaVM%2010%2F2026%20vp/pdf" ' +
+          'style="color:#2a2a6a; font-size:0.82rem;" target="_blank">→ Talousvaliokunnan mietintö TaVM 10/2026 vp (PDF)</a>';
       });
   })();
   </script>

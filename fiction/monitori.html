@@ -125,7 +125,7 @@ async function checkTaVM() {
       text.textContent = 'Mietintö on julkaistu';
       text.style.color = '#1a6a2a';
       info.innerHTML = `Julkaistu: ${(d.tavm?.laadintapvm||'').substring(0,10)}<br>
-        <a href="https://www2.eduskunta.fi/FI/vaski/Mietinto/Sivut/${d.tavm?.edktunnus}.aspx" 
+        <a href="https://www.eduskunta.fi/fi/asiat-ja-aanestykset/valtiopaivaasiat/asiakirjat/edktunnus/${d.tavm?.edktunnus}" target="_blank"
            style="color:var(--accent)">→ Avaa mietintö eduskunta.fi:ssä</a>`;
     } else {
       dot.style.background = '#8a5a00';
@@ -137,7 +137,7 @@ async function checkTaVM() {
     document.getElementById('tavm-text').textContent = 'Automaattinen haku ei onnistu — tarkista alla';
     document.getElementById('tavm-text').style.color = 'var(--muted)';
     document.getElementById('tavm-info').innerHTML = 
-      '<a href="https://www2.eduskunta.fi/FI/vaski/KasittelytiedotValtiopaivaasia/Sivut/VNS_8+2025.aspx" target="_blank" style="color:var(--accent)">→ Tarkista VNS 8/2025 käsittelytiedot eduskunta.fi:stä</a>';
+      '<a href="https://www.eduskunta.fi/fi/asiat-ja-aanestykset/valtiopaivaasiat/asiakirjat/eduskuntatunnus/TaVM%2010%2F2026%20vp/pdf" target="_blank" style="color:var(--accent)">→ Talousvaliokunnan mietintö TaVM 10/2026 vp (PDF)</a>';
   }
 }
 
