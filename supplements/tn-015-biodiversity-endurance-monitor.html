@@ -309,6 +309,75 @@ td{padding:.45rem .7rem;border-bottom:1px solid var(--line);vertical-align:top;}
 
 <p><strong>Reference:</strong> Fingrid Oyj — Harjulinja (Murtoperä-Kauppila), EIA assessment programme November 2025, Appendix 1 Map Sheets (sheets 12–14, FCG Rakennettu Ympäristö Oy, 1:30,000).</p>
 
+<h2>§ 06e — D_c at regional scale: infrastructure concentration in wild forest reindeer habitat (Suomenselkä) — first quantified test of §04</h2>
+
+<p>§04 argues that project-level YVA cannot see cumulative pressure, because each project assesses only its own share. §06b–§06d documented this qualitatively along a single route. Two pre-registered OGAS3 measurements (2.12.2026) test it quantitatively at regional scale. The question is whether built energy infrastructure concentrates in, avoids, or ignores the habitat of a single Annex II species: <em>Rangifer tarandus fennicus</em>, the Suomenselkä sub-population.</p>
+
+<p><strong>Scope note:</strong> Suomenselkä lies outside the BEM pilot watershed (Rautalammin reitti). The method transfers, the area does not. The Natura 2000 and ennallistamisasetus context is the same.</p>
+
+<h3>Data and measure</h3>
+
+<p><strong>Habitat:</strong> Luke GPS-collar density rasters, 5 × 5 km, for summer, winter and migration (doi:10.23729/507b9134-bde5-4212-8bf1-8759e44920b0, CC BY 4.0). A cell counts as habitat if its value is &gt; 0.</p>
+
+<p><strong>Infrastructure:</strong> OpenStreetMap, 2.12.2026 (© OpenStreetMap contributors, ODbL):</p>
+<ul>
+<li>wind turbines (<code>generator:source=wind</code>), grouped into parks of at least 3 turbines within 2 km</li>
+<li>transmission lines of 110 kV and above, as length per cell.</li>
+</ul>
+
+<p><strong>Measure:</strong> R = (share of infrastructure in habitat cells) / (share of habitat cells in the area).</p>
+<ul>
+<li>R = 1: placement indifferent to the habitat.</li>
+<li>R &gt; 1: infrastructure concentrates in the habitat.</li>
+<li>R &lt; 1: infrastructure avoids it.</li>
+</ul>
+
+<p><strong>Decision rule (locked before data):</strong></p>
+<ul>
+<li>concentrates: R ≥ 1.25 and the lower 95 % bound is above 1</li>
+<li>avoids: R ≤ 0.80 and the upper bound is below 1.</li>
+</ul>
+
+<table>
+<thead><tr><th>Measurement</th><th>Season</th><th>R</th><th>95 % CI</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Q-013 H1 — wind parks (all valid cells)</td><td>Summer</td><td><strong>2.59</strong></td><td>1.52–3.94</td><td><strong>concentrates</strong> (primary, locked)</td></tr>
+<tr><td>Q-013 / Q-014 S4 — wind parks, land cells only</td><td>Summer</td><td>2.10</td><td>1.20–3.17</td><td>post hoc, not a test</td></tr>
+<tr><td>Q-014 H1 — lines ≥ 110 kV, land cells</td><td>Migration</td><td><strong>0.93</strong></td><td>0.71–1.17</td><td><strong>unresolved</strong> (primary, locked)</td></tr>
+<tr><td>Q-014 S1 — lines ≥ 220 kV, land cells</td><td>Summer</td><td>1.88</td><td>1.24–2.65</td><td>secondary, no decision rule</td></tr>
+<tr><td>Q-014 S1 — lines ≥ 220 kV, land cells</td><td>Migration</td><td>1.15</td><td>0.74–1.56</td><td>secondary</td></tr>
+</tbody>
+</table>
+
+<h3>Reading</h3>
+
+<p>Built wind capacity sits about twice as densely in summer (calving-season) habitat as across the surrounding area. The transmission grid (≥ 220 kV) shows the same direction. Neither shows up on migration routes.</p>
+
+<p>Water cells (sea and large lakes) inflated Q-013's R by about 0.5. Q-013 did not mask them, so the correction is recorded post hoc. Q-014 masks them with Natural Earth land and lake polygons.</p>
+
+<h3>What this does not show</h3>
+
+<ul>
+<li><strong>Direction.</strong> Concentration may mean that turbines were sited in habitat, or that reindeer now use areas where turbines stand. OSM has no reliable build dates, so the order of events cannot be tested.</li>
+<li><strong>Process failure.</strong> R &gt; 1 does not show that any individual YVA was wrong. It shows that the sum of individually assessed placements does not avoid the habitat. That is the §04 claim, not a stronger one.</li>
+<li><strong>Predation.</strong> Luke lists the change in the large-carnivore–cervid community (apparent competition, spill-over predation) as a threat. Linear clearings may facilitate it. This is not measured.</li>
+<li><strong>Other parts of the population and other nature.</strong> The Kainuu sub-population, planned (unbuilt) projects, other species and local habitat patches are all outside the scope. Local patches are below the 5 km grid resolution.</li>
+</ul>
+
+<h3>Context: permanent clearing and the 200 ha threshold</h3>
+
+<p>D_c weights footprint by irreversibility. Data-centre sites show how permanent land-use change interacts with the YVA threshold. YVA is required when tree cover is permanently removed from more than 200 ha.</p>
+
+<ul>
+<li><strong>Muhos:</strong> Google's project company cleared 330 ha without an impact assessment (MTV Uutiset, autumn 2026).</li>
+<li><strong>Kajaani:</strong> the cleared area is reported as under 200 ha (Kaleva/HS, 2026).</li>
+<li><strong>Vaala:</strong> the YVA programme limits clearing to at most about 170 ha (Kaleva, 2026).</li>
+</ul>
+
+<p>Two of the three sites sit just below the threshold. Each project stays within its own threshold, and the sum is not assessed anywhere. This is the same structure as above, in another sector. [M] for the press-reported areas; the connection to D_c is [A].</p>
+
+<p><strong>References:</strong> OGAS3 <code>ennakkorekisteroinnit/peura-tuuli/</code> (Q-013: pre-registration, deviation 1, <code>tulos.md</code>) and <code>ennakkorekisteroinnit/peura-johdot/</code> (Q-014: pre-registration, deviation 1, <code>tulos.md</code>), github.com/AetherContinuity/ogas3. Luke, Paasivaara A., seasonal GPS density of collared wild forest reindeer, Suomenselkä (Fairdata IDA). Luke presentation 5.5.2026 on wild forest reindeer, wind power and large carnivores.</p>
+
 <h2>§ 07 — System architecture: observability platform, not notebook</h2>
 
 <p>BEM is not a research report. It is a continuously updating observation system — closer in architecture to a meteorological pipeline than to an analysis notebook. This distinction determines every subsequent technical decision.</p>
