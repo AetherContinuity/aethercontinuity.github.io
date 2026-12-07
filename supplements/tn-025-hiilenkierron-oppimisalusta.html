@@ -53,7 +53,7 @@ td{padding:6px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
   <a href="/research.html">Research</a>
 </nav>
 
-<div class="draft">LUONNOS v0.3 · 2.12.2026 · ei julkaistu · v0.2:n katselmointi (Kimi K3.1 Pro)
+<div class="draft">LUONNOS v0.4 · 7.12.2026 · ei julkaistu · § 05: Kuopion laskelma (K-PÄÄTÖS) · v0.2:n katselmointi (Kimi K3.1 Pro)
 käsitelty: ogas3/katselmoinnit/tn025v02-kasittely-2026-12-02.md · v0.1: tn025-vastaus-2026-11-23.md</div>
 
 <div class="dih">
@@ -65,10 +65,10 @@ käsitelty: ogas3/katselmoinnit/tn025v02-kasittely-2026-12-02.md · v0.1: tn025-
     Kuopio tapauksena · Oulu, Varkaus, Tampere vertailuna</p>
   </div>
   <div><div class="dih-meta">
-    <strong>Päiväys</strong> 2026-12-02 (v0.2: 2026-11-23)<br>
+    <strong>Päiväys</strong> 2026-12-07 (v0.3: 2026-12-02; v0.2: 2026-11-23)<br>
     <strong>Domain</strong> D-1 · D-2 · D-3 · D-4<br>
     <strong>Jatkaa</strong> TN-001 · TN-017 · TN-018 · WP-019 · SM-010 · SM-020 · SP-001 · SM-023<br>
-    <strong>Tila</strong> Luonnos v0.3
+    <strong>Tila</strong> Luonnos v0.4
   </div></div>
 </div>
 
@@ -82,8 +82,9 @@ käsitelty: ogas3/katselmoinnit/tn025v02-kasittely-2026-12-02.md · v0.1: tn025-
   mikään kuvattu tuki ei osta talven kestoa. TN-025 kuvaa <em>sataman</em>: paikallisen
   alustan, joka kokoaa kotimaiset virrat (biogeeninen CO₂, biokaasu, hukkalämpö, halpa
   kesäsähkö). Muistio esittää hypoteesin, että satamalta puuttuu ostaja, joka ostaa kestoa,
-  ja omistaja, jolla on tehtävä. Hypoteesi on testaamatta: § 05 kuvaa laskelman, joka
-  erottaa puuttuvan ostajan kannattamattomasta taloudesta.
+  ja omistaja, jolla on tehtävä. Kuopion osa § 05:n laskelmasta on tehty: satama ei maksa itseään
+  lämpönä, ja keston ratkaisee varaston koko, ei moottoriteho. Valtakunnallinen osa,
+  tarvitaanko kestoa ylipäätään, on testaamatta.
 </div>
 
 <p class="tag">Alkuperämerkinnät: [D] oma laskelma datasta · [L] ulkoinen lähde ·
@@ -417,7 +418,9 @@ vuosikäytöllä päästöoikeuksien kustannus on pieni [A]. Päästökauppa sul
 käyvää yhteistuotantoa mutta jättää harvoin käyvän fossiilisen varavoiman. Sataman on
 katettava kustannuseronsa öljyreserviin muilla tuotteilla: saartovarmuudella, hiilen
 kierrolla, kaukolämmöllä ja kesän joustolla. Jos ne eivät riitä, öljyreservi on oikea
-vastaus, ja se on hyväksyttävä tulos.</p>
+vastaus, ja se on hyväksyttävä tulos. Teknisenä ja taloudellisena vertailukohtana öljyreservi
+pysyy; kapasiteettimekanismin hankintaan uusi öljylaitos ei kuitenkaan kelpaa päästörajan vuoksi
+(ks. Kuopion laskelma alla).</p>
 
 <p><strong>Päätössääntö.</strong> Ensin lasketaan, tarvitaanko kestoa: tuntitason
 säävuosisarjoista vajeen syvyys, kesto ja jakamatta jäävä energia (§ 01:n vuositase ei
@@ -433,8 +436,81 @@ olemassa olevan CHP:n käyttöiän pidennys on halvin tapa täyttää kesto, se 
 ajoitusta ja laajuutta, ei sen muita tehtäviä (hiilen kierto, kemiallinen varasto). Satama
 rakentuu tällöin CHP-alustan päälle (§ 03).</p>
 
-<p class="tag">Laskelma tehdään, kun tuntisarjat sekä komponenttien ja CHP:n kustannukset
-ovat lähteellisiä. Tämä versio ei esitä lukuja, joita ei ole.</p>
+<h3>Ensimmäinen laskelma: Kuopion lämpö ja kylmin viikko</h3>
+<p>Kuopion osa laskelmasta on tehty [I K-PÄÄTÖS]. Asetelma ennakkokirjattiin, ja jokainen
+menetelmämuutos lukittiin ennen ajoa. Malli vertaa 18 strategiaa Haapaniemi 2:n jälkeiselle
+ajalle 48 maailmantilassa (VolagHy, Mustakorpi, SMR:n aikataulu, hakkeen hinta) tuntitasolla
+vuoden 2024 ja talven 2025–2026 säällä. Mittarit ovat rinnakkaisia, eikä niitä yhdistetä
+indeksiksi: lämmön hinta (€/MWh), Kuopion sähkön tuonti kylmimmän viikon 168 tuntina,
+lämpövaje suurimman yksikön vikatilanteessa ja investointi.</p>
+<p>Laskelma ei vastaa päätössäännön ensimmäiseen kysymykseen. Se mittaa Kuopion omaa tuontia,
+ei sitä, tarvitaanko Suomessa kestoa. Siihen vastaa vain valtakunnallinen säävuosiaineisto.</p>
+<p>Lukitut tulokset:</p>
+<ol>
+  <li><strong>Mikään strategia ei ole paras kaikissa tiloissa.</strong> Lämmön hinnalla välit
+  menevät päällekkäin kaikissa 48 tilassa. Kylmimmän viikon tuonnilla HP2:n jatko on paras
+  36 tilassa. Lopuissa 12:ssa voittavat moottorit, mutta niissä VolagHyn ja Mustakorven
+  kuorma nostaa tuonnin 810–840 MW:iin, ja ero on enintään 1,5 %.</li>
+  <li><strong>Nollavaihtoehtoa on vaikea lyödä.</strong> Ilman uutta tuotantoa (Haapaniemi 3,
+  sähkökattila, öljykattilat) lämpö maksaa noin 39 €/MWh. Hakekattila (34–43 €/MWh,
+  investointi 76–104 M€) ei erotu siitä lämmön hinnassa eikä kylmimmän viikon tuonnissa:
+  kummallakin huippu on 86 MW vuoden 2024 säällä. Kattila ostaa suojan öljyn hintaa ja
+  varakattiloiden menetystä vastaan.</li>
+  <li><strong>Haapaniemi 2:n jatko on halvin lämmössä, jos jatko maksaa alle noin 90–140 M€,
+  ja paras sähkötehossa tiloissa ilman suurten hankkeiden kuormaa.</strong> Sen tuontihuippu on
+  15–16 MW, koska 70 MWe käy koko viikon ilman varastorajaa. Jatkon kiinteät käyttökulut
+  puuttuvat laskelmasta, ja puute suosii jatkoa.</li>
+  <li><strong>Satama ei maksa itseään lämpönä.</strong> PtX-ketju tekee strategiasta
+  2–6 €/MWh kalliimman kuin sama hakekattila ja samat moottorit ilman sitä.</li>
+  <li><strong>Varasto ratkaisee huipun, moottoriteho keskiarvon.</strong> 55 MWe moottoreita
+  laskee kylmimmän viikon keskituonnin 60 MW:sta 15 MW:iin, mutta huippua vain 22–23 MW.
+  15 GWh:n polttoainevarasto riittää 136 tunniksi 168:sta, ja huippu osuu tunneille, joilta
+  polttoaine loppui. Koko viikon kattaminen vaatisi noin 18,5 GWh. Tämä on § 04:n
+  kestomittari (vuorokaudet nimellisteholla) laskettuna.</li>
+  <li><strong>Kolmen SMR-moduulin ostovelvoite (take-or-pay) ei ole kilpailukykyinen yhdessäkään
+  tutkitussa tilassa</strong> tutkituilla kustannuksilla (käyttökulu 19–50 €/MWh). Kesällä sen lämmöstä jää käyttämättä 375 GWh vuodessa jo ilman VolagHyta.</li>
+</ol>
+<p>Mekanismiaukon testi. Omana investointina moottorit nostavat lämmön hinnan
+39–57 €/MWh:iin, ulkopuolisen rahoittamina 34–44 €/MWh:iin. Eron kattaminen vaatii
+ulkopuoliselta maksajalta 100–229 €/kW vuodessa. Saksan kapasiteettihuutokaupan keskihinta,
+noin 155 €/kW vuodessa, osuu tälle välille [L9]. 55 MW:n moottoreille se olisi noin
+8,6 M€ vuodessa, Kuopion välillä 5,5–12,7 M€. Tuotteet eivät kuitenkaan ole samoja. Saksan
+vähimmäisvaatimus on 10 tuntia 80 %:n teholla, ja Kuopion 168 tuntia on tutkimusikkuna, ei
+perusteltu hankintavaatimus. Muunto luotettavaan tehoon on lisäksi tekemättä. Vertailu
+oikeuttaa jatkotutkimuksen, mutta ei osoita mekanismiaukkoa todeksi.</p>
+<p>Päästöraja. Mallinnettu uusi moottori ylittää öljyllä sähkömarkkina-asetuksen
+2019/943 artiklan 22(4) rajan 550 g CO₂/kWh (593 g/kWh) ja alittaa sen kaasulla
+(402 g/kWh). Raja koskee laitoksia, joiden kaupallinen tuotanto alkoi 4.7.2019 tai myöhemmin.
+Ennen sitä aloittanut laitos suljetaan pois vain, jos se ylittää sekä 550 g CO₂/kWh että
+vuotuisen 350 kg CO₂/kWe; harvoin ajettava reservi voi alittaa jälkimmäisen. Uusi
+öljyreservi ei siis kelpaa kapasiteettimekanismiin, olemassa oleva voi kelvata. Luvut ovat
+mallin laskennallisia arvoja, eivät oikeudellinen kelpoisuusarvio.</p>
+<p><em>Arvausskenaario, ei lukittu tulos.</em> Kun puuttuvat syötteet korvataan arvioilla
+(Haapaniemi 2:n jatko 30–80 M€ kymmenen vuoden annuiteetilla, VolagHyn lämpö 5–25 €/MWh),
+jatko maksaa 29,7–36,1 €/MWh. Lähes poltottomaan lämmöntuotantoon siirtyminen (kolme
+SMR-moduulia, polttoa 1–4 % lämmöstä) maksaa peruskysynnällä ilman VolagHyta ja Mustakorpea
+7,5–54 €/MWh enemmän kuin
+halvin polttava vaihtoehto, noin 8–55 M€ vuodessa. Maalämpöön siirtyvä kysyntä ja VolagHy
+nostavat eron enintään 87 €/MWh:iin. Yksi joustavasti ostettu moduuli kestää kysynnän laskun,
+mutta kattaa vain kolmanneksen lämmöstä.</p>
+<p>Avoimet syötteet, joiden tarkentaminen voi muuttaa tulosta: Mustakorven lämmön hinta,
+Haapaniemi 2:n kiinteät käyttökulut (puute suosii jatkoa), moottorien hinta, Calogenan
+moduulien investointi sekä VolagHyn toteutuminen.</p>
+
+<div class="finding">
+  <strong>Havainto 3.</strong> Kuopion laskelma ei tue satamaa lämpöinvestointina tutkituilla
+  kustannuksilla. Kylmimmän viikon kestoa tuottavat moottorit ja käytettävissä oleva
+  polttoainevaranto; PtX-ketjun välttämättömyyttä tämä laskelma ei osoita. Moottoreiden osalta
+  mekanismiaukko on uskottava hypoteesi: niiden vaatima maksu on samaa suuruusluokkaa kuin
+  Saksan kapasiteettihinta, mutta tuotteiden kestovaatimukset eroavat olennaisesti. PtX:n
+  mahdollinen lisäarvo on toinen kysymys: kotimainen hiilen kierto, varannon täydentäminen,
+  kun ulkoiset polttoainevirrat katkeavat, ja saartovarmuus. Niiden arvoa ei ole osoitettu,
+  eikä yhdistelmälle ole tunnistettu ostajaa. Yhteistuotannon jatko on Kuopiossa vahva vertailuvaihtoehto,
+  mutta sen kokonaiskustannus on auki.
+</div>
+
+<p class="tag">Valtakunnallinen osa tehdään, kun tuntisarjat sekä komponenttien ja CHP:n
+kustannukset ovat lähteellisiä. Tämä versio ei esitä lukuja, joita ei ole.</p>
 
 <h2>§ 06 — Keittäjä: ostaja ja omistaja, ei uusi organisaatio</h2>
 
@@ -463,7 +539,7 @@ ovat lähteellisiä. Tämä versio ei esitä lukuja, joita ei ole.</p>
 </ul>
 
 <div class="finding">
-  <strong>Havainto 3.</strong> Esimerkeissä hankinta tehdään olemassa olevan toimijan
+  <strong>Havainto 4.</strong> Esimerkeissä hankinta tehdään olemassa olevan toimijan
   mekanismilla, ei uudella instituutiolla. Yksikään esimerkki ei osta yhdistelmää, jossa on
   kotimainen raaka-aine, hiilen kierto ja viikkojen kesto. Se, häviäisikö satama
   tehomekanismissa tai voittaisiko se kestomekanismissa, ei seuraa esimerkeistä; se vaatii
@@ -577,7 +653,7 @@ Selvitys ei edusta valtioneuvoston kantaa.</p>
 Venäjä-lähde katkesi 2022, ja selvityksen ratkaisuista toteutui vain osa: turpeen
 varmuusvarastointi ja HVK:n viimesijainen sähköreservi. Kaukolämmön sähköistymisestä
 seuraavaa tehotarvetta ei ole hinnoiteltu kenellekään.</p>
-<p><strong>Havainto 4.</strong> Sanoissa valtio on samaa mieltä tämän muistion kanssa:
+<p><strong>Havainto 5.</strong> Sanoissa valtio on samaa mieltä tämän muistion kanssa:
 tavoitepäätös nimeää CHP:n, kaukolämmön ja hajautuksen. Välineet ostavat kuitenkin sähkötehoa,
 eivät lämpöhuollon iskunkestävyyttä. Talvienergiatuki ostaa säävarmaa sähköä ja kattilan
 elinikää; HVK:n varaus ostaa viimesijaista sähkötehoa laitoksista, jotka markkina on jo
@@ -606,7 +682,8 @@ kysyntää ja tarjontaa kohtaamaan, vuotaa vähiten mutta ei tasaa hintapiikkej�
 <p>Tuotteen ostaja seuraa hyödyn tasoa:</p>
 <ul>
   <li><strong>Toimitusvarmuus pahimpina tunteina:</strong> markkinan ulkopuolinen reservi,
-  ostajana Energiavirasto. Halvin toimittaja on öljyreservi.</li>
+  ostajana Energiavirasto. Halvin tekninen toimittaja voi olla öljyreservi, mutta se ei
+  välttämättä ole hankintakelpoisin (§ 05).</li>
   <li><strong>Saartovarmuus ja iskunkestävyys:</strong> Huoltovarmuuskeskus ja varautumishallinto.</li>
   <li><strong>Hintasuoja:</strong> markkina ja suuret ostajat sopimuksin. Vuoto naapureihin on
   väistämätön.</li>
@@ -685,7 +762,9 @@ kaupan jälkeen sitä ei ole, kuten ei ollut tuomioistuimellakaan. Kysymykset, j
 <h2>§ 07 — Vastaväitteet</h2>
 
 <ol>
-  <li><strong>CHP:n säilyttäminen on halvempi.</strong> Mahdollisesti. Silloin ostaja ostaa
+  <li><strong>CHP:n säilyttäminen on halvempi.</strong> Kuopiossa todennäköisesti:
+  Haapaniemi 2:n jatko on halvin lämmössä ja paras sähkötehossa, jos se maksaa alle noin
+  90–140 M€ (§ 05). Silloin ostaja ostaa
   CHP:n keston, ja satamaa tarvitaan vasta, kun hake tai laitoksen ikä tulee vastaan.
   Tämä on hyväksyttävä tulos.</li>
   <li><strong>Uusi instituutio ei ole halvin korjaaja.</strong> Samaa mieltä; siksi § 06
@@ -876,6 +955,11 @@ aikeista. Keittäjä löytyisi, kunhan joku muistaa kirjata reseptin kauppakirja
   [L44] Kuopion ympäristö- ja rakennuslautakunta 26.11.2026 § 72: lausunto Polarnode Kuopio Oy:n Mustakorven datakeskushankkeen YVA-ohjelmasta (dnro 5901/11.00.02/2026) ·
   <a href="https://kuopio.oncloudos.com/">kuopio.oncloudos.com</a> ·
   YVA-ohjelma: <a href="https://www.ymparisto.fi/mustakorven-datakeskus-kuopio-YVA">ymparisto.fi</a><br>
+  [I K-PÄÄTÖS] ACI-Geno, TN-025-skenaariolaboratorio § 18: ennakkokirjaus v0.1, poikkeamat 1–5, tulokset v0.4 ja v0.5 sekä arvausskenaario (7.12.2026) ·
+  <a href="https://github.com/AetherContinuity/ACI-Geno/blob/main/tn-025-scenario-lab/K-PAATOS-ennakkokirjaus-v0.1.md">ennakkokirjaus</a> ·
+  <a href="https://github.com/AetherContinuity/ACI-Geno/blob/main/tn-025-scenario-lab/K-PAATOS-tulokset-v0.4.md">tulokset v0.4</a> ·
+  <a href="https://github.com/AetherContinuity/ACI-Geno/blob/main/tn-025-scenario-lab/K-PAATOS-tulokset-v0.5.md">tulokset v0.5</a> ·
+  <a href="https://github.com/AetherContinuity/ACI-Geno/blob/main/tn-025-scenario-lab/K-PAATOS-tulokset-arvaus.md">arvausskenaario</a><br>
   [D] ENTSO-E Transparency Platform, A44 day-ahead FI, 1.11.2025–31.10.2026, aci-entsoe-proxyn kautta
 </div>
 
