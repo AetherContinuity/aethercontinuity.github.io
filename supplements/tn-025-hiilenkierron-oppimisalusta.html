@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>TN-025 — Satama: kotimainen kesto, hiilen kierto ja puuttuva keittäjä | ACI</title>
+<title>TN-025 — Satama: sähköistyvän järjestelmän palvelut, tuottajat ja ostajat | ACI</title>
 <link rel="canonical" href="https://aethercontinuity.org/supplements/tn-025-hiilenkierron-oppimisalusta.html"/>
 <style>
 :root{--ink:#0e0d0b;--paper:#f5f0e8;--paper-2:#ede7d8;--paper-3:#e4dccb;
@@ -53,766 +53,370 @@ td{padding:6px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
   <a href="/research.html">Research</a>
 </nav>
 
-<div class="draft">LUONNOS v0.4 · 7.12.2026 · ei julkaistu · § 05: Kuopion laskelma (K-PÄÄTÖS) · v0.2:n katselmointi (Kimi K3.1 Pro)
-käsitelty: ogas3/katselmoinnit/tn025v02-kasittely-2026-12-02.md · v0.1: tn025-vastaus-2026-11-23.md</div>
+<div class="draft">LUONNOS v0.5 · 8.12.2026 · ei julkaistu · tutkimuskysymys muotoiltu uudelleen; v0.4 (7.12.2026) säilyy:
+<a href="https://github.com/AetherContinuity/aethercontinuity.github.io/blob/c71713e/supplements/tn-025-hiilenkierron-oppimisalusta.html">c71713e</a> ·
+v0.2:n katselmointi: ogas3/katselmoinnit/tn025v02-kasittely-2026-12-02.md</div>
 
 <div class="dih">
   <div class="dih-left">
     <span class="dih-institute">Aether Continuity Institute</span>
     <span class="dih-series">Technical Note · TN-025</span>
     <h1>Satama</h1>
-    <p class="subtitle">Kotimainen kesto, hiilen kierto ja puuttuva keittäjä ·
+    <p class="subtitle">Sähköistyvän järjestelmän palvelut: mitä tarvitaan, kuka tuottaa, kuka ostaa ·
     Kuopio tapauksena · Oulu, Varkaus, Tampere vertailuna</p>
   </div>
   <div><div class="dih-meta">
-    <strong>Päiväys</strong> 2026-12-07 (v0.3: 2026-12-02; v0.2: 2026-11-23)<br>
+    <strong>Päiväys</strong> 2026-12-08 (v0.4: 2026-12-07; v0.3: 2026-12-02; v0.2: 2026-11-23)<br>
     <strong>Domain</strong> D-1 · D-2 · D-3 · D-4<br>
     <strong>Jatkaa</strong> TN-001 · TN-017 · TN-018 · WP-019 · SM-010 · SM-020 · SP-001 · SM-023<br>
-    <strong>Tila</strong> Luonnos v0.4
+    <strong>Tila</strong> Luonnos v0.5
   </div></div>
 </div>
 
 <div class="abstract">
-  <strong>Tiivistelmä.</strong> Suomen talven huipputunnit nojaavat tuontiin: Fingridin arvion
-  mukaan erittäin kylmänä ja tyynenä päivänä talvella 2026–2027 kotimaista kapasiteettia on
-  noin 12 000 MW ja tuontia tarvitaan noin 3 200 MW. Svenska kraftnätin analyysin mukaan
-  Pohjois-Ruotsin ylijäämä hupenee vuosienergiana, mutta vuosikeskiarvo ei kerro, onko tuontia
-  saatavilla juuri kylminä ja tyyninä tunteina. Kuopiossa Haapaniemi 2:n noin 65 MWe poistuu
-  noin vuonna 2035. Markkina ja valtion tuet rakentavat sähköä käyttäviä hankkeita, mutta
-  mikään kuvattu tuki ei osta talven kestoa. TN-025 kuvaa <em>sataman</em>: paikallisen
-  alustan, joka kokoaa kotimaiset virrat (biogeeninen CO₂, biokaasu, hukkalämpö, halpa
-  kesäsähkö). Muistio esittää hypoteesin, että satamalta puuttuu ostaja, joka ostaa kestoa,
-  ja omistaja, jolla on tehtävä. Kuopion osa § 05:n laskelmasta on tehty: satama ei maksa itseään
-  lämpönä, ja keston ratkaisee varaston koko, ei moottoriteho. Valtakunnallinen osa,
-  tarvitaanko kestoa ylipäätään, on testaamatta.
+  <strong>Tiivistelmä.</strong> Kuopion kaukolämmön ja sähkön ennakkokirjattu laskelma vertasi
+  18 strategiaa Haapaniemi 2:n jälkeiselle ajalle 48 maailmantilassa. Mikään strategia ei ole paras
+  kaikissa tiloissa. Ilman uutta tuotantoa lämpö maksaa noin 39 €/MWh, eikä hakekattila erotu siitä
+  lämmön hinnassa eikä kylmimmän viikon sähköntuonnissa. Haapaniemi 2:n jatko on halvin lämmössä,
+  jos se maksaa alle noin 90–140 M€. Muistion aiempi ehdotus, satama (metanointi, kaasuvarasto ja
+  moottorit), ei maksa itseään lämpönä. Kylmimmän viikon tuontihuipun ratkaisee polttoainevaraston
+  koko, ei moottoriteho. Muistio kysyy, mitä palveluja sähköistyvä järjestelmä tarvitsee, kuka ne
+  tuottaa ja hankkiiko jokin mekanismi niitä. Kaksi kilpailevaa hypoteesia testataan palvelu
+  kerrallaan: aukkohypoteesin mukaan osa palveluista jää ostamatta, koska ne olivat ennen
+  yhteistuotannon sivutuotteita; sopeutumishypoteesin mukaan nykyiset mekanismit tunnistavat ja
+  hankkivat ne ajoissa. Alustava tulos jakautuu: reservit, inertia ja alueellinen stabiilius
+  hankitaan, viikkojen kestoa ja lämpöhuoltoa sähkökatkon aikana ei. Tarvitaanko viikkojen kestoa
+  lainkaan, on testaamatta.
 </div>
 
 <p class="tag">Alkuperämerkinnät: [D] oma laskelma datasta · [L] ulkoinen lähde ·
 [I] ACI:n sisäinen dokumentti · [A] oletus. Luku ilman merkintää on johdettu samassa
-kappaleessa merkityistä luvuista. Satama on metafora: se tarkoittaa alustaa, joka ottaa
-vastaan eri virtoja, ei satamalaituria.</p>
+kappaleessa merkityistä luvuista. Päättelyn lajit: <strong>havainto</strong> (mitattu tai
+lähteessä), <strong>tulkinta</strong> (ACI:n päättely havainnoista), <strong>arvovalinta</strong>
+(painotus, jota data ei ratkaise). Satama on metafora: alusta, joka ottaa vastaan eri virtoja,
+ei satamalaituri.</p>
 
-<h2>§ 01 — Ongelma: talven tuonti ja sen epävarmuus</h2>
+<h2>§ 01 — Mikä muuttuu: palvelut irtoavat toisistaan</h2>
 
-<p><strong>Talvi nojaa tuontiin.</strong> Fingridin arvion mukaan talvella 2026–2027
-erittäin kylmänä ja tyynenä päivänä kulutus on noin 15 200 MW, kotimaista kapasiteettia on
-käytettävissä enintään 12 000 MW, ja Ruotsista ja Virosta tuodaan noin 3 200 MW [L17].
-Fingridin mukaan sähkötehon riittävyys uhkaa heiketä merkittävästi 2020-luvun lopulla
-kulutuksen kasvaessa [L17]. Talven vaje on tehokysymys: se ratkeaa tunneilla, ei vuosissa.</p>
+<p>Yhteistuotantolaitos tuotti samalla koneella sähköä, lämpöä, inertiaa, oikosulkutehoa,
+jännitetukea, säätöä ja polttoainevaraston keston. Sähköistyvässä järjestelmässä nämä
+palvelut tuottaa yhä useammin eri laite ja eri toimija: lämmön sähkökattila, lämpöpumppu tai
+lämpöreaktori, sähkön tuuli- ja aurinkovoima, stabiiliuden synkronikompensaattori tai
+verkkoa muodostava suuntaaja, säädön akku tai jousto. Muutoksella on hyötyjä ja kustannuksia,
+ja molemmat kuuluvat tähän tarkasteluun.</p>
 
-<p><strong>Pohjoisen ylijäämä hupenee vuositasolla.</strong> Svenska kraftnätin mukaan vienti
-SE1:stä Suomeen jatkuu vuoteen 2029, mutta heikkenee jyrkästi vuodesta 2028, ja Ruotsin
-nettovienti laskee 52 TWh:sta (2025) 16 TWh:iin (2029) [L1]. Lyhyen aikavälin
-markkina-analyysissa SE1:n keskimääräinen ylijäämä supistuu 14 TWh:sta (2026) −1 TWh:iin
-(2030) [L2, kalvo 15]. Sama analyysi kuitenkin sanoo, että SE1 nettotuo vuonna 2030
-<em>Pohjois-Suomesta</em> ja että vienti- ja tuontimäärät lähenevät toisiaan, ei että SE1
-vain toisi [L2, kalvo 24]. Suomen hintataso laskee jakson lopussa suhteessa SE1:een Suomen
-vahvistuvan energiataseen vuoksi [L2, kalvo 16].</p>
+<p><strong>Hyötyjä (havainto).</strong> Kuopion Energian 60 MW:n sähkökattila maksoi 5,3 M€ ja
+maksaa itsensä takaisin alle kahdessa vuodessa; se käy halvan sähkön tunteina ja säästää
+polttoainetta noin 200 GWh vuodessa [L38][L39]. Suomen day-ahead-varteista 36 % oli
+enintään 20 €/MWh (11/2025–10/2026) [D]. Fingridin mukaan reservimarkkinoille on tullut uutta
+joustoa erityisesti sähkökattiloista ja sähkövarastoista [L48], ja tasevastaavien volyymimaksua
+alennettiin 1.7.2026, koska reservien kustannukset jäivät odotettua pienemmiksi [L48].</p>
 
-<p><strong>Mitattu: tuontijaksot ovat viikkojen mittaisia.</strong> 17.1.–17.2.2026 Suomi toi
-sähköä 753 tuntia yhtäjaksoisesti (31 vuorokautta), keskimäärin 2 005 MW ja enimmillään
-3 423 MW; Suomen day-ahead-hinta oli keskimäärin 159 €/MWh [I SM-020 § 01]. Aineiston
-14 400 tunnissa tuontijaksoja oli 367, joista 55 kesti vähintään kaksi vuorokautta ja 6
-vähintään viikon [I SM-020]. Sitova rajoite oli SE1–FI-siirtoyhteys, ei SE1:n ylijäämä:
-SE1 oli Suomea halvempi 98 % tunneista, mutta sähkö ei mahtunut rajan yli. Samaan aikaan
-Suomi vei Viroon keskimäärin 681 MW [I SM-020 § 02–§ 04]. Tuulettomat pakkasjaksot
-(vähätuulisuus ja korkea kulutus yhtä aikaa) ovat lyhyempiä: P90-tasolla noin vuorokausi,
-pisimmillään noin 3,5 vuorokautta [I SP-001 § 02].</p>
+<p><strong>Kustannuksia (havainto).</strong> Länsirannikolla on käytössä, rakenteilla tai
+suunnitteilla lähes 8 000 MW tuulivoimaa ja vähän tahtikoneita. Fingrid rakentaa sinne
+synkronikompensaattorit Arkkukallioon (2030) ja Hirvisuolle (2031), yhteensä noin 110 M€,
+Jylkän (2025) ja Kristiinankaupungin STATCOMin (2027) lisäksi [L45]. Uusilta tuuli- ja
+aurinkovoimaloilta edellytetään tällaisilla alueilla verkkoa vakauttavia ominaisuuksia; ne voi
+toteuttaa omissa suuntaajissa tai liittyjän rakentamilla lisälaitteilla [L46]. Pienen inertian
+tunneille Fingrid hankkii nopeaa taajuusreserviä (FFR), yleensä 0–60 MW vain osalle tunneista [L47].</p>
 
-<p><strong>Mitä tästä ei voi päätellä.</strong> Vuosienergian tase ei kerro, onko SE1:stä
-tuontia saatavilla kylmänä ja tyynenä huipputuntina. Vuositasolla nettotuojaksi kääntyvä
-alue voi viedä osan tunneista ja päinvastoin. SvK:n luvut myös nojaavat ilmoitettuun
-kulutukseen, jota toimijat ovat osin myöhemmin tarkistaneet [L1]. Suurin yksittäinen
-epävarmuus on Stegra: Ruotsin hallitus selvittää valtion osallistumisen tarvetta yhtiön
-rahoitusvajeen vuoksi [L18]. Jos SE1:n teollinen kulutus kasvaa hitaammin, ylijäämä säilyy
-pidempään.</p>
+<p><strong>Tulkinta.</strong> Hyödyt ja kustannukset ovat molemmat tosia, eikä niiden välillä
+ole tässä väitettyä syy-yhteyttä. Sähkökattilan kannattavuus ei maksa kompensaattoria, eikä
+kompensaattori kumoa kattilan hyötyä. Kysymys on, löytääkö jokainen irronnut palvelu
+ostajan.</p>
 
-<p><strong>Kulutuksen jono.</strong> Kantaverkkoon on tehty kulutusta lisäävien hankkeiden
-liityntäkyselyjä yli 100 GW, joista yli puolet datakeskuksia; Suomen huippukulutus on alle
-16 GW [L24]. Kyselyt eivät ole sitovia, eikä suurin osa toteudu. Fingridin nyrkkisäännön
-mukaan jokainen noin 10 TWh:n kulutuksen kasvu vastaa noin 2 GW kulutustehoa ja edellyttää
-noin 5 GW lisää tuotantoa ja noin 1 GW varastoja [L24]. Jokainen kunta kaavoittaa ja mitoittaa
-lämpönsä ikään kuin juuri sen hanke toteutuisi; yhteen kyselyt laskee vain Fingrid, ja vain
-verkon osalta.</p>
+<h3>Kansallinen tausta: talven tuonti</h3>
 
-<p><strong>Nykytila.</strong> ACI:n Winter Endurance Monitor (2.11.2026) näytti Norjan ja
-Ruotsin vesivarannot noin 12 TWh saman viikon mediaanin alapuolella; 11 vuoden jaksossa vain
-yksi vuosi oli alempana [I WEM v2.16.4, § 01; luokkarajat asetettuja [A]]. Mittari on
-viikkotason varanto, ei tehomittari.</p>
+<p>Fingridin arvion mukaan erittäin kylmänä ja tyynenä päivänä talvella 2026–2027 kulutus on
+noin 15 200 MW, kotimaista kapasiteettia on enintään 12 000 MW ja tuontia tarvitaan noin
+3 200 MW; tehon riittävyys uhkaa heiketä 2020-luvun lopulla kulutuksen kasvaessa [L17].
+Svenska kraftnätin mukaan Ruotsin nettovienti laskee 52 TWh:sta (2025) 16 TWh:iin (2029) [L1],
+mutta vuosienergia ei kerro, onko tuontia saatavilla kylmänä ja tyynenä tuntina, ja SvK:n
+luvut nojaavat ilmoitettuun kulutukseen, jota on osin tarkistettu [L1]; suurin yksittäinen
+epävarmuus on Stegran rahoitus [L18].</p>
 
-<p><strong>Kuopio.</strong> Haapaniemen voimalaitos on ENTSO-E:n luettelossa yksi 145 MW:n
-tuotantoyksikkö (polttoaine turve, B08) [L20]; Energiaviraston voimalaitosrekisterissä sama
-laitos on 118,1 MW [L21]. Kumpikaan kattila ei ylitä 100 MW:n rajaa, joten laitoksen
-tuntituotantoa ei julkaista, eikä talven 2025–2026 keskeytysilmoituksia löydy [L20].
-Haapaniemi 2 (1982) poistuu noin vuonna 2035, ja sen noin 65 MWe
-sähköteho katoaa riippumatta siitä, rakennetaanko lämmön korvaajaksi pienydinreaktori;
-Haapaniemi 3 jatkaa [I SM-008, Kuopion kaupungin uusiutuvan energian katselmus]. Ainoa
-julkistettu joustotoimi on sähkökattila, joka lisää kulutusta eikä tuota sähköä
-[I WP-013]. Kuopion kaukolämmön talven energiamaksu on 71,52 €/MWh (alv 0 %) [L16].
-Kuopion kaupunki käynnistää alkuvuodesta 2027 selvityksen energiaomistuksistaan [L19].</p>
+<p>17.1.–17.2.2026 Suomi toi sähköä 753 tuntia yhtäjaksoisesti, keskimäärin 2 005 MW ja
+enimmillään 3 423 MW; hinta oli keskimäärin 159 €/MWh [I SM-020]. Sitova rajoite oli
+siirtoyhteys, ei pohjoisen ylijäämä, ja Suomi vei samaan aikaan Viroon keskimäärin 681 MW.
+Tuulettomat pakkasjaksot ovat lyhyempiä: P90-tasolla noin vuorokausi, pisimmillään noin
+3,5 vuorokautta [I SP-001].</p>
 
-<h3>Kuopio: lämpöä yli tarpeen, sähköä ei</h3>
+<div class="finding">
+  <strong>Havainto 1.</strong> Suomi tuo talvella viikkoja yhtäjaksoisesti, mutta mitattu
+  31 vuorokauden jakso oli hinta, ei niukkuus: sähköä riitti kalliilla. Viikkojen keston
+  tarve on siksi hypoteesi, ei laskettu vaje.
+</div>
+
+<h2>§ 02 — Kaksi hypoteesia ja testi</h2>
+
+<p><strong>Aukkohypoteesi.</strong> Kun yhteistuotanto poistuu, osa sen tuottamista palveluista
+jää ostamatta, koska ne olivat sivutuotteita, joita kukaan ei hankkinut erikseen. Jokainen
+omistaja laskee oikein oman osuutensa, mutta palvelujen arvo kuuluu eri maksajille, eikä kukaan
+laske niitä yhteen.</p>
+
+<p><strong>Sopeutumishypoteesi.</strong> Nykyiset markkina-, verkko-, reservi- ja
+varautumismekanismit tunnistavat irronneet palvelut ja hankkivat ne erikseen ajoissa, ja
+mahdollisesti halvemmin kuin aiempi rakenne.</p>
+
+<p><strong>Testi.</strong> Jokaisesta palvelusta tarkistetaan kolme asiaa: (1) hankkiiko jokin
+mekanismi palvelua, (2) kuinka paljon ja (3) kohdistuuko hankinta niihin tunteihin ja paikkoihin,
+joissa palvelua tarvitaan. Mekanismi, jolla on määrä ja kohdistus, tukee sopeutumishypoteesia.
+Puuttuva mekanismi tukee aukkohypoteesia vain, jos palvelun tarve on osoitettu; muuten
+tulos on avoin. Hypoteesit eivät sulje toisiaan pois: tulos voi jakautua palveluittain.</p>
+
+<p><strong>Mihin Kuopio riittää.</strong> Kuopion aineistolla voidaan mitata lämmön hinta,
+Kuopion sähköntuonti kriittisinä tunteina, polttoainevaraston kesto, vikatilanteen lämpövaje
+ja investoinnit (§ 04). Inertia on pohjoismaisen synkronialueen suure, jännitetuki alueellinen
+ilman avointa aikasarjaa, ja viikkojen keston tarve kansallinen kysymys; näistä muistio
+kokoaa vain sen, mitä lähteet sanovat (§ 03).</p>
+
+<h2>§ 03 — Palvelut ja mekanismit</h2>
+
+<table>
+<tr><th>Palvelu</th><th>Mekanismi ja määrä</th><th>Kohdistus</th><th>Tulos</th></tr>
+<tr><td>Energia</td><td>Vuorokausi- ja päivänsisäiset markkinat</td>
+<td>kaikki tunnit</td><td>ei väitettyä aukkoa</td></tr>
+<tr><td>Säätö ja taajuusreservit (FCR, aFRR, mFRR)</td>
+<td>Fingridin reservimarkkinat; uutta tarjontaa sähkökattiloista ja varastoista; reservikustannukset odotettua pienemmät 2026 [L48]</td>
+<td>tunneittain ja varteittain</td><td>sopeutuminen</td></tr>
+<tr><td>Inertia ja taajuuden muutosnopeus</td>
+<td>FFR, yleensä 0–60 MW Suomessa, hankitaan vain pienen inertian tunneille inertiaennusteen mukaan [L47]</td>
+<td>tunnit, joina inertia on pieni</td><td>sopeutuminen</td></tr>
+<tr><td>Oikosulkuteho ja jännitetuki</td>
+<td>Fingridin kompensaattorit (Jylkkä 2025; Arkkukallio 2030 ja Hirvisuo 2031, noin 110 M€; STATCOM 2027) ja uuden tuotannon vakautusvaatimus [L45][L46]</td>
+<td>länsirannikko, jonne tuulivoima keskittyy; Itä-Suomesta ei lähdettä</td>
+<td>sopeutuminen länsirannikolla; Kuopio auki</td></tr>
+<tr><td>Teho harvinaisina huipputunteina</td>
+<td>Tehoreserviä ei hankittu kausille 2022–2023 eikä 2024–2025 [L49]; Suomessa ei ole vahvistettua kapasiteettimekanismia, ja Fingrid kannattaa kohdennettua mekanismia [L50]; talvienergiatuki valmistelussa [L31]; HVK:n tuotantovaraus 2027–2035 vain vakaviin kriiseihin [L32]</td>
+<td>tunteja, ei viikkoja</td><td>kesken</td></tr>
+<tr><td>Viikkojen kesto</td>
+<td>Ei mekanismia; lähimmät ulkomaiset tuotteet ostavat tunteja (Saksa 10 h [L9], Iso-Britannia 8–22 h [L10])</td>
+<td>—</td><td>ei mekanismia; tarve osoittamatta (Havainto 1)</td></tr>
+<tr><td>Lämpöhuolto sähkökatkon aikana</td>
+<td>Tavoitepäätös 568/2024 nimeää CHP:n ja kaukolämmön turvaamisen [L29]; välineet ostavat sähkötehoa, eivät lämpöä [L31][L32]</td>
+<td>—</td><td>ei mekanismia</td></tr>
+<tr><td>Saartovarmuus (polttoaine kuukausiksi)</td>
+<td>Öljyn varmuusvarastot (90 päivän nettotuonti tai 61 päivän kulutus, direktiivi 2009/119/EY); turve varapolttoaineena huoltovarmuuden vuoksi, esimerkiksi Kuopiossa [L40]</td>
+<td>kriisi</td><td>olemassa, pääosin fossiilinen</td></tr>
+</table>
+
+<div class="finding">
+  <strong>Havainto 2.</strong> Tulos jakautuu palveluittain. Reservit, inertia ja alueellinen
+  stabiilius hankitaan erillisinä palveluina, ja hankinta kohdistuu tunteihin ja paikkoihin,
+  joissa tarve syntyy: nämä tukevat sopeutumishypoteesia. Viikkojen kestolle ja lämpöhuollolle
+  sähkökatkon aikana ei ole mekanismia. Ensimmäisen kohdalla aukkoa ei voi väittää ennen kuin
+  tarve on osoitettu; toisen kohdalla tarve on valtioneuvoston oma tavoite, mutta välinettä ei
+  ole.
+</div>
+
+<p><strong>Tulkinta.</strong> Stabiiliuspalvelut sopeutuvat, koska niillä on yksi vastuullinen
+ostaja (Fingrid), mitattava suure ja kustannuksen kohdistustapa (verkkomaksut tai
+liittymisehto). Kestolla ja lämpöhuollolla näitä ei ole: ostaja voisi olla Energiavirasto,
+Huoltovarmuuskeskus tai kunta, mutta yksikään ei mittaa suuretta. Tämä on testattava selitys,
+ei johtopäätös.</p>
+
+<h2>§ 04 — Kuopio: mitä aineisto riittää mittaamaan</h2>
+
 <table>
 <tr><th>Erä</th><th>Määrä</th><th>Huomio</th></tr>
 <tr><td>Kaukolämmön tuotanto 2024</td><td>1 016 GWh, josta Haapaniemi 985 GWh [L22]</td>
-<td>Haapaniemen kaukolämmön huipputeho 300 MW [L39]</td></tr>
-<tr><td>Öljy lämpökeskuksissa 2024</td><td>18,9 GWh (2023: 1,5 GWh) [L22]</td><td>talven huippu jo nyt öljyllä</td></tr>
+<td>Haapaniemen huipputeho 300 MW [L39]</td></tr>
+<tr><td>Öljy lämpökeskuksissa 2024</td><td>18,9 GWh (2023: 1,5 GWh) [L22]</td><td>talven huippu osin öljyllä</td></tr>
 <tr><td>Kuopion Sähköverkon huipputeho 2024</td><td>121 MW [L22]</td><td>jakeluverkko</td></tr>
-<tr><td>Sähkön tuotanto 2024, Kuopion Energia (vastapaine, pääosin Haapaniemi)</td><td>195,7 GWh [L22 s. 15]; brutto- ja nettotuotannon erottelu on raportin kuvana s. 30, ei tarkistettu</td><td>poistuu, kun lämpö siirtyy muualle</td></tr>
-<tr><td>Sähkökattila, Haapaniemi (vastaanotettu 10.6.2026)</td><td>60 MW sähköä → 60 MW lämpöä; 5,3 M€; takaisinmaksu alle 2 v [L38][L39]</td>
-<td>noin puolet jakeluverkon huipusta ennen kattilaa; käy halvan sähkön tunteina; polttoainesäästö 200 GWh/v, jonka osuudeksi yhtiö ilmoittaa sekä 15 % [L39] että 20 % [L40]</td></tr>
-<tr><td>Turve</td><td>kevään 2026 jälkeen vain varapolttoaineena huoltovarmuuden vuoksi [L40]</td><td>saartovarmuuden kotimainen varasto</td></tr>
-<tr><td>VolagHy, sähkö</td><td>noin 250 MW [L23]</td><td>kaksi kertaa jakeluverkon huippu; joustaa hinnan mukaan</td></tr>
-<tr><td>VolagHy, hukkalämpö kaukolämpöön</td><td>640 GWh/v (hankkeen arvio) [L23]</td>
-<td>vaihtoehdoissa lisäksi 232 GWh/v vesistöön; voi pysähtyä kalliina tunteina</td></tr>
-<tr><td>Pienydinvoimala (YVA, Hepomäki tai Sorsasalo)</td><td>enintään noin 150 MW lämpöä, enintään neljä reaktoria [L43]; yksi LDR-50-moduuli 50 MW, noin 400 GWh/v [A]</td><td>tasainen; ei sähköä; 150 MW on puolet Haapaniemen 300 MW:n huipusta</td></tr>
-<tr><td>Datakeskus, Polarnode Mustakorpi (YVA-ohjelma)</td><td>noin 500 MW sähköä, josta IT-teho noin 385 MW; varavoimageneraattorit noin 1 700 MW polttoainetehoa [L44]</td>
-<td>yli nelinkertainen jakeluverkon huippuun nähden; rakentaminen suunniteltu alkavaksi syksyllä 2027 [L44]; hukkalämpö vaatii lämpöpumput, jotka käyttävät sähköä pakkasella</td></tr>
-<tr><td>Kaasumoottorivoimala, Mustakorpi (YVA-ohjelman VE2)</td><td>200 MW sähköä, polttoaineteho 465–515 MW; LNG noin 1 800 t varastossa [L44]</td>
-<td>säätösähkömarkkinoille; varasto riittää täydellä teholla noin kaksi vuorokautta [A: 13,9 MWh/t]; ei lämmön hyödyntämistä kuvattu</td></tr>
-<tr><td>Datakeskus, YIT Hepomäki</td><td>kokoa ei julkaistu</td><td>tasainen sähkökuorma</td></tr>
-</table>
-<p>VolagHy ja yksi LDR-50 tuottaisivat yhdessä noin 1 040 GWh lämpöä vuodessa, eli koko
-nykyisen kulutuksen. Kesällä tasaiset lähteet kilpailevat pienestä kuormasta, joten kumman
-tahansa investointilaskelma riippuu siitä, toteutuuko toinen. Talven huippuun mikään
-lähteistä ei ole varma, ja yksikään ei korvaa Haapaniemen sähköä. Sähkökattila osoittaa
-suunnan: lämpöyhtiön kannalta kannattava investointi (takaisinmaksu alle kaksi vuotta) lisää
-saman verkon kulutusta 60 MW:lla. Yhtiö kuvaa kattilaa myös varalämmönlähteeksi [L40]; se on
-varalähde polttoaineen katkoksessa, ei sähköpulassa, jolloin lämpö on tuotettava polttamalla. Hepomäen ja Sorsasalon
-asemakaavojen (1276/2025, 2119/2025) peruste on Haapaniemi 2:n lämmön korvaaminen; julkisesta
-aineistosta ei löytynyt arviota, joka käsittelisi näiden hankkeiden yhteisvaikutusta
-kaukolämpöön ja sähköverkkoon. Kaupungin ympäristö- ja rakennuslautakunta vaati sitä
-26.11.2026: jos pienydinvoimala toteutuu, Mustakorven hukkalämpöä ei sen mukaan todennäköisesti
-voida hyödyntää kaukolämpönä, vaikka datakeskus voisi suurimmillaan tuottaa yhtä paljon
-lämpöä kuin pienydinvoimala [L44].</p>
-<p>Mustakorven kaasumoottorivaihtoehto on ensimmäinen Kuopioon suunniteltu suuri ohjattava
-sähköntuotanto. Se vastaa markkinan kysyntään juuri niin kuin tämä muistio ennakoi: jousto
-säätösähkömarkkinoille, tuontipolttoaine ja noin kahden vuorokauden varasto. Kestoa ja
-saartovarmuutta se ei tuota, eikä sen lämpöä ole suunniteltu kaukolämpöön.</p>
-
-<div class="finding">
-  <strong>Havainto 1.</strong> Suomi tuo talvella viikkoja yhtäjaksoisesti, ja sitova
-  rajoite on ollut siirtoyhteys, ei pohjoisen ylijäämä (SM-020). Fingrid ennakoi tehon
-  riittävyyden heikkenevän 2020-luvun lopulla, ja Haapaniemi 2 poistuu 2035. Mitattu
-  31 vuorokauden tuontijakso oli kuitenkin hinta, ei niukkuus: sähköä riitti, mutta
-  kalliilla. Tämä on valmistautumisikkuna, ei laskettu vaje.
-</div>
-
-<h2>§ 02 — Mitä markkina ja valtio jo rakentavat</h2>
-
-<table>
-<tr><th>Hanke</th><th>Mitä</th><th>Tukea / rahoitusta</th></tr>
-<tr><td>VolagHy, Sorsasalo (Kuopio)</td>
-<td>50 000 t/v synteettistä lentopolttoainetta; CO₂ Mondi Powerfluten kartonkitehtaan
-savukaasuista; hukkalämpö Kuopion Energian kaukolämpöön [L5]</td>
-<td>Business Finlandin verohyvitys 150 M€; investointi noin 1 mrd €, rakennusaikana noin
-1 000, käytössä yli 100 työpaikkaa [L5]</td></tr>
-<tr><td>Nordic Ren-Gas</td>
-<td>e-metaanilaitokset kaasun siirtoverkon varrelle: Tampere, Lahti, Kotka, Kerava [L6]</td>
-<td>EIB:n rahoituskehys 680 M€; Tampereen rakentaminen alkamassa 2026 lopulla [L6]</td></tr>
-<tr><td>Puhtaan siirtymän verohyvitys</td>
-<td>37 hanketta, investoinnit yhteensä noin 15 mrd € [L7]</td>
-<td>noin 2 mrd € verohyvitystä; lisäksi 312 M€ avustuksia kuudelle hankkeelle [L7].
-Jatko vuosille 2027–2028 eduskunnassa (HE 249/2026): enintään 20 % ja 150 M€
-konsernia kohden, vähimmäiskoko 50 M€. Mukana uudet pitkäaikaisen sähkövaraston
-teknologiat; sähköntuotanto ei ole tukikelpoista [L7]</td></tr>
-<tr><td>Energiatuki 2027</td>
-<td>suuret uuden energiateknologian demonstraatiot</td>
-<td>valtuuteen esitetty +50 M€ [L7]</td></tr>
+<tr><td>Sähkön tuotanto 2024, Kuopion Energia</td><td>195,7 GWh [L22]</td><td>vastapainetta; poistuu, kun lämpö siirtyy muualle</td></tr>
+<tr><td>Haapaniemi 2 (1982)</td><td>noin 65 MWe, poistuu noin 2035 [I SM-008]</td><td>Haapaniemi 3 jatkaa</td></tr>
+<tr><td>Sähkökattila (10.6.2026)</td><td>60 MW, 5,3 M€ [L38][L39]</td><td>jousto; varalähde polttoainekatkoon, ei sähkökatkoon</td></tr>
+<tr><td>VolagHy (Sorsasalo, eSAF)</td><td>noin 250 MW sähköä; hukkalämpöä 640 GWh/v (hankkeen arvio) [L23]</td><td>joustaa hinnan mukaan; liittymäehtoja ei julkaistu</td></tr>
+<tr><td>Pienydinvoimala (YVA)</td><td>enintään noin 150 MW lämpöä [L43]; LDR-50 noin 400 GWh/v [A]</td><td>ei sähköä; ensimmäinen LDR-50 arvioitu 200–360 M€ [L8]</td></tr>
+<tr><td>Datakeskus, Mustakorpi (YVA-ohjelma)</td><td>noin 500 MW sähköä; kaasumoottorivaihtoehto 200 MW, LNG-varasto noin kaksi vuorokautta täydellä teholla [L44][A: 13,9 MWh/t]</td><td>lautakunta vaati yhteisvaikutusten arviota [L44]</td></tr>
 </table>
 
-<div class="finding">
-  <strong>Havainto 2.</strong> Rahaa on, ja hankkeita syntyy. Kuvatut tuet eivät kuitenkaan
-  osta alueellista talvikestoa, eikä niiden ehdoissa ole sellaista velvoitetta. Verohyvityksen
-  jatko tukee uutta pitkäaikaista varastointia mutta ei sähköntuotantoa, joten sataman
-  varasto voisi olla tukikelpoinen mutta talvella sähköä tuottava osa ei. Suuri elektrolyysikuorma
-  voi syventää talven vajetta, jos se ei jousta; VolagHyn liittymäehtoja ei ole julkaistu.
-</div>
-
-<p>Sama asetelma näkyy SE1:ssä: Pohjois-Ruotsin teollinen sähköistyminen on se kulutus,
-joka supistaa Ruotsin vientiä [L1][I WP-015].</p>
-
-<h2>§ 03 — Satama: alusta, ei laitos</h2>
-
-<p><strong>Tehtävä.</strong> Satama ei ole reservi. Pelkkänä reservinä halvin ratkaisu on
-öljyllä käyvä moottori tai kaasuturbiini (§ 05). Satama on yhteistuotannon seuraaja: kun
-kaukolämpö irtoaa sähköstä (sähkökattilat, lämpöpumput, LDR-50), paikallinen ohjattava
-sähköntuotanto katoaa, ellei sitä kanna jokin muu kuin lämpö. Satama yrittää kantaa sen
-usealla tuotteella (§ 04). Kysymys on, maksavatko ne sen, mitä reservimarkkina ei maksa.</p>
-
-<p>Satama ottaa vastaan virtoja ja valitsee menetelmät sen mukaan, mitä paikassa on.
-Rakenteena se on TN-001:n neljän ominaisuuden solmu (säädettävä tuotanto, kemiallinen
-varasto, lämpöankkuri, markkinarajapinta) ja TN-018:n alusta, johon moduulit liitetään
-sopimuksina. Menetelmiä on monta — elektrolyysi, metanointi, metanolisynteesi, mädätys,
-lämmön kausivarastointi — ja yksikään niistä ei ole oikea kaikkialla.</p>
-
-<h3>Kuopion virrat</h3>
-<table>
-<tr><th>Virta</th><th>Määrä</th><th>Huomio</th></tr>
-<tr><td>Biokaasu, Gasum Kuopio (Heinälamminrinne)</td><td>35 GWh/v kapasiteetti [L3]</td>
-<td>lietteet, biojäte, elintarviketeollisuuden sivuvirrat [L3]</td></tr>
-<tr><td>Biokaasu, Suomen Lantakaasu Kiuruvesi</td><td>noin 125 GWh/v nesteytettyä [L4]</td>
-<td>satelliittilaitokset Lapinlahti, Sonkajärvi, Nurmes kuljettavat biometaanin Kiuruvedelle [L4]</td></tr>
-<tr><td>CO₂ biokaasun jalostuksesta</td><td>Kiuruvesi: talteenottokapasiteetti 17 500 t/v; investointituki 2,8 M€ myönnetty 9/2026 [L41]</td>
-<td>rakennettava, käynnistyttävä viimeistään 2030 ja oltava käytössä vähintään 2035 loppuun [L41]; tarkoitettu e-polttoaineiden tuotantoon, ostajaa ei ole julkistettu; Gasum Kuopion kaasusta ei ole tietoa erillisestä CO₂-virrasta. Laskennallinen yläraja molemmille laitoksille noin 21 kt/v [A: 0,13 t/MWh]</td></tr>
-<tr><td>CO₂ Mondi, Sorsasalo</td><td>suuri</td><td>suunniteltu VolagHyn raaka-aineeksi [L5]</td></tr>
-<tr><td>CO₂ Haapaniemi 3</td><td>—</td><td>varalähde, jos biokaasun virta ei riitä</td></tr>
-<tr><td>Halpa sähkö</td><td>36 % varteista ≤ 20 €/MWh (11/2025–10/2026) [D]</td>
-<td>FI day-ahead, ENTSO-E; yksi vuosi</td></tr>
-<tr><td>Vesireitit</td><td>sisävedet</td>
-<td>biomassan proomukuljetus (CN-012); merivientiä ei ole</td></tr>
-</table>
-
-<p><strong>Mitoitus [A].</strong> Laskennallinen yläraja: 21 kt CO₂:a riittää metanoituna
-noin 105 GWh:iin e-metaania vuodessa (noin 5,0 MWh/t CO₂, lähes täysi hiilen hyödyntäminen).
-Biometaania ja e-metaania on yhteensä noin 265 GWh. Moottoreissa noin 45 %:n hyötysuhteella
-se antaa noin 120 GWh sähköä, mikä vastaa vuosienergiana noin 1 800 tuntia 65 MW:n teholla.
-Todellinen CO₂-virta on pienempi: ainoa rahoitettu talteenotto on Kiuruveden 17 500 t/v
-(noin 88 GWh e-metaania, noin 1 700 tuntia). Se on rahoitettu suunniteltu kapasiteetti, ei
-nykyinen virta, ja se on tarkoitettu e-polttoaineisiin [L41]. Jos se sidotaan muualle, satamalle jää vain biometaani: noin 160 GWh, noin 72 GWh sähköä,
-noin 1 100 tuntia. Myös biometaani on kapasiteetti, ei toteutunut tuotanto: Kiuruveden laitos
-aloitti 2026 [L4].</p>
-
-<p>Kaksi tarkennusta. (1) Noin 72 GWh tästä sähköstä tulee jo olemassa olevasta
-biometaanista; elektrolyysiketju tuo noin 47 GWh. Ketjun sähköstä sähköksi -hyötysuhde on
-noin 25 %, ennen varastoinnin, nesteytyksen ja apulaitteiden sähköä. (2) Elektrolyysi
-30 MW:n teholla 73 %:n käyntiasteella käyttää noin 192 GWh sähköä vuodessa. Halpoja
-varttitunteja (≤ 20 €/MWh) oli vuodessa 36 % [D]; jos elektrolyysi käy vain niinä, 30 MW
-käyttää noin 95 GWh. Sama energia pelkkinä halpoina tunteina vaatisi noin 60 MW:n
-elektrolyysin. Valinta näiden välillä on talouslaskelman ydin.</p>
-
-<p><strong>Mitä vuosienergia ei osoita.</strong> 1 800 tuntia on vuosisumma, ei taattu
-talven varanto. Kestoväite vaatii vielä: varaston muodon ja koon (paineistettu, nesteytetty,
-verkko), lataus- ja purkutehon (65 MWe vaatii noin 144 MW kaasun polttotehoa), häviöt ja
-metaanivuodot, moottoreiden käytettävyyden sekä sen, kuinka suuri osa biometaanista on
-vapaata. Gasum Kuopion 35 GWh on kapasiteetti, ei toteutunut tuotanto [L3]. Biokaasun CO₂
-syntyy useassa paikassa (Kuopio, Kiuruvesi, satelliittilaitokset), joten keräys ja kuljetus
-on selvitettävä laitoksittain.</p>
-
-<p><strong>Kaksi rajoitetta.</strong> (1) Sama kaasu ei voi mennä kahteen paikkaan:
-biometaani on myyty raskaalle liikenteelle. Jokainen talven sähköksi varattu megawattitunti
-on pois tankeista, ja tämä vaihtoehtoiskustannus on hinnoiteltava. (2) Kuopiosta ei ole
-vesireittiä merelle, joten CO₂:n vienti pysyvään varastoon (vrt. § 06) olisi maitse pitkä ja
-kallis. Vientivaihtoehto ei aseta CO₂:lle Kuopiossa lattiahintaa, mikä tekee paikallisesta
-käytöstä suhteellisesti edullisemman kuin rannikolla.</p>
-
-<h3>Työnjako muiden kanssa</h3>
-<ul>
-  <li><strong>Lämpö.</strong> Pohjalämmön voi hoitaa pienydinreaktori (LDR-50, 50 MW lämpöä) tai lämmön kausivarasto
-  (Vantaan Varanto: 90 GWh, valmis 2028, arvio 200 M€ [L15]). Kumpikaan ei tuota sähköä.
-  Satamaa ei siksi mitoiteta lämmölle. LDR-50:n luvut ovat muuttuneet: Steady Energyn
-  listautumisasiakirjoissa (9/2026) sarjareaktori maksaa 75–150 M€ ja ensimmäinen laitos
-  200–360 M€, jonka rahoitus on auki; ensimmäisen laitoksen käyttöönotto on 2034. Yhtiöllä
-  ei ole sitovaa tilausta, ja kustannukset perustuvat oletuksiin, koska yhtään LDR-50:tä ei
-  ole rakennettu [L8]. Aiempi arvio oli 100 M€ ja seitsemän vuotta lupineen. Yhtiö tarjoaa
-  myös mallia, jossa reaktori jää sen omistukseen ja lämpö myydään palveluna [L8].
-  Fortumilla on yksinoikeus Steady Energyn laitosten käyttö- ja kunnossapitopalveluihin
-  Suomessa ja Ruotsissa, ja se on sijoittanut yhtiöön 2,1 M€ [L35]; ks. § 06.
-  Ensimmäinen laitos maksaisi kaksi–kolme kertaa Kuopion Energian vuoden liikevaihdon, ja
-  käyttöönotto osuu Haapaniemi 2:n poistumisen kohdalle ilman pelivaraa.</li>
-  <li><strong>Datakeskukset.</strong> Kajaanin malli (§ 06) osoittaa, että datakeskus
-  mahtuu satamaan, kun hukkalämpö ei ylitä paikallista lämpönielua tai sille on varasto, ja
-  liittymä joustaa talven huipputunteina.</li>
-  <li><strong>VolagHy.</strong> Sorsasalon eSAF-laitos ei kilpaile sataman kanssa CO₂:sta.
-  Sen elektrolyysikuorma on kuitenkin Kuopion talven kannalta ratkaiseva: joustava liittymä
-  (SM-011, sähkömarkkinalain etusijamenettely) tekee siitä resilienssin osan, joustamaton
-  syventää aukkoa.</li>
-</ul>
-
-<h3>Vertailu: Oulu, Varkaus, Tampere</h3>
-<table>
-<tr><th>Paikka</th><th>Erityispiirre</th></tr>
-<tr><td>Oulu</td><td>rannikolla: CO₂:n vienti meritse mahdollinen, mikä asettaa paikalliselle käytölle lattiahinnan; biovoimalaitos ja sähkökattilat; PtX-investointipäätös viivästynyt [I WP-019 § 03]</td></tr>
-<tr><td>Varkaus</td><td>teollinen ankkuri (Stora Enso) ja klusteri, PtX puuttuu [I WP-019 § 03]</td></tr>
-<tr><td>Tampere</td><td>kaasuverkon varrella: e-metaani syötetään verkkoon ja myydään liikenteelle (Ren-Gas, Gasum) [L6]; markkina toimii, satamalta puuttuu kesto</td></tr>
-</table>
-
-<h2>§ 04 — Mitä satama tuottaa ja miten se mitataan</h2>
-
-<table>
-<tr><th>Tuotos</th><th>Mittari</th><th>Nykyinen vertailumeno</th></tr>
-<tr><td>Talven kesto</td><td>taattu MW talvella ja vuorokaudet nimellisteholla</td>
-<td>kapasiteettimekanismien ja tehoreservin hinnat (§ 05)</td></tr>
-<tr><td>Saartovarmuus</td><td>vuorokaudet ilman tuontipolttoainetta</td>
-<td>turpeen huoltovarmuustuki 8 M€/v ja HVK:n varmuusvarastointi 10 M€
-[I WP-019 § 2.1, SM-010]</td></tr>
-<tr><td>Kotimaisen hiilen kierto</td><td>t CO₂/v hyödynnettynä</td><td>korvatun fossiilisen polttoaineen arvo (päästöoikeus, jakeluvelvoite); hiilenpoistohyvitys vain pysyvästä varastoinnista, ei kierrosta</td></tr>
-<tr><td>Jousto</td><td>MW joustavaa kuormaa ja tuotantoa reservimarkkinoilla</td><td>Fingridin reservihinnat</td></tr>
-<tr><td>Osaaminen</td><td>koulutetut tekijät/v; hankkeen n+1 aika- ja kustannusetu</td><td>T&amp;K- ja koulutusmenot</td></tr>
-</table>
-
-<p><strong>Kierto ei ole poisto.</strong> Kun biogeeninen CO₂ sidotaan e-metaaniin ja
-poltetaan moottorissa, hiili palaa ilmakehään. Kierto korvaa fossiilista polttoainetta ja
-tuottaa varastoitavaa energiaa, mutta se ei ole hiilenpoistoa; negatiivinen päästö vaatii
-pysyvän varastoinnin. Muistio ei arvioi polttoaineiden ilmastovaikutusta. Metsäbiomassan
-luokat (teollisuuden sivuvirrat, hakkuutähteet, ranka- ja kokopuu) eroavat hiilitaseeltaan,
-eikä niille anneta tässä samaa neutraaliusoletusta.</p>
-<p><strong>Kesto ja kotimaisuus ovat eri tuotteita.</strong> Kestona öljy on kotimaista
-polttoainetta parempi: se säilyy vuosia ilman häviöitä, ja öljyn varmuusvarastot ovat jo
-olemassa (EU edellyttää varastot, jotka vastaavat 90 päivän nettotuontia tai 61 päivän kulutusta, kumpi on suurempi; direktiivi 2009/119/EY). Kotimaisen
-raaka-aineen lisäarvo on saartovarmuus: kun tuonti on poikki kuukausia ja varastot
-hupenevat, biokaasu, hake ja turve uusiutuvat, öljy ei. Saartovarmuus on huoltovarmuutta,
-ja sen ostaja on Huoltovarmuuskeskus, ei sähkömarkkina eikä kunta. Polttoaineeseen
-käytetty raha jää maakuntaan, mutta se on aluetaloutta, ei toimitusvarmuutta, eikä sitä
-lasketa tässä tuotteeksi.</p>
-
-<h2>§ 05 — Hinta: talvisähkön vaihtoehdot samalla mittarilla</h2>
-
-<p>v0.1:n esimerkkilaskelma (50 MW e-metanolisolmu) vedetään pois: se laski väärää
-kohdetta, ja katselmointi löysi siitä virheitä (hintadatan aikakäsittely, FCR-D:n ja
-CO₂-vähennyksen yhteensopimattomuus, väärä havainto muuttuvista kuluista). Löydökset on
-tarkistettu ja kirjattu ogas3-repoon.</p>
-
-<p>Laskentayksikkö on yksi satama. Vaihtoehtoja verrataan saman toimitusvelvoitteen
-mukaan: luotettava teho valituilla säävuosilla, kesto nimellisteholla, latausmahdollisuus,
-vaste ja käyttöönottoajankohta. Vaihtoehdot Kuopiolle:</p>
-
-<table>
-<tr><th>Vaihtoehto</th><th>Vahvuus</th><th>Heikkous</th><th>Tarvittava data</th></tr>
-<tr><td>Haapaniemen CHP:n säilyttäminen kapasiteettisopimuksella</td>
-<td>olemassa, kytketty, henkilöstö; polttoainevarasto (turve, hake) on kestoa ilman PtX-kierron häviöitä;
-tuottaa myös kaukolämpöä</td>
-<td>sulkemisen taloudellinen syy varmistamatta; eliniän jatkon riskit</td>
-<td>eliniän jatkon kustannus, polttoaine, päästöt, käytettävyys; lämpötulo hyvitettävä</td></tr>
-<tr><td>Satama (metanointi, varasto, moottorit)</td>
-<td>kotimaiset virrat, joustava kesäkuorma</td>
-<td>sähköstä sähköksi noin 25 %; biometaanin vaihtoehtoiskustannus; kesto osoittamatta (§ 03)</td>
-<td>komponenttien hinnat, varaston mitoitus, biometaanin sopimukset</td></tr>
-<tr><td>Erilliset moottorit tai turbiini kaasuverkon tai -varaston polttoaineella</td>
-<td>vertailukohta, joka erottaa integroinnin hinnan</td>
-<td>polttoaine fossiilista tai ostettua biometaania</td>
-<td>investointi, polttoaine, de-rating</td></tr>
-<tr><td>Kysyntäjousto ja joustavat elektrolyysiliittymät</td>
-<td>ei uutta tuotantoa; VolagHy ja datakeskukset suuria kuormia</td>
-<td>vaikutus taattava: kuorman on oltava päällä juuri vajetunteina</td>
-<td>perustaso, saatavuusvelvoite, aktivointi- ja sanktioehdot</td></tr>
-<tr><td>Öljyreservi (moottori tai kaasuturbiini, polttoaine varastosta)</td>
-<td>halvin megawatti pelkäksi reserviksi; kesto varastosta; malli käytössä (Forssa, Huutokoski,
-Kellosaari öljy-kaasuturbiineina ENTSO-E:n luettelossa [L20])</td>
-<td>tuontipolttoaine ja fossiilinen; ei muita tuotteita</td>
-<td>investointi, de-rating, varastointi</td></tr>
-<tr><td>Osuus sähkö-SMR:stä</td>
-<td>suuri vakaa teho</td>
-<td>mittakaava ja kustannushistoria; LDR-50 tuottaa lämpöä, ei sähköä, ja ensimmäinen
-laitos on arvioitu 200–360 M€:ksi [L8]</td>
-<td>kustannushaarukka, aikataulu</td></tr>
-<tr><td>Tuonti, siirto ja akut</td>
-<td>siirto ja tuontisopimukset; akut voidaan sijoittaa Kuopioon</td>
-<td>pitkissä yhtäaikaisissa vajeissa akun lataus ja tuonnin saatavuus rajoittavat</td>
-<td>sitovan tuonnin hinta, akkujen mitoitus ja kustannus</td></tr>
-</table>
-
-<p><strong>Ulkoinen mittapuu.</strong> Saksan ensimmäisessä kapasiteettihuutokaupassa
-(StromVKG, tulokset 3.11.2026) koko 5,16 GW meni kaasuvoimaloille 15 vuoden sopimuksin,
-ja keskimääräinen hinta oli 155 296 € luotettavalta megawatilta (rMW) vuodessa, kun
-hintakatto oli 244 000 € [L9]. Tämä kierros osti kestoa tunteina: laitoksen on pystyttävä
-syöttämään verkkoon vähintään 10 tuntia yhtäjaksoisesti 80 %:lla tehostaan, ja akut jäivät
-käytännössä ulos [L9]. Jos Haapaniemi 2:n 65 MW vastaisi 65 rMW:a, sama hinta olisi noin
-10 M€ vuodessa. Muunto nimellisestä luotettavaan tehoon on tekemättä, joten luku on
-suuruusluokka, ei raja. Saksan tuote ei ota kantaa polttoaineen alkuperään eikä viikkojen
-kestoon.</p>
-
-<p><strong>Öljyreservi on vertailukohta.</strong> Jos tuote on pelkkä reservi muutamaksi
-tunniksi vuodessa, öljyreservi voittaa. Päästökauppa ei muuta tätä: muutaman sadan tunnin
-vuosikäytöllä päästöoikeuksien kustannus on pieni [A]. Päästökauppa sulkee jatkuvasti
-käyvää yhteistuotantoa mutta jättää harvoin käyvän fossiilisen varavoiman. Sataman on
-katettava kustannuseronsa öljyreserviin muilla tuotteilla: saartovarmuudella, hiilen
-kierrolla, kaukolämmöllä ja kesän joustolla. Jos ne eivät riitä, öljyreservi on oikea
-vastaus, ja se on hyväksyttävä tulos. Teknisenä ja taloudellisena vertailukohtana öljyreservi
-pysyy; kapasiteettimekanismin hankintaan uusi öljylaitos ei kuitenkaan kelpaa päästörajan vuoksi
-(ks. Kuopion laskelma alla).</p>
-
-<p><strong>Päätössääntö.</strong> Ensin lasketaan, tarvitaanko kestoa: tuntitason
-säävuosisarjoista vajeen syvyys, kesto ja jakamatta jäävä energia (§ 01:n vuositase ei
-korvaa tätä). Osa on tehty: SM-020 mittaa tuontijaksojen keston ja sitovan rajoitteen,
-SP-001 tuulettomien pakkasjaksojen keston. Auki on, milloin tuonti muuttuu hinnasta
-niukkuudeksi. Jos tarvetta ei ole, reserviä ei osteta. Jos tarve on, verrataan vaihtoehtoja
-saman velvoitteen kustannuksella, lämpö ja muut tuotot hyvitettyinä. Jos satama on halvin
-tai sen lisähyödyt kattavat kustannuseron, mutta nykysäännöt eivät maksa tuotteesta,
-mekanismiaukko on uskottava diagnoosi. Muuten kyse on kannattamattomasta taloudesta, ei
-puuttuvasta ostajasta.</p>
-<p>Vertailun CHP-rivi ei ole sataman kilpailija vaan saman velvoitteen halvin nykytapa. Jos
-olemassa olevan CHP:n käyttöiän pidennys on halvin tapa täyttää kesto, se muuttaa sataman
-ajoitusta ja laajuutta, ei sen muita tehtäviä (hiilen kierto, kemiallinen varasto). Satama
-rakentuu tällöin CHP-alustan päälle (§ 03).</p>
-
-<h3>Ensimmäinen laskelma: Kuopion lämpö ja kylmin viikko</h3>
 <p>Kuopion osa laskelmasta on tehty [I K-PÄÄTÖS]. Asetelma ennakkokirjattiin, ja jokainen
-menetelmämuutos lukittiin ennen ajoa. Malli vertaa 18 strategiaa Haapaniemi 2:n jälkeiselle
-ajalle 48 maailmantilassa (VolagHy, Mustakorpi, SMR:n aikataulu, hakkeen hinta) tuntitasolla
-vuoden 2024 ja talven 2025–2026 säällä. Mittarit ovat rinnakkaisia, eikä niitä yhdistetä
-indeksiksi: lämmön hinta (€/MWh), Kuopion sähkön tuonti kylmimmän viikon 168 tuntina,
-lämpövaje suurimman yksikön vikatilanteessa ja investointi.</p>
-<p>Laskelma ei vastaa päätössäännön ensimmäiseen kysymykseen. Se mittaa Kuopion omaa tuontia,
-ei sitä, tarvitaanko Suomessa kestoa. Siihen vastaa vain valtakunnallinen säävuosiaineisto.</p>
-<p>Lukitut tulokset:</p>
+menetelmämuutos lukittiin ennen ajoa. Malli vertaa 18 strategiaa 48 maailmantilassa (VolagHy,
+Mustakorpi, SMR:n aikataulu, hakkeen hinta) tuntitasolla vuoden 2024 ja talven 2025–2026
+säällä. Mittarit ovat rinnakkaisia, eikä niitä yhdistetä indeksiksi: lämmön hinta,
+Kuopion sähkön tuonti kylmimmän viikon 168 tuntina, lämpövaje suurimman yksikön
+vikatilanteessa ja investointi.</p>
+
+<p>Lukitut tulokset (havaintoja mallin sisällä):</p>
 <ol>
   <li><strong>Mikään strategia ei ole paras kaikissa tiloissa.</strong> Lämmön hinnalla välit
-  menevät päällekkäin kaikissa 48 tilassa. Kylmimmän viikon tuonnilla HP2:n jatko on paras
-  36 tilassa. Lopuissa 12:ssa voittavat moottorit, mutta niissä VolagHyn ja Mustakorven
-  kuorma nostaa tuonnin 810–840 MW:iin, ja ero on enintään 1,5 %.</li>
-  <li><strong>Nollavaihtoehtoa on vaikea lyödä.</strong> Ilman uutta tuotantoa (Haapaniemi 3,
-  sähkökattila, öljykattilat) lämpö maksaa noin 39 €/MWh. Hakekattila (34–43 €/MWh,
-  investointi 76–104 M€) ei erotu siitä lämmön hinnassa eikä kylmimmän viikon tuonnissa:
-  kummallakin huippu on 86 MW vuoden 2024 säällä. Kattila ostaa suojan öljyn hintaa ja
-  varakattiloiden menetystä vastaan.</li>
-  <li><strong>Haapaniemi 2:n jatko on halvin lämmössä, jos jatko maksaa alle noin 90–140 M€,
-  ja paras sähkötehossa tiloissa ilman suurten hankkeiden kuormaa.</strong> Sen tuontihuippu on
-  15–16 MW, koska 70 MWe käy koko viikon ilman varastorajaa. Jatkon kiinteät käyttökulut
-  puuttuvat laskelmasta, ja puute suosii jatkoa.</li>
+  menevät päällekkäin kaikissa 48 tilassa. Kylmimmän viikon tuonnilla Haapaniemi 2:n jatko on
+  paras 36 tilassa; lopuissa 12:ssa VolagHyn ja Mustakorven kuorma nostaa tuonnin 810–840 MW:iin,
+  ja strategioiden ero on enintään 1,5 %.</li>
+  <li><strong>Nollavaihtoehtoa on vaikea lyödä.</strong> Ilman uutta tuotantoa lämpö maksaa noin
+  39 €/MWh. Hakekattila (34–43 €/MWh, 76–104 M€) ei erotu siitä lämmön hinnassa eikä
+  kylmimmän viikon tuonnissa (kummallakin huippu 86 MW vuoden 2024 säällä); se ostaa suojan
+  öljyn hintaa ja varakattiloiden menetystä vastaan.</li>
+  <li><strong>Haapaniemi 2:n jatko on halvin lämmössä, jos se maksaa alle noin 90–140 M€, ja
+  paras sähkötehossa tiloissa ilman suurten hankkeiden kuormaa.</strong> Tuontihuippu on
+  15–16 MW, koska 70 MWe käy koko viikon. Jatkon kiinteät käyttökulut puuttuvat, ja puute
+  suosii jatkoa.</li>
   <li><strong>Satama ei maksa itseään lämpönä.</strong> PtX-ketju tekee strategiasta
   2–6 €/MWh kalliimman kuin sama hakekattila ja samat moottorit ilman sitä.</li>
   <li><strong>Varasto ratkaisee huipun, moottoriteho keskiarvon.</strong> 55 MWe moottoreita
-  laskee kylmimmän viikon keskituonnin 60 MW:sta 15 MW:iin, mutta huippua vain 22–23 MW.
-  15 GWh:n polttoainevarasto riittää 136 tunniksi 168:sta, ja huippu osuu tunneille, joilta
-  polttoaine loppui. Koko viikon kattaminen vaatisi noin 18,5 GWh. Tämä on § 04:n
-  kestomittari (vuorokaudet nimellisteholla) laskettuna.</li>
-  <li><strong>Kolmen SMR-moduulin ostovelvoite (take-or-pay) ei ole kilpailukykyinen yhdessäkään
-  tutkitussa tilassa</strong> tutkituilla kustannuksilla (käyttökulu 19–50 €/MWh). Kesällä sen lämmöstä jää käyttämättä 375 GWh vuodessa jo ilman VolagHyta.</li>
+  laskee keskituonnin 60 MW:sta 15 MW:iin mutta huippua vain 22–23 MW, koska 15 GWh:n
+  polttoaine riittää 136 tunniksi 168:sta. Koko viikko vaatisi noin 18,5 GWh.</li>
+  <li><strong>Kolmen SMR-moduulin ostovelvoite ei ole kilpailukykyinen yhdessäkään tutkitussa
+  tilassa</strong> tutkituilla kustannuksilla (käyttökulu 19–50 €/MWh). Kesällä sen lämmöstä
+  jää käyttämättä 375 GWh vuodessa jo ilman VolagHyta.</li>
 </ol>
-<p>Mekanismiaukon testi. Omana investointina moottorit nostavat lämmön hinnan
+
+<p><strong>Ulkoinen mittapuu.</strong> Omana investointina moottorit nostavat lämmön hinnan
 39–57 €/MWh:iin, ulkopuolisen rahoittamina 34–44 €/MWh:iin. Eron kattaminen vaatii
-ulkopuoliselta maksajalta 100–229 €/kW vuodessa. Saksan kapasiteettihuutokaupan keskihinta,
-noin 155 €/kW vuodessa, osuu tälle välille [L9]. 55 MW:n moottoreille se olisi noin
-8,6 M€ vuodessa, Kuopion välillä 5,5–12,7 M€. Tuotteet eivät kuitenkaan ole samoja. Saksan
-vähimmäisvaatimus on 10 tuntia 80 %:n teholla, ja Kuopion 168 tuntia on tutkimusikkuna, ei
-perusteltu hankintavaatimus. Muunto luotettavaan tehoon on lisäksi tekemättä. Vertailu
-oikeuttaa jatkotutkimuksen, mutta ei osoita mekanismiaukkoa todeksi.</p>
-<p>Päästöraja. Mallinnettu uusi moottori ylittää öljyllä sähkömarkkina-asetuksen
-2019/943 artiklan 22(4) rajan 550 g CO₂/kWh (593 g/kWh) ja alittaa sen kaasulla
-(402 g/kWh). Raja koskee laitoksia, joiden kaupallinen tuotanto alkoi 4.7.2019 tai myöhemmin.
-Ennen sitä aloittanut laitos suljetaan pois vain, jos se ylittää sekä 550 g CO₂/kWh että
-vuotuisen 350 kg CO₂/kWe; harvoin ajettava reservi voi alittaa jälkimmäisen. Uusi
-öljyreservi ei siis kelpaa kapasiteettimekanismiin, olemassa oleva voi kelvata. Luvut ovat
-mallin laskennallisia arvoja, eivät oikeudellinen kelpoisuusarvio.</p>
+100–229 €/kW vuodessa. Saksan ensimmäisen kapasiteettihuutokaupan keskihinta, noin
+155 €/kW vuodessa, osuu tälle välille [L9]. Tuotteet eivät ole samoja: Saksan vähimmäisvaatimus
+on 10 tuntia 80 %:n teholla, ja Kuopion 168 tuntia on tutkimusikkuna, ei perusteltu
+hankintavaatimus. Vertailu oikeuttaa jatkotutkimuksen, ei enempää.</p>
+
+<p><strong>Päästöraja.</strong> Mallinnettu uusi moottori ylittää öljyllä
+sähkömarkkina-asetuksen 2019/943 artiklan 22(4) rajan 550 g CO₂/kWh (593 g/kWh) ja alittaa sen
+kaasulla (402 g/kWh). Raja koskee 4.7.2019 tai myöhemmin tuotannon aloittaneita laitoksia;
+sitä vanhempi suljetaan pois vain, jos se ylittää sekä 550 g CO₂/kWh että vuotuisen
+350 kg CO₂/kWe. Uusi öljyreservi ei siis kelpaa kapasiteettimekanismiin, olemassa oleva voi
+kelvata. Luvut ovat mallin arvoja, eivät oikeudellinen kelpoisuusarvio.</p>
+
 <p><em>Arvausskenaario, ei lukittu tulos.</em> Kun puuttuvat syötteet korvataan arvioilla
 (Haapaniemi 2:n jatko 30–80 M€ kymmenen vuoden annuiteetilla, VolagHyn lämpö 5–25 €/MWh),
 jatko maksaa 29,7–36,1 €/MWh. Lähes poltottomaan lämmöntuotantoon siirtyminen (kolme
 SMR-moduulia, polttoa 1–4 % lämmöstä) maksaa peruskysynnällä ilman VolagHyta ja Mustakorpea
-7,5–54 €/MWh enemmän kuin
-halvin polttava vaihtoehto, noin 8–55 M€ vuodessa. Maalämpöön siirtyvä kysyntä ja VolagHy
-nostavat eron enintään 87 €/MWh:iin. Yksi joustavasti ostettu moduuli kestää kysynnän laskun,
-mutta kattaa vain kolmanneksen lämmöstä.</p>
+7,5–54 €/MWh enemmän kuin halvin polttava vaihtoehto, noin 8–55 M€ vuodessa; maalämpöön
+siirtyvä kysyntä ja VolagHy nostavat eron enintään 87 €/MWh:iin. Yksi joustavasti ostettu
+moduuli kestää kysynnän laskun mutta kattaa vain kolmanneksen lämmöstä.</p>
+
 <p>Avoimet syötteet, joiden tarkentaminen voi muuttaa tulosta: Mustakorven lämmön hinta,
-Haapaniemi 2:n kiinteät käyttökulut (puute suosii jatkoa), moottorien hinta, Calogenan
-moduulien investointi sekä VolagHyn toteutuminen.</p>
+Haapaniemi 2:n kiinteät käyttökulut, moottorien hinta, Calogenan moduulien investointi sekä
+VolagHyn toteutuminen.</p>
 
 <div class="finding">
   <strong>Havainto 3.</strong> Kuopion laskelma ei tue satamaa lämpöinvestointina tutkituilla
   kustannuksilla. Kylmimmän viikon kestoa tuottavat moottorit ja käytettävissä oleva
-  polttoainevaranto; PtX-ketjun välttämättömyyttä tämä laskelma ei osoita. Moottoreiden osalta
-  mekanismiaukko on uskottava hypoteesi: niiden vaatima maksu on samaa suuruusluokkaa kuin
-  Saksan kapasiteettihinta, mutta tuotteiden kestovaatimukset eroavat olennaisesti. PtX:n
-  mahdollinen lisäarvo on toinen kysymys: kotimainen hiilen kierto, varannon täydentäminen,
-  kun ulkoiset polttoainevirrat katkeavat, ja saartovarmuus. Niiden arvoa ei ole osoitettu,
-  eikä yhdistelmälle ole tunnistettu ostajaa. Yhteistuotannon jatko on Kuopiossa vahva vertailuvaihtoehto,
-  mutta sen kokonaiskustannus on auki.
+  polttoainevaranto; PtX-ketjun välttämättömyyttä laskelma ei osoita. Yhteistuotannon jatko on
+  Kuopiossa vahva vertailuvaihtoehto, mutta sen kokonaiskustannus on auki.
 </div>
 
-<p class="tag">Valtakunnallinen osa tehdään, kun tuntisarjat sekä komponenttien ja CHP:n
-kustannukset ovat lähteellisiä. Tämä versio ei esitä lukuja, joita ei ole.</p>
+<h2>§ 05 — Satama yhtenä vaihtoehtona</h2>
 
-<h2>§ 06 — Keittäjä: ostaja ja omistaja, ei uusi organisaatio</h2>
+<p>Satama on paikallinen alusta, joka kokoaa kotimaiset virrat (biogeeninen CO₂, biokaasu,
+hukkalämpö, halpa kesäsähkö) ja yrittää kantaa ohjattavan sähköntuotannon usealla tuotteella,
+kun kaukolämpö irtoaa sähköstä. Rakenteena se on TN-001:n solmu ja TN-018:n alusta, ja
+menetelmä valitaan paikan mukaan: elektrolyysi, metanointi, mädätys tai lämmön kausivarasto.</p>
 
-<h3>Mitä muualla on tehty</h3>
-<ul>
-  <li><strong>Iso-Britannia</strong> tukee pitkäkestoista varastointia lattia–katto-mallilla.
-  Ofgem on alustavasti (minded-to, 21.7.2026) valinnut 16 hanketta, yhteensä 7,6 GW ja
-  8–22 tuntia; lopulliset päätökset ovat kesken [L10]. Ostaa tunteja, ei viikkoja.</li>
-  <li><strong>Saksa</strong> osti ensimmäisellä kierroksella 5,16 GW luotettavaa tehoa, jolta
-  vaadittiin 10 tunnin yhtäjaksoista syöttöä; kaikki meni kaasuvoimaloille [L9]. Ostaa
-  tunteja kestäviä megawatteja, joiden pidempi kesto tulee kaasuverkosta ja -varastoista.</li>
-  <li><strong>Ruotsi</strong> hyväksyy strategiseen reserviin tuotannon, varaston ja
-  kysyntäjouston; Öresundsverketin sopimus lisää 448 MW [L11]. Ostaa olemassa olevan
-  laitoksen käytettävyyttä — lähin vastine Haapaniemen säilyttämiselle. Keston hinnoittelua
-  esimerkki ei näytä.</li>
-  <li><strong>Tanska ja Norja</strong> kokoavat CO₂:ta pienistä lähteistä satamaterminaaliin
-  ja varastoivat sen merenpohjaan (Greensand/Esbjerg, Northern Lights); valtio on mukana
-  osakkaana tai rahoittajana [L12]. Esimerkki koskee keräyslogistiikkaa, ei Kuopion
-  CO₂:n hintaa.</li>
-  <li><strong>Kajaani</strong>: valtion CSC:n LUMI-datakeskus entisessä paperikonehallissa;
-  hukkalämpö noin 20 % kaupungin kaukolämmöstä; kunnallinen Loiste kokoaa lämmön myös
-  yksityiseltä datakeskukselta [L14]. Kaukolämmön myynti on noin 280 GWh vuodessa, ja
-  skenaariossa datakeskusten hukkalämpöteho ylittää 200 MW vuonna 2030 [L14]. Teho ja
-  vuosienergia eivät ole suoraan verrattavissa; mittakaavan raja näkyy vasta yhtäaikaisista
-  aikasarjoista.</li>
-</ul>
+<p><strong>Mitoitus Kuopiossa [A].</strong> Ainoa rahoitettu biogeenisen CO₂:n talteenotto
+alueella on Kiuruveden 17 500 t/v, joka on tarkoitettu e-polttoaineisiin ja käynnistyttävä
+viimeistään 2030 [L41]. Metanoituna se antaisi noin 88 GWh e-metaania vuodessa. Biometaania on
+kapasiteettina noin 160 GWh (Gasum Kuopio 35 GWh, Kiuruvesi noin 125 GWh) [L3][L4], ja se on
+myyty raskaalle liikenteelle; jokainen talven sähköksi varattu megawattitunti on pois tankeista.
+Ketjun sähköstä sähköksi -hyötysuhde on noin 25 %, ennen varastoinnin ja apulaitteiden
+sähköä.</p>
 
-<div class="finding">
-  <strong>Havainto 4.</strong> Esimerkeissä hankinta tehdään olemassa olevan toimijan
-  mekanismilla, ei uudella instituutiolla. Yksikään esimerkki ei osta yhdistelmää, jossa on
-  kotimainen raaka-aine, hiilen kierto ja viikkojen kesto. Se, häviäisikö satama
-  tehomekanismissa tai voittaisiko se kestomekanismissa, ei seuraa esimerkeistä; se vaatii
-  § 05:n laskelman.
-</div>
+<p><strong>Kesto ja kotimaisuus ovat eri tuotteita (tulkinta).</strong> Kestona öljy on
+kotimaista polttoainetta parempi: se säilyy vuosia ilman häviöitä, ja varmuusvarastot ovat jo
+olemassa. Kotimaisen raaka-aineen lisäarvo on saartovarmuus: kun tuonti on poikki kuukausia,
+biokaasu, hake ja turve uusiutuvat. Saartovarmuuden painoarvo on <strong>arvovalinta</strong>,
+jota tämä laskelma ei ratkaise. Kotimaisuus ei myöskään takaa saatavuutta: vuoden 2019 selvitys arvioi turvetta korvaavan
+biomassan tulevan lähinnä Baltiasta ja Venäjältä [L34], ja Venäjän puun tuonti katkesi 2022.
+Kierto ei ole hiilenpoistoa: e-metaanin hiili palaa ilmakehään poltossa.</p>
 
-<h3>Iskunkestävyys: kokemukset Ukrainasta</h3>
-<p>Venäjä on iskenyt Ukrainan energiajärjestelmään vuodesta 2022. Talven 2025–2026 lopussa
-kaikki Ukrainan lämpövoimalaitokset oli vaurioitettu tai tuhottu, ja Kiovassa iskut kahteen
-CHP-laitokseen katkaisivat lämmön noin 6 000 asuinrakennukselta kerrallaan [L25]. Ukraina
-vastasi hajauttamalla: kaasumoottoreita ja -turbiineja, siirrettäviä lämpökeskuksia ja
-akkuja lähelle kulutusta, ja osa niistä pystyy toimimaan saarekkeena, kun verkko katkeaa
-[L25][L26]. Kansainvälisen energiajärjestön (IEA) havainnot, jotka koskevat suoraan tätä
-muistiota [L26]:</p>
-<ul>
-  <li><strong>Kaukolämpö suojaa sähköverkkoa.</strong> Kun kaukolämpö pysyy käynnissä,
-  kotitaloudet eivät siirry sähkölämmittimiin ja syvennä sähkövajetta. Varalämmityksessä
-  vältetään sähkövastuksia.</li>
-  <li><strong>Hajautettu yhteistuotanto tekee kaksi asiaa:</strong> tuottaa lämpöä ja lisää
-  sähköntuotantoa lähellä kulutusta.</li>
-  <li><strong>Hajautus ei ole immuniteetti.</strong> Hyökkääjä sopeutuu: pienemmät
-  sähköasemat saivat 58 % iskuista talvella 2025–2026, kun vuotta aiemmin osuus oli 31 %
-  [L27].</li>
-  <li><strong>Korjauskyky ei korvaa hajautusta.</strong> Helmikuussa 2026 Venäjä käytti noin
-  6 000 iskulennokkia, 5 500 liitopommia ja 158 ohjusta. Ukrenergon korjausorganisaatio toimii
-  ympäri vuorokauden ja saa länsimaisia varaosia päivittäin, mutta päivällä korjattu kohde
-  isketään usein uudelleen seuraavana yönä. Ukrainan vastaus: liikkuvat yksiköt, hajautus,
-  pienet yksiköt suurten sijaan, varaosavarastot, suojarakenteet ja ilmatorjunta [L28].</li>
-  <li><strong>Varastot ja säännöt ennen kriisiä.</strong> IEA:n kymmenestä opista kolme on
-  tämän muistion kannalta keskeisiä: hajautetut resurssit turvallisuusvarana, hätävaraöljy
-  varageneraattorien puskurina sekä kriittisten laitteiden standardointi ja varastointi.
-  Muuntajien, kytkinlaitteiden ja tuotantoyksiköiden varastot lyhentävät korjausaikoja; uusien
-  hajautettujen yksiköiden pitää kyetä saarekekäyttöön [L26].</li>
-</ul>
-<p>Suomen nykykehitys kulkee päinvastaiseen suuntaan: kaukolämpö sähköistyy (sähkökattilat,
-lämpöpumput), keskitetty CHP poistuu, ja tilalle tulee muutama suuri yksikkö (reaktori,
-eSAF-laitos, datakeskus). Rauhan ajan markkinalogiikassa tämä on järkevää; iskunkestävyyden
-kannalta se lisää kaukolämmön riippuvuutta sähköverkosta ja keskittää tuotannon. Satama on
-rakenteeltaan Ukrainan mallin kaltainen: useita pieniä moottoreita, paikallinen polttoaine ja
-lämpö ja sähkö samasta yksiköstä. Kuopion Pitkälahden biokaasumoottori oli tällainen
-yksikkö vuodesta 2014, kunnes sähköntuotanto päättyi 31.5.2026 ja moottori purettiin. Yhtiön
-mukaan 12 vuoden tariffituen loputtua toiminnalle ei löytynyt kannattavaa ratkaisua;
-biokaasu poltetaan nyt 3–4 MW:n lämpökattilassa [L42]. Pieni hajautettu yhteistuotanto
-lakkasi samana keväänä, jona 60 MW:n sähkökattila otettiin käyttöön. Ne ovat kaksi erillistä
-päätöstä, mutta molemmat noudattavat tämän muistion hypoteesia: sähköntuotannon arvo ei
-kata yksikön kustannuksia ilman tukea, ja lämpö tuotetaan halvimmalla tavalla. Saarekekyky ei kuitenkaan seuraa moottoreista: se edellyttää
-käynnistyksen ilman verkkoa, suojauksen, verkosta erottamisen, taajuuden ja jännitteen
-säädön sekä apulaitteiden sähkönsyötön. Niiden kustannus kuuluu § 05:n vertailuun, eikä
-saarekekäyttöä oleteta. Iskunkestävyys on saartovarmuuden kaltainen julkinen hyöty: sitä ei
-hinnoittele markkina eikä kunta, ja sen ostaja on huoltovarmuus- ja varautumishallinto.</p>
-<p>Ukrainan kokemus erottaa kaksi asiaa, jotka Suomen keskustelussa sekoittuvat. Korjausvalmius
-(varaosat, korjausryhmät, kansainvälinen apu) lyhentää katkoa, mutta se ei auta, jos isku
-toistuu nopeammin kuin korjaus valmistuu. Silloin ratkaisee rakenne: kuinka monta kohdetta on
-ja kuinka paljon kukin kantaa. Tämä on sama ero kuin kestolla ja saartovarmuudella (§04):
-kumpaakaan ei osteta lisäämällä toista. IEA:n oppi hätävaraöljystä tukee §05:n vertailua:
-öljyvarasto ja varageneraattori ovat halvin puhdas reservi, mutta ne eivät tuota lämpöä
-kaukolämpöverkkoon eivätkä korvaa hajautettua yhteistuotantoa [L26].</p>
+<p><strong>Mitä jää jäljelle (tulkinta).</strong> Laskelman jälkeen satamalle jää kolme
+mahdollista arvoa, joita ei ole osoitettu: kotimainen hiilen kierto, polttoainevarannon
+täydentäminen ulkoisten virtojen katketessa ja kesän jousto. Ne vaativat oman asetelmansa.
+Jos yhteistuotannon jatko on halvin tapa täyttää sama velvoite, satama muuttuu ajoitukseltaan
+ja laajuudeltaan ja voi rakentua CHP-alustan päälle.</p>
 
-<h3>Valtion linja: sanat ja välineet</h3>
-<p><strong>Mitä on päätetty.</strong> Valtioneuvoston huoltovarmuuden tavoitepäätös 568/2024
-nimeää juuri tämän muistion ongelman. Sen mukaan kaukolämmön tuotantokapasiteetti ja
-polttoainelogistiikka on turvattava ja yhdistetyn sähkön- ja lämmöntuotannon
-toimintaedellytykset turvattava, etenkin CHP-kapasiteetin käytettävyys sähkön
-huippukulutustilanteiden varalta. Päätös puhuu hajautetusta sähkön- ja lämmöntuotannon
-rakenteesta ja toteaa, että lähes kaikki lämmöntuotantomuodot ovat riippuvaisia sähköstä
-[L29]. Lausuntokierroksella Energiateollisuus katsoi, että yhteistuotannon ja kaukolämmön
-huoltovarmuudellinen painoarvo on luonnoksessa esitettyä suurempi, ja pyysi määrittelemään
-sähkö- ja lämpöhuollolle tavoitetasot [L29]. Päätöksen energiakohdat ovat laadullisia
-("turvattava", "varmistettava"); lukuja niissä ei ole.</p>
-<p><strong>Mitä huoltovarmuusviranomainen sanoo.</strong> Huoltovarmuuskeskuksen mukaan
-CHP-tuotannon kannattavuus laskee ja laitoksia ajetaan alas kiihtyvällä vauhdilla; alasajon
-hillitsemiseksi tarvitaan toimia mahdollisimman pian. Fossiilittoman jouston tuki ei sen
-mukaan auta akuuttiin tilanteeseen eikä tue huoltovarmuutta 2020-luvulla. HVK ehdotti, että
-kyky toimia poikkeusoloissa pisteytettäisiin tuen kilpailutuksessa [L30].</p>
-<p><strong>Mitä välineitä on.</strong></p>
-<ul>
-  <li><strong>Talvienergiatuki (TEM, valmistelussa 12.5.2026).</strong> Komissio ei
-  hyväksynyt tuen kohdistamista pitkäkestoiseen joustoon, joten tuki rakennetaan EU:n
-  ryhmäpoikkeusasetuksen varaan. Se tukee uutta bioenergiapohjaista säävarmaa
-  sähköntuotantoa sekä olemassa olevan yhteistuotannon käyttöiän pidennyksiä ja
-  tehonkorotuksia. Tavoite on säilyttää kattilakapasiteetti, joka polttaa biopohjaisia
-  polttoaineita ja huoltovarmuuden kannalta oleellisissa tilanteissa myös turvetta [L31].
-  Haapaniemen kaltainen turve- ja hakelaitos on tuen kohderyhmää.</li>
-  <li><strong>HVK:n sähköntuotannon varausjärjestely (18.9.2026).</strong> Se kootaan
-  sähkömarkkinoilta jo poistuneista laitoksista ja korvaa Meri-Porin varauksen, joka päättyy
-  vuoden 2026 lopussa. Järjestely on käytössä alustavasti 2027–2035, vain vakavissa
-  kriiseissä; korkea hinta ei sellaisenaan käynnistä laitoksia. Laitoksia ei julkisteta
-  turvallisuussyistä [L32].</li>
-  <li><strong>Energiaverotus (VM).</strong> Vuodesta 2022 kaukolämpöverkkoon lämpöä tuottavat
-  lämpöpumput ja sähkökattilat ovat sähköveroluokassa II, 0,05 snt/kWh huoltovarmuusmaksun
-  lisäksi; kotitalouksien luokka I on 2,253 snt/kWh. Yhteistuotannon verotukea alennettiin
-  vuoden 2021 alusta poistamalla laskentasääntö, joka pienensi verotettavaa lämpömäärää.
-  Nykyään yhteistuotannossa verotetaan vain hyötylämmön polttoaineet, ja niiden
-  energiasisältöveroa alennetaan 7,63 €/MWh. Kiinteät biopolttoaineet ovat verottomia ja
-  huoltovarmuusmaksuttomia. Polttoturpeen verottoman käytön yläraja koskee kaikkia laitoksia
-  vuosina 2022–2029 [L33].</li>
-</ul>
-<p><strong>Mitä valtio tiesi 2019.</strong> Valtioneuvoston selvitys "Energiaverotuet ja
-kustannustehokas huoltovarmuus" (Wahlström, Kaskela, Riikonen ja Hankalin, VNTEAS 2019:56) ennusti
-nykykehityksen. Sen mukaan turpeen verotuen poisto lopettaisi energiaturpeen käytön vuoteen
-2030 mennessä, ja korvaava biomassa tulisi lähinnä Baltiasta ja Venäjältä, noin 7 TWh/a
-enemmän tuontia. CHP-verotuen poisto voisi sulkea noin 500 MWe maakaasu-CHP:tä ennenaikaisesti.
-Verotukien merkittävin vaikutus olisi lämmityksen kiihtyvä sähköistyminen: kaukolämmön 10 %:n
-osuuden korvaaminen lämpöpumpuilla lisäisi sähkön huippukysyntää 500–1 200 MW, ja
-pakkasjaksolla sähköistyminen voisi lisätä kulutusta tuhansilla megawateilla. Selvityksen
-skenaarioissa suurin huoltovarmuushaaste oli sähkötehon riittävyys. Johtopäätös oli, että
-haasteet ovat ratkaistavissa: biomassan tai kevyen polttoöljyn varastoinnilla ja
-tehoreservillä, jonka käyttömahdollisuus oli EU:n valtiontukisääntöjen vuoksi epävarma [L34].
-Selvitys ei edusta valtioneuvoston kantaa.</p>
-<p>Ennuste on toteutunut suunnilleen sellaisenaan, mutta sen ratkaisu ei. Tuontibiomassan
-Venäjä-lähde katkesi 2022, ja selvityksen ratkaisuista toteutui vain osa: turpeen
-varmuusvarastointi ja HVK:n viimesijainen sähköreservi. Kaukolämmön sähköistymisestä
-seuraavaa tehotarvetta ei ole hinnoiteltu kenellekään.</p>
-<p><strong>Havainto 5.</strong> Sanoissa valtio on samaa mieltä tämän muistion kanssa:
-tavoitepäätös nimeää CHP:n, kaukolämmön ja hajautuksen. Välineet ostavat kuitenkin sähkötehoa,
-eivät lämpöhuollon iskunkestävyyttä. Talvienergiatuki ostaa säävarmaa sähköä ja kattilan
-elinikää; HVK:n varaus ostaa viimesijaista sähkötehoa laitoksista, jotka markkina on jo
-hylännyt. Verotus ohjaa samaan suuntaan kuin markkina: sähkökattila ja lämpöpumppu
-kaukolämpöverkossa maksavat sähköveroa EU:n minimin, ja yhteistuotannon verotukea on
-kavennettu. Tämä on ilmastopolitiikkana johdonmukaista, mutta se kasvattaa juuri sitä
-kaukolämmön sähköriippuvuutta, jonka tavoitepäätös itse nimeää. Turpeen verovapaan käytön
-ikkuna sulkeutuu 2029, eli samaan aikaan kuin Haapaniemen kaltaisten laitosten
-käyttöiästä päätetään. Mikään väline ei hinnoittele sitä, että lämpö säilyy kaupungissa, kun verkko on poikki,
-eikä hajautusta sellaisenaan. HVK:n laitosvalinnat ovat salaisia, joten ei voi arvioida,
-ovatko ne hajautettuja vai keskitettyjä. Kuopiolle tämä tarkoittaa kahta asiaa: Haapaniemen
-käyttöiän pidennykselle on haettava väline (talvienergiatuki), mutta satamalle ei ole
-ostajaa, joka maksaisi sen lämpöhuollon varmuudesta. §06:n ehdotus, että HVK ostaa
-saartovarmuuden erikseen, ei ole uusi instrumentti vaan olemassa olevan laajennus sähköstä
-lämpöön.</p>
-
-<h3>Kenelle hyöty kuuluu</h3>
-<p>Hyöty vuotaa joka tasolla. Kunnan omistama laitos laskee pakkastunnin hintaa yhtä paljon
-koko Suomessa, ja kiertävät katkot jaetaan valtakunnallisesti; Kuopio maksaisi, koko maa
-hyötyisi. Valtion markkinaan ostama kapasiteetti laskee kytkettyä hintaa myös naapureissa:
-31 vuorokauden tuontijakson aikana Suomi vei Viroon keskimäärin 681 MW [I SM-020 § 04].
-Vuoto on molemminpuolista, sillä samalla jaksolla Suomi toi Ruotsista noin 2 000 MW.
-Markkinan ulkopuolinen reservi, joka käynnistetään vasta kun markkina ei muuten saa
-kysyntää ja tarjontaa kohtaamaan, vuotaa vähiten mutta ei tasaa hintapiikkejä.</p>
-
-<p>Tuotteen ostaja seuraa hyödyn tasoa:</p>
-<ul>
-  <li><strong>Toimitusvarmuus pahimpina tunteina:</strong> markkinan ulkopuolinen reservi,
-  ostajana Energiavirasto. Halvin tekninen toimittaja voi olla öljyreservi, mutta se ei
-  välttämättä ole hankintakelpoisin (§ 05).</li>
-  <li><strong>Saartovarmuus ja iskunkestävyys:</strong> Huoltovarmuuskeskus ja varautumishallinto.</li>
-  <li><strong>Hintasuoja:</strong> markkina ja suuret ostajat sopimuksin. Vuoto naapureihin on
-  väistämätön.</li>
-  <li><strong>Kaukolämpö, hiilen kierto ja osaaminen:</strong> kunta ja paikallinen
-  energiayhtiö.</li>
-</ul>
-<p>Satama kokoaa nämä yhteen paikkaan, mutta kunkin tuotteen maksaa eri taho. Siksi
-yksittäinen omistaja, kunnallinenkaan, ei laske sille koko arvoa.</p>
-
-<h3>Ehdotus</h3>
-<ol>
-  <li><strong>Ostaja.</strong> Jos § 05:n laskelma osoittaa tarpeen, tehoreservin ja
-  reservihankintojen kriteereihin lisätään kesto (vuorokausia talvella), ja
-  Huoltovarmuuskeskus ostaa saartovarmuuden erikseen. Nykyisten
-  Energiaviraston ja Fingridin tuotteiden ehtoja ei tässä versiossa ole käyty läpi. Ruotsin
-  strategisen reservin resurssimääritelmä on malli resurssityypeille.</li>
-  <li><strong>Omistaja.</strong> Suomessa on LKAB:n kaltaisia valtion toimijoita jo
-  arvoketjussa: Gasum ostaa Ren-Gasin e-metaanin [L6], Neova on ET Fuelsin kumppani
-  e-metanolihankkeessa [L13], Gasgrid liittää e-metaanilaitokset verkkoon [L6]. Ne toimivat
-  kaupallisina kumppaneina. Se ei vielä osoita, että jollakin niistä olisi kyky, tase tai
-  mandaatti omistaa koko satamaa. Ehdotus: omistajaohjaukseen kirjataan alueellinen kesto
-  ja kotimaisen hiilen kierto tehtäviksi, jos § 05:n testi puoltaa.</li>
-  <li><strong>Paikallinen alusta.</strong> Kunnallinen energiayhtiö kokoaa virrat kuten
-  Loiste Kajaanissa. SP-002, TN-018 ja WP-019 ovat tämän toteutusvaihtoehtoja.</li>
-  <li><strong>Liittymäehdot.</strong> Suuret uudet kuormat liitetään joustavina (SM-011).
-  Jousto on talven kannalta hyödyllinen vain, jos se on taattu: mitattava perustaso,
-  saatavuusvelvoite sekä aktivointi- ja sanktioehdot myös pitkissä vajeissa.</li>
-</ol>
-<p><strong>Avoin kysymys: kokonaisvastuu.</strong> Ostaja, omistaja ja alusta voivat olla eri
-tahoja: yksi toimittaa polttoaineen, toinen omistaa laitoksen, kolmas ostaa sähkön, neljäs
-vastaa huoltovarmuudesta. Sopimusverkko ei sellaisenaan tee kenestäkään vastuullista siitä,
-että kokonaisuus toimii häiriössä. Nykyisin tämän vastuun kantaa käytännössä kunnallinen
-energiayhtiö, joka omistaa tuotannon, kaukolämpöverkon ja asiakkuudet samassa taseessa.
-Kuopiossa omistusjärjestelyjä selvitetään [L19]. Jos toiminnot eriytetään eri omistajille,
-keittäjän tehtävä ei siirry kenellekään automaattisesti; se on kirjattava kauppaehtoihin
-tai omistajaohjaukseen ennen kauppaa, ei sen jälkeen.</p>
-
-<h3>Paikallinen energiasuvereniteetti</h3>
-<p>Digitaalisen suvereniteetin keskustelu kuvaa saman rakenteen valtion tasolla: kapasiteetti
-on paikallinen, mutta päätösvalta ja jatkuvuuden ehdot ovat muualla. Kansainvälisen
-rikostuomioistuimen toiminta ei vaatinut palvelinten sulkemista; riitti, että Yhdysvallat
-asetti koko tuomioistuimen pakotelistalle 9.10.2026. Samalla annettu yleislupa salli
-sähköpostin ja yritysohjelmistojen käytön, eli katkaisijaa ei painettu, mutta se on
-Washingtonin käsissä [L37]. Kunnan energiahuollossa riippuvuus on kolmikerroksinen:</p>
+<h3>Vertailu: Oulu, Varkaus, Tampere</h3>
 <table>
-<thead><tr><th>Kerros</th><th>Digitaalinen esimerkki</th><th>Kunnan lämpöhuolto</th></tr></thead>
-<tbody>
-<tr><td>Toimittajan omistajan intressi</td><td>palveluntarjoajan kotivaltion pakotteet</td>
-<td>valtio-omistajan elinkeinopolitiikka: kapasiteetin kohdentaminen kansallisiin hankkeisiin
-(TP-001)</td></tr>
-<tr><td>Toimittajan riskienhallinta</td><td>palvelu rajoitetaan varmuuden vuoksi</td>
-<td>salkkuoptimointi: paikallinen tarve on yksi muuttuja koko salkussa</td></tr>
-<tr><td>Vaihtamisen vaikeus</td><td>sähköposti, pilvi ja tunnistus yhtenä kokonaisuutena</td>
-<td>kaukolämpöverkko on luonnollinen monopoli, jonka hintoja ei säännellä erikseen;
-reaktorin käyttäjä on sopimuksella yksinoikeudella sidottu [L35]</td></tr>
-</tbody>
+<tr><th>Paikka</th><th>Erityispiirre</th></tr>
+<tr><td>Oulu</td><td>rannikolla CO₂:n meritse vienti mahdollinen, mikä asettaa paikalliselle käytölle lattiahinnan; PtX-investointipäätös viivästynyt [I WP-019]</td></tr>
+<tr><td>Varkaus</td><td>teollinen ankkuri ja klusteri, PtX puuttuu [I WP-019]</td></tr>
+<tr><td>Tampere</td><td>kaasuverkon varrella e-metaani syötetään verkkoon ja myydään liikenteelle [L6]; markkina toimii ilman keston tuotetta</td></tr>
 </table>
-<p><strong>Toteutunut tapaus: Mäntsälä.</strong> Venäläisen Yandexin datakeskuksen
-hukkalämpö kattoi noin puolet Nivoksen kaukolämmöstä, ja ratkaisua esiteltiin
-maailmanlaajuisena mallina [L36]. Nivoksen toimitusjohtaja oli ilmoittanut irtisanovansa
-sopimuksen, jos emoyhtiö joutuu pakotteiden kohteeksi, ja datakeskus kävi generaattoreilla
-25.4.2022 alkaen. Nivos oli päättänyt hankkia oman biolämpölaitoksen [L36]. Kattilaan ei
-tarvinnut koskea: sopimus ja omistus riittivät katkaisemaan lämmönlähteen. Kuopion hukkalämpö
-(VolagHy, datakeskukset; § 01) rakentuu samalle rakenteelle, joten sitä ei lasketa
-kestoksi eikä saartovarmuudeksi ilman kunnan hallitsemaa varalähdettä.</p>
-<p><strong>Rakenne Kuopiossa.</strong> Jos kunnan energiayhtiön tuotanto siirtyy ulkoiselle
-omistajalle ja LDR-50 toteutuu lämpöpalveluna, kunta siirtyy tuottajasta ostajaksi. Ostajana
-sen on silti ratkaistava samat asiat sopimuksella: varateho suurimman yksikön huollon ja vian
-ajaksi (verkko mitoitetaan sen puuttumisen mukaan), hintakaava ja rakentamisriskin kantaja,
-toimitusvelvoite omistajanvaihdoksen jälkeen ja oikeus ottaa laitos haltuun. LDR-50 on
-tämän muistion jaottelussa hyvä kesto (polttoainetta vuosiksi) mutta heikko saartovarmuus
-(tuontipolttoaine), päinvastoin kuin turve ja hake. Kunnan neuvotteluvoima on ennen kauppaa;
-kaupan jälkeen sitä ei ole, kuten ei ollut tuomioistuimellakaan. Kysymykset, joihin omistusselvityksen pitäisi vastata, ovat
-<a href="/supplements/tn-025-liite-a-kuopion-kysymykset.html">liitteessä A</a>.</p>
 
-<h2>§ 07 — Vastaväitteet</h2>
+<h2>§ 06 — Vastuu, kustannukset ja hyödyt</h2>
+
+<p><strong>Kenelle hyöty kuuluu (tulkinta).</strong> Paikallinen ohjattava tuotanto laskee
+pakkastunnin hintaa koko kytketyllä markkina-alueella; kunta maksaisi, koko maa ja osin
+naapurit hyötyisivät. Vuoto on molemminpuolista: tuontijakson aikana Suomi toi Ruotsista noin
+2 000 MW ja vei Viroon 681 MW [I SM-020]. Tuotteen luonteva ostaja seuraa hyödyn tasoa:</p>
+<ul>
+  <li>Toimitusvarmuus harvinaisina huipputunteina: markkinan ulkopuolinen reservi
+  (Energiavirasto). Halvin tekninen toimittaja voi olla öljyreservi, mutta se ei välttämättä
+  ole hankintakelpoisin (§ 04).</li>
+  <li>Stabiilius ja reservit: Fingrid, jo nyt (§ 03).</li>
+  <li>Saartovarmuus ja lämpöhuolto häiriössä: Huoltovarmuuskeskus ja varautumishallinto.</li>
+  <li>Hintasuoja: markkina ja suuret ostajat sopimuksin.</li>
+  <li>Kaukolämpö, hiilen kierto ja osaaminen: kunta ja paikallinen energiayhtiö.</li>
+</ul>
+
+<p><strong>Valtion linja (havainto).</strong> Huoltovarmuuden tavoitepäätös 568/2024 edellyttää
+kaukolämmön tuotantokapasiteetin ja yhteistuotannon toimintaedellytysten turvaamista, mutta
+ilman tavoitetasoja [L29]. Huoltovarmuuskeskus on todennut CHP-tuotannon kannattavuuden
+laskevan [L30]. Talvienergiatuki tukisi bioenergiapohjaista säävarmaa sähköntuotantoa ja
+yhteistuotannon käyttöiän pidennyksiä [L31]; Haapaniemen kaltainen laitos on sen kohderyhmää.
+Verotus kohtelee kaukolämpöverkon sähkökattiloita ja lämpöpumppuja sähköveroluokassa II
+[L33]. Puhtaan siirtymän verohyvityksen jatko (HE 249/2026) kattaa uudet pitkäaikaisen
+sähkövaraston teknologiat mutta ei sähköntuotantoa [L7]. Vuoden 2019 valtioneuvoston selvitys ennakoi lämmityksen sähköistymisen kasvattavan
+huippukysyntää ja piti haasteita ratkaistavina varastoinnilla ja tehoreservillä [L34].</p>
+
+<p><strong>Tulkinta.</strong> Ilmastopolitiikkana ohjaus on johdonmukaista: se suosii sähköä ja
+leikkaa polttoa. Samalla se kasvattaa kaukolämmön sähköriippuvuutta, jonka tavoitepäätös itse
+nimeää. Tämä on jännite kahden julkisen tavoitteen välillä, ei osoitus kummankaan virheestä.</p>
+
+<p><strong>Iskunkestävyys (rajattu soveltuvuus).</strong> Ukrainassa iskut lämpövoimalaitoksiin
+katkaisivat lämmön tuhansilta rakennuksilta, ja vastaus oli hajautus: pienet moottorit, siirrettävät
+lämpökeskukset ja saarekekykyiset yksiköt [L25][L26]. Hajautus ei ole immuniteetti: hyökkääjä
+siirtyi pienempiin sähköasemiin [L27]. Kokemus koskee sotatilaa, eikä sitä voi siirtää Suomen
+rauhanajan investointilaskelmaan; se kertoo, mitä varautuminen voisi ostaa, ei sitä, että sen
+pitäisi. Saarekekyky ei seuraa moottoreista vaan vaatii käynnistyksen ilman verkkoa, suojauksen
+ja säädön; niiden kustannusta ei ole laskettu.</p>
+
+<p><strong>Sopimukset ja omistus (havainto ja tulkinta).</strong> Kuopio selvittää
+energiaomistuksiaan alkuvuodesta 2027 [L19]. Jos tuotanto ja lämpöpalvelut eriytetään eri
+toimijoille, kokonaisvastuu toimivuudesta häiriössä ei siirry kenellekään automaattisesti;
+varateho, toimitusvelvoite omistajanvaihdoksen jälkeen ja hintakaava on kirjattava sopimuksiin
+ennen järjestelyä. Sama koskee hukkalämpöä: Mäntsälässä datakeskuksen lämmönlähde katkesi
+sopimuksen ja omistuksen kautta, ei teknisestä syystä [L36]. Tämä ei ole väite mistään
+omistajasta, vaan sopimusrakenteen ominaisuus, joka koskee kotimaisia ja ulkomaisia toimijoita
+samoin. Omistusselvityksen kysymykset ovat <a href="/supplements/tn-025-liite-a-kuopion-kysymykset.html">liitteessä A</a>.</p>
+
+<h2>§ 07 — Kilpailevat selitykset ja tutkimuksen rajat</h2>
 
 <ol>
-  <li><strong>CHP:n säilyttäminen on halvempi.</strong> Kuopiossa todennäköisesti:
-  Haapaniemi 2:n jatko on halvin lämmössä ja paras sähkötehossa, jos se maksaa alle noin
-  90–140 M€ (§ 05). Silloin ostaja ostaa
-  CHP:n keston, ja satamaa tarvitaan vasta, kun hake tai laitoksen ikä tulee vastaan.
-  Tämä on hyväksyttävä tulos.</li>
-  <li><strong>Uusi instituutio ei ole halvin korjaaja.</strong> Samaa mieltä; siksi § 06
-  ehdottaa olemassa olevien toimijoiden tehtävien ja kriteerien muuttamista.</li>
-  <li><strong>Miksei datakeskuksia.</strong> Datakeskuksia kyllä, mutta mittakaava ja omistus
-  ratkaisevat. Sähköintensiivinen toiminta tuottaa vähiten arvonlisää megawattituntia kohden:
-  metallien jalostus noin 379 €/MWh arvonlisää ja 144 €/MWh palkkoja, hyperskaalan
-  datakeskus 9–24 €/MWh palkkoja; datakeskusten julkinen tulo on lähes kokonaan sähkövero
-  22,4 €/MWh, yhteisövero noin 1,7 €/MWh kululisämallin takia [I SM-023 § 03, § 05].
-  Luvut ovat kuvailevia keskiarvoja: ne eivät kerro yhden lisämegawattitunnin marginaalista
-  arvonlisää. Kajaanin malli on eri asia kuin hyperskaalan kululisämalli.</li>
-  <li><strong>Osaaminen valuu muualle.</strong> Ehto: avoin julkaisu- ja koulutusvelvoite
-  alustan sopimuksiin. Ei estä valumaa, mutta tekee siitä mitattavan.</li>
-  <li><strong>Kokonaishyötysuhde on huono.</strong> Pitää paikkansa (noin 25 %). Vertailu ei
-  ole hyötysuhde vaan se, mitä kesto maksaa muilla tavoilla (§ 05).</li>
-  <li><strong>Kalliit piikit korjaavat itsensä.</strong> Puhtaassa energiamarkkinassa
-  kallistuvat pakkastunnit tekevät ohjattavasta kapasiteetista taas kannattavaa. Korjaus
-  ei toimi, jos investoija ei voi luottaa piikkeihin: poliittinen hintakatto leikkaa ne
-  [I TP-001], eikä muutaman tunnin vuosituotolla rahoiteta 20 vuoden laitosta. Tämä on syy
-  erillisiin kapasiteettimekanismeihin, ei sataman erityispiirre.</li>
-  <li><strong>Pitkä tuontijakso ei ollut pula.</strong> 31 vuorokauden tuontijakso hoitui
-  markkinalla, keskimäärin 159 €/MWh, ja Suomi vei samaan aikaan Viroon (SM-020). Jos
-  vastaavat jaksot pysyvät hintakysymyksinä, keston arvo on hintasuoja, ei toimitusvarmuus,
-  ja sen ostaja on markkina eikä viranomainen.</li>
-  <li><strong>Ostajan puute ei todista markkinavauriota.</strong> Vahvin vastaväite. Jos
-  sataman yhteiskunnallinen hyöty on pienempi kuin sen kustannusero halvimpaan saman
-  luotettavuuden tuottavaan vaihtoehtoon, omistajan tehtävä ei korjaa aukkoa vaan siirtää
-  pysyvän tappion valtiolle. Siksi § 05:n päätössääntö on ehdotuksen edellytys, ei liite.</li>
+  <li><strong>Sopeutuminen toimii.</strong> Stabiiliuspalveluissa sopeutumishypoteesi saa tukea
+  (§ 03). Jos sama kehitys ulottuu tehoon (talvienergiatuki, kohdennettu mekanismi) ennen kuin
+  vajetta syntyy, aukkohypoteesi kumoutuu myös siltä osin.</li>
+  <li><strong>CHP:n säilyttäminen on halvempi.</strong> Kuopiossa todennäköisesti, jos jatko maksaa
+  alle noin 90–140 M€ (§ 04). Silloin velvoitteen täyttää olemassa oleva laitos, ja satamaa
+  tarvitaan vasta, kun laitoksen ikä tai polttoaine tulee vastaan. Hyväksyttävä tulos.</li>
+  <li><strong>Pitkä tuontijakso ei ollut pula.</strong> Jos vastaavat jaksot pysyvät
+  hintakysymyksinä, keston arvo on hintasuoja, ei toimitusvarmuus, ja sen ostaja on markkina.</li>
+  <li><strong>Kalliit piikit korjaavat itsensä.</strong> Kallistuvat pakkastunnit tekevät
+  ohjattavasta kapasiteetista kannattavaa, ellei hintakatto tai epävarmuus piikkien
+  pysyvyydestä estä investointia [I TP-001]. Tämä on yleinen peruste kapasiteettimekanismeille,
+  ei sataman erityispiirre.</li>
+  <li><strong>Ostajan puute ei todista markkinavauriota.</strong> Jos palvelun yhteiskunnallinen
+  hyöty on pienempi kuin sen kustannusero halvimpaan saman luotettavuuden tuottavaan
+  vaihtoehtoon, julkinen ostaja ei korjaa aukkoa vaan siirtää tappion veronmaksajille.</li>
+  <li><strong>Datakeskukset ja muu sähköintensiivinen kulutus.</strong> Sähköintensiivinen
+  toiminta tuottaa vaihtelevasti arvonlisää megawattituntia kohden [I SM-023]; luvut ovat
+  keskiarvoja eivätkä kerro yksittäisen hankkeen marginaalista arvoa. Joustava liittymä
+  (SM-011) tekee suuresta kuormasta talvella resurssin, joustamaton syventää vajetta.</li>
 </ol>
 
-<div class="finding">
-  <strong>Hypoteesi.</strong> Yhteistuotanto katoaa kaupunki kerrallaan, koska jokainen
-  omistaja laskee oikein oman osuutensa: lämmön saa halvemmalla muualta, ja sähkön arvo on
-  harvoilla tunneilla. Paikallisen ohjattavan tuotannon muut arvot (saartovarmuus,
-  toimitusvarmuus ja hiilen kierto) kuuluvat eri maksajille, eikä kukaan laske niitä yhteen.
-  Satama on yksi tapa koota ne. Se häviää öljyreserville ja joustavalle kuormalle, jos
-  muiden tuotteiden arvo ei kata kustannuseroa. Selityksiä on muitakin: liian korkea
-  kustannus, puuttuva todellinen tarve tai halvempi vaihtoehto. § 05:n laskelma ratkaisee,
-  mikä selitys pätee.
-</div>
+<p><strong>Rajat.</strong> Muistio ei laske valtakunnallista keston tarvetta, inertian tai
+jännitetuen kustannuksia, elinkaaripäästöjä eikä iskunkestävyyden arvoa. Kuopion tulokset ovat
+yhden kaupungin mallin sisäisiä, ja arvausskenaarion luvut nojaavat oletuksiin. Seuraava
+ratkaiseva askel on päätössäännön ensimmäinen kysymys: tuntitason säävuosisarjoista vajeen
+syvyys, kesto ja jakamatta jäävä energia, ja se, milloin tuonti muuttuu hinnasta
+niukkuudeksi.</p>
 
-<p><em><strong>Lopuksi, keveämmin.</strong> Valtio myi Fortumin sähköverkon (Caruna)
-rahastoille 2013 2,55 miljardilla eurolla ja kirjasi 1,9 miljardin myyntivoiton. Uniperissa
-se menetti vajaa kuusi miljardia [I TP-001]. Jos kunnat nyt myyvät energiayhtiönsä, valtion
-enemmistöomistama yhtiö on luonteva ostaja, ja kunnan reaktoria se käyttäisi joka
-tapauksessa [L35]. Kierros sulkeutuisi: ensin kansallinen verkko rahastolle, sitten kunnan
-tuotanto valtionyhtiölle, ja asiakas maksaa molemmat. Kyse on rakenteesta, ei kenenkään
-aikeista. Keittäjä löytyisi, kunhan joku muistaa kirjata reseptin kauppakirjaan.</em></p>
+<div class="finding">
+  <strong>Tutkimushistoria.</strong> v0.1–v0.4 kysyivät, puuttuuko satamalta ostaja, ja
+  lähtivät oletuksesta, että kotimainen kesto on tarpeellinen tuote. Kuopion laskelma ei tukenut
+  satamaa lämpöinvestointina, ja palvelukohtainen tarkastelu osoitti osan irronneista palveluista
+  jo hankittavan. v0.5 muuttaa kysymyksen teknologianeutraaliksi. Aiemmat versiot säilyvät
+  repossa sellaisinaan.
+</div>
 
 <div class="ref-block">
   ACI · <a href="/supplements/ACI_TN-001_Duration-Capable_Local_Energy_Node_v1_0.html">TN-001</a> ·
@@ -828,21 +432,14 @@ aikeista. Keittäjä löytyisi, kunhan joku muistaa kirjata reseptin kauppakirja
   <a href="/papers/sm-020-import-dependency-anatomy.html">SM-020</a> ·
   <a href="/papers/sp-001-power-adequacy-compound-stress.html">SP-001</a> ·
   <a href="/supplements/tn-024-lampovoiman-tasmaytys.html">TN-024</a> ·
-  <a href="/tools/ACI-INSTRUMENT-v2.html">WEM</a><br>
+<br>
   [L1] Svenska kraftnät: Network development plan 2026–2035, s. 13 ·
   <a href="/tools/data/svk_natutveckling_nup_2026-2035_eng.pdf">tools/data</a><br>
-  [L2] Svenska kraftnät: KMA 2025, Aktuella tendenser, kalvot 14–16 ja 24 ·
-  <a href="/tools/data/kma-2025_aktuella-tendenser.pdf">tools/data</a><br>
   [L3] Gasum: Kuopion biokaasulaitos ·
   <a href="https://www.gasum.com/en/About-gas/biogas/Biogas-plants/kuopio-biogas-plant">gasum.com</a><br>
   [L4] Suomen Lantakaasu, Kiuruvesi ·
   <a href="https://dairynews.today/news/suomen-lantakaasu-investing-more-than-eur-80-million-in-kiuruvesi-biogas-plant-project.html">dairynews.today</a> ·
   <a href="https://www.valio.com/news/suomen-lantakaasu-oy-invests-in-nurmes-biogas-plant/">valio.com</a><br>
-  [L5] VolagHy, Sorsasalo: YVA-ohjelman yhteysviranomaisen lausunto ·
-  <a href="https://www.ymparisto.fi/sites/default/files/documents/LVV_YVAO-lausunto_eSAF_Sorsasalo.pdf">ymparisto.fi</a> ·
-  Business Kuopio <a href="https://www.businesskuopio.fi/en/news/">businesskuopio.fi</a> ·
-  <a href="https://chemxplore.com/news/volaghy-eia-programme-kuopio-site">chemxplore.com</a> ·
-  <a href="https://www.carbonstorage.io/efuel/volaghy-kuopio-esaf">carbonstorage.io</a><br>
   [L6] Gasgrid ja Nordic Ren-Gas ·
   <a href="https://gasgrid.fi/en/bulletins/gasgrid-and-nordic-ren-gas-to-deliver-tenfold-increase-in-renewable-gas-availability/">gasgrid.fi</a> ·
   EIB-kehys <a href="https://www.modernpowersystems.com/?p=39410">modernpowersystems.com</a> ·
@@ -865,40 +462,17 @@ aikeista. Keittäjä löytyisi, kunhan joku muistaa kirjata reseptin kauppakirja
   [L10] Ofgem LDES window 1 · minded-to 21.7.2026
   <a href="https://www.hilldickinson.com/our-view/articles/ofgem-selects-16-long-duration-electricity-storage-projects-for-cap-and-floor-support/">hilldickinson.com</a> ·
   <a href="https://www.energy-storage.news/uks-ofgem-goes-big-on-ldes-cap-and-floor-window-1-18-hour-lithium-ion-among-winners/">energy-storage.news</a><br>
-  [L11] Ruotsin strateginen reservi ·
-  <a href="https://www.riksdagen.se/sv/webb-tv/video/debatt-om-forslag/en-kapacitetsmekanism-for-elmarknaden_hc01nu11/">riksdagen.se</a> ·
-  <a href="https://regeringen.se/contentassets/87f011ceb4dd44d384c7431169953eb2/forordning-om-en-kapacitetsmekanism-pa-elmarknaden.pdf">regeringen.se</a><br>
-  [L12] Greensand <a href="https://www.marinelink.com/news/ineos-starts-fullscale-co-storage-543077">marinelink.com</a> ·
-  Northern Lights <a href="https://norlights.com/?p=3748">norlights.com</a><br>
-  [L13] Argus: ET Fuels ja Neova ·
-  <a href="https://www.argusmedia.com/en/news-and-insights/latest-market-news/2792238-et-fuels-secures-bunkering-buyer-for-texas-e-methanol">argusmedia.com</a><br>
-  [L14] LUMI ja Loiste <a href="https://lumi-supercomputer.eu/?p=955">lumi-supercomputer.eu</a> ·
-  <a href="https://lumi-supercomputer.eu/?p=9190">lumi-supercomputer.eu</a> ·
-  Borealis <a href="https://www.hpcwire.com/off-the-wire/borealis-and-loiste-sign-agreement-to-reuse-data-center-waste-heat-in-finland/">hpcwire.com</a> ·
-  KAMK/Loiste <a href="https://kamk.fi/wp-content/uploads/2025/10/Datakeskusten-hukkalamposkenaariot-20250924.pdf">kamk.fi</a> ·
-  <a href="https://kamk.fi/wp-content/uploads/2025/10/Konesalien-hukkalammot-hyodyksi-1.10.2025-Loiste.pdf">kamk.fi</a><br>
-  [L15] Vantaan Energia, Varanto <a href="https://vantaanenergia.fi/?p=98247">vantaanenergia.fi</a> ·
-  <a href="https://newatlas.com/energy/varanto-seasonal-thermal-energy-storage">newatlas.com</a><br>
-  [L16] Kuopion Energia, kaukolämpöhinnasto 2026 ·
-  <a href="https://www.kuopionenergia.fi/wp-content/uploads/2025/11/ke_kaukolampo_hinnasto_2026_muut.pdf">kuopionenergia.fi</a><br>
   [L17] Fingrid 24.9.2026: talven 2026–2027 sähkön riittävyys ·
   <a href="https://www.sttinfo.fi/tiedote/72353664/sahkon-arvioidaan-riittavan-talvella-jos-kotimainen-sahkontuotanto-ja-siirtoyhteydet-toimivat-luotettavasti?lang=fi">sttinfo.fi</a><br>
   [L18] Regeringen 30.11.2026: valtion osallistuminen Stegraan ·
   <a href="https://www.regeringen.se/pressmeddelanden/2026/11/regeringen-ska-analysera-behovet-av-statligt-engagemang-i-stegra/">regeringen.se</a><br>
   [L19] Yle 1.12.2026: Kuopion energiaomistusten selvitys ·
   <a href="https://yle.fi/a/74-20260053">yle.fi</a><br>
-  [L20] ENTSO-E Transparency Platform: A71 asennettu kapasiteetti yksiköittäin (2026), A73 ja A80
-  (talvi 2025–2026), aci-entsoe-proxy <code>/installed-capacity-per-unit</code>, haettu 2.12.2026<br>
-  [L21] Energiavirasto, voimalaitosrekisteri 22.5.2026 ·
-  <a href="/tools/data/Energiaviraston%20voimalaitosrekisteri%2022052026.xlsx">tools/data</a><br>
   [L22] Kuopion Energia, vastuullisuusraportti 2024 ·
   <a href="https://www.kuopionenergia.fi/wp-content/uploads/2025/06/KuopionEnergia_vastuullisuusraportti_2024.pdf">kuopionenergia.fi</a><br>
   [L23] VolagHy, Sorsasalon eSAF: YVA-esittely 11.3.2026
   <a href="https://www.ymparisto.fi/sites/default/files/documents/VolagHy_eSAF_YVO_Esittelytilaisuus_11.3.2026.pdf">ymparisto.fi</a> ·
   YVA-ohjelman lausunnot <a href="https://www.ymparisto.fi/sites/default/files/documents/Liite1_Sorsasalo_eSAF_lausunnot.pdf">ymparisto.fi</a><br>
-  [L24] Fingrid: liityntäkyselyt ja kantaverkon liittämisen periaatteet ·
-  <a href="https://www.fingrid.fi/globalassets/dokumentit/fi/yhtio/toimikunnat/neuvottelukunta/ntk226-kantaverkon-liittamisen-periaatteet.pdf">fingrid.fi</a> ·
-  <a href="https://www.fingrid.fi/globalassets/dokumentit/fi/ajankohtaista-tapahtumat/webinaari-liittymissopimushakemuksista-18.5.2026-esitysmateriaali.pdf">fingrid.fi</a><br>
   [L25] Atlantic Council 2.4.2026 ja Kyiv Independent: Ukrainan lämmitysjärjestelmän kestävyys ·
   <a href="https://www.atlanticcouncil.org/blogs/ukrainealert/ukraines-heating-system-resilience-offers-lessons-for-european-neighbors/">atlanticcouncil.org</a> ·
   <a href="https://kyivindependent.com/ukraine-built-a-heating-resilience-model-under-fire-europe-has-to-absorb-it-fast">kyivindependent.com</a><br>
@@ -908,8 +482,6 @@ aikeista. Keittäjä löytyisi, kunhan joku muistaa kirjata reseptin kauppakirja
   <a href="https://www.iea.org/reports/ukraine-s-energy-security-2026/priority-actions-for-winter-2026-2027">iea.org</a><br>
   [L27] World Economic Forum: Ukraine energy resilience ·
   <a href="https://www.weforum.org/stories/resilience-peace-and-security/ukraine-energy-resilience/">weforum.org</a><br>
-  [L28] Mäkitalo, J. 2026: Russian strikes against Ukrainian energy infrastructure – Implications for Finnish preparedness construction. Laajennettu tiivistelmä (2 s.), Sotatieteiden seminaari 2026, Maanpuolustuskorkeakoulu ·
-  <a href="https://www.doria.fi/handle/10024/195751">doria.fi</a><br>
   [L29] Valtioneuvoston päätös huoltovarmuuden tavoitteista 568/2024, s. 12–13 ·
   <a href="https://www.finlex.fi/api/media/statute/2024/mainPdf/main.pdf">finlex.fi</a> ·
   Energiateollisuuden lausunto luonnoksesta 24.1.2024 ·
@@ -927,17 +499,12 @@ aikeista. Keittäjä löytyisi, kunhan joku muistaa kirjata reseptin kauppakirja
   [L34] Wahlström, J., Kaskela, J., Riikonen, J. ja Hankalin, V. 2019: Energiaverotuet ja kustannustehokas huoltovarmuus. Valtioneuvoston selvitys- ja tutkimustoiminnan julkaisusarja 2019:56, s. 104–107 ·
   <a href="http://urn.fi/URN:ISBN:978-952-287-785-7">urn.fi</a> ·
   <a href="https://vm.fi/-/194055633/selvitys-energiaverotuilla-vaikutetaan-huoltovarmuuteen-kaukolammon-kilpailukykyyn-ja-sahkon-toimitusvarmuuteen">vm.fi</a><br>
-  [L35] Steady Energy 13.1.2026: Steady Energy and Fortum deepen cooperation (raamisopimus, O&amp;M-yksinoikeus Suomessa ja Ruotsissa, 2,1 M€) ·
-  <a href="https://www.steadyenergy.com/news-article/steady-energy-and-fortum-deepen-cooperation">steadyenergy.com</a> ·
-  <a href="https://www.fortum.com/media/2026/01/fortum-deepens-its-collaboration-steady-energy-developer-district-heating-reactors">fortum.com</a><br>
   [L36] Mäntsälä: Technology Magazine 5/2018 (Nivos, hukkalämpö puolet lämmöstä) ·
   <a href="https://publication.technologymagazine.com/technology-magazine-may-2018/0044671001688507960/p300">technologymagazine.com</a> ·
   Data Center Knowledge 2022 (generaattorikäyttö 25.4. alkaen, irtisanomisuhka) ·
   <a href="https://www.datacenterknowledge.com/energy-power-supply/yandex-data-center-in-finland-is-left-without-power">datacenterknowledge.com</a> ·
   Datacenter Forum 2022 (Nivoksen biolämpölaitos) ·
   <a href="https://www.datacenter-forum.com/datacenter-forum/yandex-loses-power-supply-at-its-mantsala-data-center-in-finland">datacenter-forum.com</a><br>
-  [L37] Global Sanctions 9.10.2026: US designates International Criminal Court (yleisluvat 13–15) ·
-  <a href="https://globalsanctions.com/2026/10/us-designates-international-criminal-court/">globalsanctions.com</a><br>
   [L38] Kuopion Energia 12.3.2025: Kaukolämpöä sähköllä ensi vuonna – joustavasti polttoaineita säästäen ·
   <a href="https://www.kuopionenergia.fi/ajankohtaista/kaukolampoa-sahkolla-ensi-vuonna-joustavasti-polttoaineita-saastaen/">kuopionenergia.fi</a><br>
   [L39] Kuopion Energia 10.6.2026: Sähkökattila monipuolistaa kaukolämmön tuotantoa ·
@@ -948,13 +515,25 @@ aikeista. Keittäjä löytyisi, kunhan joku muistaa kirjata reseptin kauppakirja
   <a href="https://www.valio.com/news/investment-aid-granted-for-biogenic-carbon-dioxide-capture-projects-at-the-nurmo-and-kiuruvesi-biogas-plants/">valio.com</a> ·
   Bioenergy International: talteenottokapasiteetit ja tukiehdot (talteenotto viimeistään 2030, käytössä vähintään 2035 loppuun) ·
   <a href="https://bioenergyinternational.com/?p=99564">bioenergyinternational.com</a><br>
-  [L42] Kuopion Energia 1.6.2026: Pitkälahden sähköntuotanto päättyy – biokaasun hyödyntäminen jatkuu kaukolämmössä ·
-  <a href="https://www.kuopionenergia.fi/ajankohtaista/pitkalahden-sahkontuotanto-paattyy-biokaasun-hyodyntaminen-jatkuu-kaukolammossa/">kuopionenergia.fi</a><br>
   [L43] TEM 17.7.2026: yhteysviranomaisen lausunto Kuopion Energia Oy:n pienydinvoimalahankkeen YVA-ohjelmasta ·
   <a href="https://valtioneuvosto.fi/-/1410877/tem-antoi-yhteysviranomaisen-lausunnon-kuopion-energia-oy-n-pienydinvoimalahankkeen-yva-ohjelmasta">valtioneuvosto.fi</a><br>
   [L44] Kuopion ympäristö- ja rakennuslautakunta 26.11.2026 § 72: lausunto Polarnode Kuopio Oy:n Mustakorven datakeskushankkeen YVA-ohjelmasta (dnro 5901/11.00.02/2026) ·
   <a href="https://kuopio.oncloudos.com/">kuopio.oncloudos.com</a> ·
-  YVA-ohjelma: <a href="https://www.ymparisto.fi/mustakorven-datakeskus-kuopio-YVA">ymparisto.fi</a><br>
+  YVA-ohjelma: <a href="https://www.ymparisto.fi/mustakorven-datakeskus-kuopio-YVA">ymparisto.fi</a><br>  [L45] Fingrid 9.11.2026: Fingrid vahvistaa länsirannikon sähköverkkoa vakauttavilla laitteilla (Arkkukallio 2030, Hirvisuo 2031, noin 110 M€; Jylkkä 2025; STATCOM 2027) ·
+  <a href="https://www.sttinfo.fi/tiedote/72486092/fingrid-vahvistaa-lansirannikon-sahkoverkkoa-vakauttavilla-laitteilla?lang=fi">sttinfo.fi</a><br>
+  [L46] Fingrid 10/2026: Uusilta tuuli- ja aurinkovoimalaitoksilta edellytetään verkkoa vakauttavia säätöominaisuuksia ·
+  <a href="https://www.sttinfo.fi/tiedote/72358889/uusilta-tuuli-ja-aurinkovoimalaitoksilta-edellytetaan-verkkoa-vakauttavia-saatoominaisuuksia?lang=fi">sttinfo.fi</a><br>
+  [L47] Fingrid: FFR, nopea taajuusreservi (hankintamäärä 0–60 MW, vain osa tunneista) ·
+  <a href="https://www.fingrid.fi/en/electricity-market/reserves/reserve-products/fast-frequency-reserve-ffr/">fingrid.fi</a><br>
+  [L48] Fingrid, neuvottelukunta 2/2026: katsaus markkinakehitykseen (uusi jousto sähkökattiloista ja sähkövarastoista) ·
+  <a href="https://www.fingrid.fi/globalassets/dokumentit/fi/yhtio/toimikunnat/neuvottelukunta/ntk226-katsaus-markkinakehitykseen.pdf">fingrid.fi</a> ·
+  eSett: tasevastaavien volyymimaksu alenee 1.7.2026 reservikustannusten vuoksi ·
+  <a href="https://www.esett.com/news/balance-service-fees-for-balance-responsible-parties-in-finland-to-decrease-on-1-july-2026/">esett.com</a><br>
+  [L49] Fingrid: tehoreservikaudet 11/2022–10/2023 (hankinta keskeytetty) ja 11/2024–10/2025 (ei hankita) ·
+  <a href="https://fingrid.fi/kantaverkko/tehoreservi/kaudet/kausi-112022--102023">fingrid.fi</a> ·
+  <a href="https://fingrid.fi/kantaverkko/tehoreservi/kaudet/kausi-112024-102025">fingrid.fi</a><br>
+  [L50] Fingrid, sähkömarkkinatoimikunta 12.5.2026: sähkön riittävyys ja kapasiteettimekanismit ·
+  <a href="https://www.fingrid.fi/globalassets/sahkon-riittavyys-12.5.-smtk-2-26.pdf">fingrid.fi</a>
   [I K-PÄÄTÖS] ACI-Geno, TN-025-skenaariolaboratorio § 18: ennakkokirjaus v0.1, poikkeamat 1–5, tulokset v0.4 ja v0.5 sekä arvausskenaario (7.12.2026) ·
   <a href="https://github.com/AetherContinuity/ACI-Geno/blob/main/tn-025-scenario-lab/K-PAATOS-ennakkokirjaus-v0.1.md">ennakkokirjaus</a> ·
   <a href="https://github.com/AetherContinuity/ACI-Geno/blob/main/tn-025-scenario-lab/K-PAATOS-tulokset-v0.4.md">tulokset v0.4</a> ·
