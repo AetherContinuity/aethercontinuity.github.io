@@ -623,6 +623,25 @@ Järjestys (27.11.2026): ensin tarkistuksen muisti (rekisteri), sitten määräa
 
 Rajaus: rekisteri on työkalu, ei uusi paperisarja. Aloitus pienenä: SM-024, WP-020, CN-008, CN-030.
 
+### Sääntö: lisäisyysväitteet (kirjattu 8.12.2026)
+
+Lisäisyysväite on väite, jonka mukaan sopimus, investointi tai toimija sai aikaan tuloksen, jota ei muuten olisi syntynyt ("ilman meitä ei"). Se kirjataan merkinnällä `[A]` ja vasta-analyysillä:
+
+```yaml
+countertest:
+  condition: "Osapuolten päätökset tai lausunnot ennen tapahtumaa osoittavat saman tuloksen olleen jo päätetty tai käynnissä."
+  evidence_required: "Osapuolten tiedotteet, luvat, investointipäätökset ja pöytäkirjat ennen tapahtumaa."
+  status: not_tested
+```
+
+- Tila pysyy `not_tested`, kunnes tilanne ennen tapahtumaa on tarkistettu. Ennen tarkistusta väitettä ei käytetä luokittelun perusteena (esim. TN-025:n palvelutaulukossa).
+- Kirjataan, kuka väitteen esittää ja kenen etua se palvelee. Myyjän ja ostajan yhteinen väite ei ole riippumaton lähde.
+- Kirjataan väite sellaisena kuin osapuoli sen esittää. Jos väite syntyy vain kahden lauseen rinnastuksesta eikä kumpikaan osapuoli esitä sitä suoraan, rekisteriin ei kirjata rinnastuksen vaikutelmaa.
+
+Tausta: Google–Fortum, Loviisa (9.9.2026). Ilmoitusten mukaan voimala ei jatkaisi vuoden 2030 jälkeen ilman käyttöiän jatkoinvestointiohjelmaa; sopimuksen sanottiin antavan taloudellista varmuutta. Rinnastuksesta syntyi vaikutelma, että sopimus pelasti voimalan. Fortumin aiemmat kannat (lupa 2023, strategian ydin 2024, investoinnit käynnissä 1/2026) viittaavat siihen, että jatko oli tavoite ennen sopimusta. ACI luokitteli tapauksen ensin talven keston ostoksi ja korjasi luokituksen kahdesti, koska tilanne ennen sopimusta tarkistettiin vasta jälkikäteen.
+
+Sääntö koskee uusia kirjauksia. Se ei muuta vaiheen 2 sokkotäyttöä, vaiheen 3 vertailua eikä hyväksymistestejä H1 ja H2.
+
 ### SM-024 — ennakkokirjaus T1 (26.11.2026)
 
 Suomenlahden talvimerenkulku, tarkistus 30.6.2027. Teksti ja kynnykset: `papers/sm-024-pohjoinen-solmu.html` § 06; mittauskoodi ja koosteet `AetherContinuity/ogas3`: `tools/talvimeri.py`, `data/talvimeri/`.
