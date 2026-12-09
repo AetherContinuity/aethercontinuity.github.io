@@ -15,6 +15,16 @@ johdetaan tiedostoista:
   2. index.html          — lohkot merkkien <!-- GEN:nimi --> … <!-- /GEN:nimi -->
      välissä kirjoitetaan uudelleen. Muu sivu on käsin kirjoitettua.
 
+Osioiden arkistosivut (papers/index.html, supplements/index.html, tools/,
+fiction/, decisions/) ovat kokonaan käsin kirjoitettuja, joten ne vanhenevat
+huomaamatta. Niitä ei generoida — merkinnän teksti on toimituksellinen valinta
+— mutta kahta eroa valvotaan ja raportoidaan:
+
+  !  näkyvä rekisterin rivi, johon oman osion arkistosivu ei linkitä
+     (--check palauttaa 1; korjaus on merkintä käsin tai hidden: true)
+  ~  rekisterin otsikko ei vastaa dokumentin omaa <title>-otsikkoa
+     (vain huomautus: lyhennetty käsin asetettu nimilappu on laillinen)
+
 PÄIVÄMÄÄRÄ = tiedoston ensimmäinen commit (git). Asetetaan kerran, kun
 rivi luodaan; sen jälkeen rekisterin arvo on voimassa. Committoimaton uusi
 tiedosto saa kuluvan päivän.
@@ -210,6 +220,57 @@ BLOCKS = {"counts": render_counts, "latest": render_latest, "tools": render_tool
           "fiction": render_fiction, "decisions": render_decisions}
 
 
+ARCHIVES = {"/papers/": "papers/index.html", "/supplements/": "supplements/index.html",
+            "/tools/": "tools/index.html", "/fiction/": "fiction/index.html",
+            "/decisions/": "decisions/index.html"}
+
+
+def title_drift(items: list[dict]) -> list[tuple[dict, str]]:
+    """Rivit, joiden otsikko ei enää vastaa dokumentin omaa <title>-otsikkoa.
+
+    sync() ei kosketa olemassa olevia rivejä, joten käsin tehty korjaus pysyy
+    — mutta niin pysyy myös vanhentunut otsikko, jos dokumentti nimetään
+    uudelleen. Lyhennetty käsin asetettu nimilappu (esim. instrumenteilla) on
+    laillinen, joten tämä on huomautus eikä virhe: --check ei kaadu tähän.
+    """
+    out = []
+    for e in items:
+        rel = e["path"].lstrip("/")
+        if not (ROOT / rel).is_file():
+            continue
+        try:
+            now = scan(rel, {})["title"]
+        except (OSError, KeyError):
+            continue
+        if now and e.get("title", "").strip() != now.strip():
+            out.append((e, now))
+    return out
+
+
+def archive_gaps(items: list[dict]) -> list[tuple[str, dict]]:
+    """Rekisterin näkyvät rivit, joihin oman osion arkistosivu ei linkitä.
+
+    Arkistosivut (papers/index.html jne.) kirjoitetaan käsin, eikä niissä ole
+    GEN-lohkoja. Ne vanhenevat siis huomaamatta: julkaisu on levyllä ja
+    rekisterissä, mutta arkistosta ei pääse siihen. Tämä vain raportoi; mitään
+    ei kirjoiteta, koska merkinnän teksti on toimituksellinen valinta.
+    """
+    gaps = []
+    for pref, rel in sorted(ARCHIVES.items()):
+        page = ROOT / rel
+        if not page.is_file():
+            continue
+        text = page.read_text(encoding="utf-8")
+        linked = {"/" + h.lstrip("./") for h in re.findall(r'href="([^"#]+\.html)"', text)}
+        for e in items:
+            p = e["path"]
+            if not p.startswith(pref) or e.get("hidden") or p.endswith("/index.html"):
+                continue
+            if p not in linked:
+                gaps.append((rel, e))
+    return gaps
+
+
 def apply_blocks(page: str, items: list[dict]) -> str:
     for name, fn in BLOCKS.items():
         pat = re.compile(rf"(<!-- GEN:{name} -->)(.*?)(<!-- /GEN:{name} -->)", re.S)
@@ -233,9 +294,19 @@ def main() -> int:
     for p in gone:
         print(f"  - {p}  (tiedosto poistunut)")
     stale = page_new != page_old
+    gaps = archive_gaps(items)
+    for rel, e in gaps:
+        print(f"  ! {rel}: ei linkkiä {e['path']}  [{e['date']}] {e.get('id') or ''} {e['title'][:50]}")
+    for e, now in title_drift(items):
+        print(f"  ~ {e['path']}: rekisterin otsikko {e.get('title','')[:40]!r} "
+              f"≠ dokumentin {now[:40]!r}")
     if check:
-        if added or gone or stale:
-            print("rekisteri tai etusivu ei ole ajan tasalla — aja scripts/build-index.py")
+        if added or gone or stale or gaps:
+            if added or gone or stale:
+                print("rekisteri tai etusivu ei ole ajan tasalla — aja scripts/build-index.py")
+            if gaps:
+                print(f"{len(gaps)} näkyvää julkaisua puuttuu arkistosivulta — lisää merkintä käsin "
+                      "tai aseta rekisterissä hidden: true")
             return 1
         print("ajan tasalla")
         return 0

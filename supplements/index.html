@@ -32,6 +32,16 @@ h1{font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:500;line-height:1.2;letter-s
 .tag{font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:.15rem .5rem}
 .doc-link{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);text-decoration:none;white-space:nowrap;padding-top:.2rem}
 .doc-link:hover{text-decoration:underline}
+/* Technical Notes -lohko käyttää omaa merkintätapaansa (pub-item/sup-id/
+   pub-body). Säännöt puuttuivat, joten lohko esittyi tyylittömänä. */
+.pub-item{display:grid;grid-template-columns:80px 1fr;gap:1.25rem;align-items:start;padding:1.25rem 0;border-bottom:1px solid var(--rule)}
+.pub-item:last-child{border-bottom:none}
+.sup-id{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;color:var(--accent)}
+.pub-title{font-size:1.05rem;font-weight:500;margin-bottom:.2rem}
+.pub-title a{color:inherit;text-decoration:none}
+.pub-title a:hover{text-decoration:underline}
+.pub-meta{font-size:.9rem;color:#3a3530;line-height:1.65}
+@media(max-width:640px){.pub-item{grid-template-columns:1fr;gap:.5rem}}
 .series-note{background:var(--paper-2);border:1px solid var(--rule);padding:1.5rem 1.75rem;margin-top:3.5rem;font-size:.92rem;color:#3a3530;line-height:1.75}
 .series-note-label{font-family:var(--mono);font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
 footer{border-top:1px solid var(--rule);padding:2.5rem 4rem;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;color:var(--muted);line-height:2}
@@ -340,14 +350,47 @@ footer{border-top:1px solid var(--rule);padding:2.5rem 4rem;display:grid;grid-te
       </div>
 
       <div class="pub-item">
+        <span class="sup-id">TN-024</span>
+        <div class="pub-body">
+          <div class="pub-title"><a href="/supplements/tn-024-lampovoiman-tasmaytys.html">TN-024 — Lämpövoiman täsmäytys: rekisterin 7,65 GW ja Fingridin 4,6 GW</a></div>
+          <div class="pub-meta">2026-09-28 · FI · D-1 · v0.1 · Aineistotäsmäytys · Emopaperi SM-020 · markkinan ulkopuolinen reservi 1.1.2027</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <span class="sup-id">TN-023</span>
+        <div class="pub-body">
+          <div class="pub-title"><a href="/supplements/tn-023-kuormaprofiilin-arvovaikutus.html">TN-023 — Kuormaprofiilin arvovaikutus: laskentaketju</a></div>
+          <div class="pub-meta">2026-08-15 · FI · D-1 · v1.1 · Laskentaspesifikaatio · Emopaperi CN-031 · tunti tunnilta: aineisto, profiilit, arvokaava, hajotelma, herkkyys</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <span class="sup-id">TN-022</span>
+        <div class="pub-body">
+          <div class="pub-title"><a href="/supplements/tn-022-node-capex-model.html">TN-022 — Duration-Capable Node: CAPEX Model</a></div>
+          <div class="pub-meta">June 2026 · EN · D-1 · D-4 · v0.1 · Companion to TN-001 v1.1 · Relates: WP-019 · SM-010 · TN-011 · tool: TN-022 Phase Diagram</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <span class="sup-id">TN-020</span>
+        <div class="pub-body">
+          <div class="pub-title"><a href="/supplements/tn-020-eigenvalue-stability.html">TN-020 — Eigenvalue Stability of the Finnish Energy–Economy System</a></div>
+          <div class="pub-meta">June 2026 · EN · D-1 · D-3 · D-4 · v0.1 · Stability regions and phase transitions · Builds on: CN-024 · CN-025 · TN-019 · SM-013</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
         <span class="sup-id">TN-018</span>
         <div class="pub-body">
           <div class="pub-title"><a href="/supplements/tn-018-adaptive-aggregator.html">TN-018 — Adaptive Aggregator Platform: Sequential Technology Integration</a></div>
           <div class="pub-meta">May 2026 · EN · D-1 · D-2 · D-3 · D-4 · AAP · SGFA · Itä-Suomi · institutionaalinen arkkitehtuuri</div>
         </div>
       </div>
-      <div class="pub">
-        <div class="pub-inner">
+      <div class="pub-item">
+        <span class="sup-id">TN-019</span>
+        <div class="pub-body">
           <div class="pub-title"><a href="/supplements/tn-019-ppa-rigidity-math.html">TN-019 — PPA Rigidity and Price Formation</a></div>
           <div class="pub-meta">June 2026 · EN · D-3 · D-4 · Mathematical appendix to CN-024 · Must-run model · Negative price chasm · εPPA ≈ 0</div>
         </div>
