@@ -63,4 +63,17 @@ for name,path in [("accounts","StatFin/ntp/15ae.px"),("income","StatFin/tjt/11wh
             w.writerow(list(combo)+labels+[value])
     file=OUT/(name+".csv")
     manifest.append({"file":file.name,"sha256":hashlib.sha256(file.read_bytes()).hexdigest()})
+# Comparable regional accounts, with national benchmarks and Berlin separately.
+import urllib.parse
+geo=["FI","FI1D","FI1B","FI19","FI1C","FI20","DE","DE4","DE8","DED","DEE","DEG","DE3","DE1","DE2","DE5","DE6","DE7","DE9","DEA","DEB","DEC","DEF"]
+for name, dataset, filters in [
+    ("eu_regional_income","nama_10r_2hhinc",[("unit","MIO_EUR"),("unit","EUR_HAB"),("na_item","B5N"),("na_item","B6N"),("direct","BAL")]),
+    ("eu_regional_gdp","nama_10r_2gdp",[("unit","EUR_HAB"),("unit","MIO_EUR")])]:
+    url="https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"+dataset+"?"+urllib.parse.urlencode([("lang","EN"),("sinceTimePeriod","2000")]+[("geo",g) for g in geo]+filters)
+    save(name+".query.json",json.dumps({"url":url}).encode())
+    with urllib.request.urlopen(url,timeout=120) as response:
+        raw=response.read()
+    data=json.loads(raw)
+    assert data.get("value"), name+" returned no observations"
+    save(name+".json",raw)
 (OUT/"manifest.json").write_text(json.dumps({"retrieved_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"proxy":P,"files":manifest},indent=2))
