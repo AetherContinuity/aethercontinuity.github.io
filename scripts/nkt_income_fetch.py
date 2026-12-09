@@ -11,7 +11,7 @@ def fetch(path, body=None):
     req=urllib.request.Request(url,data=body,headers={"Content-Type":"application/json","User-Agent":"curl/8.5.0"})
     with urllib.request.urlopen(req,timeout=90) as r:
         return r.read()
-for name,path in [("accounts","StatFin/ntp/15ae.px"),("income","StatFin/tjt/11wh.px"),("public_debt","StatFin/jali/122g.px"),("investment","StatFin/ntp/15af.px"),("public_finance","StatFin/ntp/15ah.px")]:
+for name,path in [("accounts","StatFin/ntp/15ae.px"),("income","StatFin/tjt/11wh.px"),("public_debt","StatFin/jali/122g.px"),("investment","StatFin/ntp/15af.px"),("investment_detail","StatFin/ntp/15af.px"),("public_finance","StatFin/ntp/15ah.px")]:
     raw=fetch(path)
     save(name+".metadata.json",raw)
     meta=json.loads(raw)
@@ -21,6 +21,17 @@ for name,path in [("accounts","StatFin/ntp/15ae.px"),("income","StatFin/tjt/11wh
         if v.get("time") or v["code"]=="timeperiod_y":
             vals=[x for x in vals if x.isdigit() and 2000<=int(x)<=2025]
             assert vals, "No annual observations"
+        if name=="investment_detail":
+            if v["code"].startswith("taloustoimi"):
+                vals=[x for x in vals if x in ("P51K","P51CK","NKANTA")]
+            elif v["code"].startswith("sektoriluokitus"):
+                vals=["S1"]
+            elif v["code"].startswith("toimiala"):
+                vals=[x for x in vals if x=="SSS" or len(x)==1 or x in ("J62_J63","O845","O846","M72")]
+            elif v["code"].startswith("varojen"):
+                vals=[x for x in vals if x in ("N0","N111","N112","N1121","N1122","N1123","N113","N1131","N1132_N1139","N114","N115","N116","N117","N1171")]
+            elif v["code"]=="contentscode":
+                vals=[x for x in vals if x in ("ntp-cp","ntp-vv_hinta_2015")]
         if name=="investment":
             labels=v.get("valueTexts",vals)
             if "P51K" in vals:
