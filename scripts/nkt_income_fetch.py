@@ -87,4 +87,15 @@ for name,dataset,filters in [
         raw=response.read()
     assert json.loads(raw).get("value"), name+" returned no observations"
     save(name+".json",raw)
+# Sectoral value added, compensation, employment and hours; retain source units.
+for name,dataset,filters in [
+    ("eu_sector_value_added","nama_10_a64",[("na_item","B1G"),("na_item","D1"),("geo","FI"),("geo","DE")]),
+    ("eu_sector_employment","nama_10_a64_e",[("na_item","EMP_DC"),("na_item","SAL_DC"),("geo","FI"),("geo","DE")]),
+    ("eu_real_gdp","nama_10_gdp",[("na_item","B1GQ"),("geo","FI"),("geo","DE")])]:
+    url="https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"+dataset+"?"+urllib.parse.urlencode([("lang","EN"),("sinceTimePeriod","2000")]+filters)
+    save(name+".query.json",json.dumps({"url":url}).encode())
+    with urllib.request.urlopen(url,timeout=180) as response:
+        raw=response.read()
+    assert json.loads(raw).get("value"), name+" returned no observations"
+    save(name+".json",raw)
 (OUT/"manifest.json").write_text(json.dumps({"retrieved_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"proxy":P,"files":manifest},indent=2))
