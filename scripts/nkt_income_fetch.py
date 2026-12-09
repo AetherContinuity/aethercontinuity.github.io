@@ -76,4 +76,14 @@ for name, dataset, filters in [
     data=json.loads(raw)
     assert data.get("value"), name+" returned no observations"
     save(name+".json",raw)
+# Labour market: harmonised regional unemployment and national employment.
+for name,dataset,filters in [
+    ("eu_regional_unemployment","lfst_r_lfu3rt",[("sex","T"),("age","Y15-74"),("unit","PC"),("freq","A")]+[("geo",g) for g in geo]),
+    ("eu_national_employment","nama_10_pe",[("unit","THS_PER"),("na_item","EMP_DC"),("geo","FI"),("geo","DE")])]:
+    url="https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"+dataset+"?"+urllib.parse.urlencode([("lang","EN"),("sinceTimePeriod","2000")]+filters)
+    save(name+".query.json",json.dumps({"url":url}).encode())
+    with urllib.request.urlopen(url,timeout=120) as response:
+        raw=response.read()
+    assert json.loads(raw).get("value"), name+" returned no observations"
+    save(name+".json",raw)
 (OUT/"manifest.json").write_text(json.dumps({"retrieved_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"proxy":P,"files":manifest},indent=2))
