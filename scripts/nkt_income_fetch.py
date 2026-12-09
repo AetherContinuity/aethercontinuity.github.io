@@ -11,7 +11,7 @@ def fetch(path, body=None):
     req=urllib.request.Request(url,data=body,headers={"Content-Type":"application/json","User-Agent":"curl/8.5.0"})
     with urllib.request.urlopen(req,timeout=90) as r:
         return r.read()
-for name,path in [("accounts","StatFin/ntp/15ae.px"),("income","StatFin/tjt/11wh.px")]:
+for name,path in [("accounts","StatFin/ntp/15ae.px"),("income","StatFin/tjt/11wh.px"),("public_debt","StatFin/jali/122g.px"),("investment","StatFin/ntp/15af.px"),("public_finance","StatFin/ntp/15ah.px")]:
     raw=fetch(path)
     save(name+".metadata.json",raw)
     meta=json.loads(raw)
@@ -21,6 +21,17 @@ for name,path in [("accounts","StatFin/ntp/15ae.px"),("income","StatFin/tjt/11wh
         if v.get("time") or v["code"]=="timeperiod_y":
             vals=[x for x in vals if x.isdigit() and 2000<=int(x)<=2025]
             assert vals, "No annual observations"
+        if name=="investment":
+            labels=v.get("valueTexts",vals)
+            if "P51K" in vals:
+                vals=[x for x in vals if x in ("P51K","P51CK","NKANTA","BKANTA")]
+            elif "S1" in vals:
+                vals=[x for x in vals if x in ("S1","S1Y","S11","S12","S13","S14","S15")]
+            elif "N0" in vals:
+                vals=["N0"]
+            elif len(vals)>100:
+                vals=[x for x,l in zip(vals,labels) if l.strip().lower()=="yhteensä"]
+                assert vals, "Industry total not found"
         q.append({"code":v["code"],"selection":{"filter":"item","values":vals}})
     body=json.dumps({"query":q,"response":{"format":"json-stat2"}}).encode()
     save(name+".query.json",body)
