@@ -78,6 +78,7 @@ for name, dataset, filters in [
     save(name+".json",raw)
 # Labour market: harmonised regional unemployment and national employment.
 for name,dataset,filters in [
+    ("eu_regional_longterm","lfst_r_lfu2ltu",[("sex","T"),("age","Y15-74"),("unit","THS_PER"),("unit","PC_ACT"),("freq","A")]+[("geo",g) for g in geo]),
     ("eu_regional_unemployment","lfst_r_lfu3rt",[("sex","T"),("age","Y15-74"),("unit","PC"),("freq","A")]+[("geo",g) for g in geo]),
     ("eu_national_employment","nama_10_pe",[("unit","THS_PER"),("na_item","EMP_DC"),("geo","FI"),("geo","DE")])]:
     url="https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"+dataset+"?"+urllib.parse.urlencode([("lang","EN"),("sinceTimePeriod","2000")]+filters)
