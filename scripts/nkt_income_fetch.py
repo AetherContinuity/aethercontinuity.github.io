@@ -11,7 +11,7 @@ def fetch(path, body=None):
     req=urllib.request.Request(url,data=body,headers={"Content-Type":"application/json","User-Agent":"curl/8.5.0"})
     with urllib.request.urlopen(req,timeout=90) as r:
         return r.read()
-for name,path in [("accounts","StatFin/ntp/15ae.px"),("income","StatFin/tjt/11wh.px"),("regional_income","StatFin/altp/12bf.px"),("public_debt","StatFin/jali/122g.px"),("investment","StatFin/ntp/15af.px"),("investment_detail","StatFin/ntp/15af.px"),("public_finance","StatFin/ntp/15ah.px")]:
+for name,path in [("regional_labour","StatFin/tyti/13al.px"),("accounts","StatFin/ntp/15ae.px"),("income","StatFin/tjt/11wh.px"),("regional_income","StatFin/altp/12bf.px"),("public_debt","StatFin/jali/122g.px"),("investment","StatFin/ntp/15af.px"),("investment_detail","StatFin/ntp/15af.px"),("public_finance","StatFin/ntp/15ah.px")]:
     raw=fetch(path)
     save(name+".metadata.json",raw)
     meta=json.loads(raw)
