@@ -57,6 +57,14 @@ for name,path in [("regional_production","StatFin/altp/12bd.px"),("regional_hour
         q.append({"code":v["code"],"selection":{"filter":"item","values":vals}})
     body=json.dumps({"query":q,"response":{"format":"json-stat2"}}).encode()
     save(name+".query.json",body)
+    if name in ("regional_production","regional_hours"):
+        area=next(x for x in q if x["code"].lower().startswith("alue"))
+        for region in area["selection"]["values"]:
+            sub=[{**x,"selection":{**x["selection"],"values":[region]}} if x is area else x for x in q]
+            payload=json.dumps({"query":sub,"response":{"format":"json-stat2"}}).encode()
+            save(name+"."+region+".query.json",payload)
+            save(name+"."+region+".json",fetch(path,payload))
+        continue
     raw=fetch(path,body)
     save(name+".json",raw)
     d=json.loads(raw)
