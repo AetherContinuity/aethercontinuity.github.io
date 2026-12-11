@@ -832,3 +832,29 @@ SM-023:n nettokierrosta varten (§ 10: verkkokustannukset, hintavaikutus, syrjä
 - Hukkalämpö. Suomessa sen voi hyödyntää kaukolämmössä, Irlannissa tuskin. Hyödyn jakautumisessa on huomioitava SM-009:n verovapausaukko.
 
 **Rajoitukset (tekijöiden omat).** Datakeskukset eivät julkaise energia- ja vesitietoja. Vain 11 Irlannin datakeskuksista on EU:n tietokannassa. Vaihtoehtoiskustannuslaskelmat ovat hypoteettisia.
+
+## BEM D_c — Q-013 ja Q-014: infrastruktuuri metsäpeuran elinympäristössä, Suomenselkä (mitattu 2.12.2026)
+
+Ennakkorekisteröinnit ja tulokset ovat ogas3:ssa, ja ne raportoidaan TN-015:n § 06e:ssä. Kumpikin
+lukittiin ennen mittausta, ja molemmissa on yksi poikkeama, joka kirjattiin ennen tulosta.
+
+| Tunnus | Kysymys | Ensisijainen tulos | Tiedostot |
+|---|---|---|---|
+| Q-013 | Ovatko tuulipuistot metsäpeuran kesäalueilla tiheämmässä kuin muualla? | **Kasautuu**, R 2,59 (1,52–3,94) | `ogas3/ennakkorekisteroinnit/peura-tuuli/` |
+| Q-014 | Kulkevatko ≥ 110 kV:n johdot vaellusreittien kautta tiheämmin kuin muualla? | **Ratkaisematon**, R 0,93 (0,71–1,17) | `ogas3/ennakkorekisteroinnit/peura-johdot/` |
+
+**Toissijaisia ja jälkikäteisiä tuloksia:**
+- Kantaverkko (≥ 220 kV) kesäalueilla: R 1,88 (1,24–2,65).
+- Q-013 maaruuduilla (jälkikäteinen): R 2,10 (1,20–3,17). Vesialue nosti Q-013:n R:ää noin 0,5.
+
+**Rajat:** tulos ei kerro suuntaa (voimalat peura-alueille vai peurat voimaloiden luo), YVA-menettelyn
+toimivuutta, saalistusta, Kainuun osakantaa eikä suunniteltuja hankkeita.
+
+**Avoin:**
+- **YVA-selvitysten saalistuskehys.** Kuinka moni Suomenselän metsäpeuraselvitys nimeää saalistuksen
+  pääuhaksi ja päätyy siihen, että vaikutus on vähäinen? Vaatii, että kaappausistunto tallentaa
+  metsäpeuraliitteet tekstinä (CLAUDE.md:n yhden hakijan sääntö). Ei rekisteröity.
+- **Pantojen keräysvuodet.** Ne on luettava Luken metatiedoista ennen kuin Q-013:n suuntaa tulkitaan.
+- **200 ha:n kynnys.** Muhos 330 ha ilman YVA:ta, Kajaani alle 200 ha, Vaala enintään noin 170 ha
+  (lehtitiedot, ks. TN-015 § 06e). Hankkeiden summa kynnyksen alla on seurattava rakenne, ei vielä
+  ennakkokirjaus.
