@@ -832,3 +832,12 @@ SM-023:n nettokierrosta varten (§ 10: verkkokustannukset, hintavaikutus, syrjä
 - Hukkalämpö. Suomessa sen voi hyödyntää kaukolämmössä, Irlannissa tuskin. Hyödyn jakautumisessa on huomioitava SM-009:n verovapausaukko.
 
 **Rajoitukset (tekijöiden omat).** Datakeskukset eivät julkaise energia- ja vesitietoja. Vain 11 Irlannin datakeskuksista on EU:n tietokannassa. Vaihtoehtoiskustannuslaskelmat ovat hypoteettisia.
+
+
+## AMOC — ennakkokirjaus B2 (12.12.2026)
+
+Ennen OSNAP v2025:n arvojen lukemista. B1a:n löydös r=-0,41 viiveellä -1 kk ei läpäissyt BH-korjausta. Testataan sama suunta ja viive uudella jaksolla 7/2020–7/2022 (25 kk). Ensisijainen hypoteesi: SST 60°N 30°W edeltää OSNAP East MOC:ia yhdellä kuukaudella, r<0. Vahvistuskriteeri: r<0 ja kaksisuuntainen p<0,05, Neff-korjattuna. Ei viivehakua ensisijaisessa testissä. Muut viiveet kuvailevia. Positiivinen tai nollakorrelaatio ei tue hypoteesia; negatiivinen mutta ei-merkitsevä tulos jää epävarmaksi. Ei näyttöä ei tarkoita yhteyden puuttumista.
+
+Klimatologiat jäädytetään B1:n alkuperäisiin vertailusarjoihin: OSNAP East 8/2014–6/2020 vanhasta versiosta, SST B1:n käyttämästä sarjasta. Uuden OSNAP-version yhteinen jakso tarkastetaan ensin versioerojen varalta; erot raportoidaan, ei valita versiota tuloksen perusteella. Pearson, viivekonventio ja ACF-Neff kuten B1, mutta Neff lasketaan varsinaisesta viiveellä kohdistetusta parista. Ei interpolointia puuttuville kuukausille. Raportoidaan n, Neff, r ja p sekä lähdetiedostojen SHA-256. B1:n toisto uudella versiolla erillinen kuvaileva testi.
+
+Voimarajoitus: enintään 24 paria viiveellä -1 kk, mahdollisesti selvästi pienempi Neff. Jopa r=-0,41 voi jäädä merkitsemättömäksi. Uusi jakso ei yksin validoi operatiivista AMOC-proksia. B1b:n laajaa viivehakua ei tehdä näin lyhyellä riippumattomalla jaksolla.
