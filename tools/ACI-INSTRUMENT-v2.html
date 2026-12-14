@@ -1360,6 +1360,37 @@ Rakenteellinen rajoite 1 — Tuonti ≠ stressi:</strong> NIR kohtelee kaikkea n
 // manuaalista konsolikirjoitusta.
 window.WEM_FS_DEBUG = new URLSearchParams(location.search).get('fsdebug') === '1';
 const PROXY = 'https://aci-fingrid-proxy.ruotsalainen-marko.workers.dev/api';
+// 2.17.0 (15.12.2026): §01–§11 sarjat (DS 124/192/188/191/181/201/202) luetaan ensisijaisesti
+// välimuistista (aci-wem-cache, päivittyy 15 min välein, 15 min keskiarvot, 168 h). Kävijä ei
+// kutsu Fingridiä. Jos välimuisti puuttuu tai sarja on vajaa (< 160 h), käytetään proxya kuten ennen.
+const WEM_CACHE = 'https://aci-wem-cache.ruotsalainen-marko.workers.dev/wem/latest.json';
+let WEM_CACHE_META = null;
+let _wemCachePromise = null;
+function wemCacheLoad() {
+  if (!_wemCachePromise) {
+    _wemCachePromise = fetch(WEM_CACHE).then(r => r.ok ? r.json() : null).catch(() => null);
+  }
+  return _wemCachePromise;
+}
+async function wemCacheSeries(dsId, endMs) {
+  const j = await wemCacheLoad();
+  const s = j && j.series && j.series[dsId];
+  if (!s || !Array.isArray(s.t)) return null;
+  const startMs = endMs - 166 * 3.6e6;
+  const hour = new Map();
+  for (let i = 0; i < s.t.length; i++) {
+    const ms = s.t[i] * 1000;
+    if (ms < startMs || ms >= endMs || s.v[i] == null) continue;
+    const k = Math.floor(ms / 3.6e6) * 3.6e6;
+    if (!hour.has(k)) hour.set(k, []);
+    hour.get(k).push(Number(s.v[i]));
+  }
+  if (hour.size < 160) return null;
+  WEM_CACHE_META = { generated_at: j.generated_at };
+  return Array.from(hour.entries()).sort((a, b) => a[0] - b[0])
+    .map(([k, v]) => ({ time: new Date(k).toISOString(), value: v.reduce((a, b) => a + b, 0) / v.length }));
+}
+const wemPause = ms => WEM_CACHE_META ? Promise.resolve() : new Promise(r => setTimeout(r, ms));
 const DS = {
   consumption:  124,  // Sähkönkulutus Suomessa
   production:   192,  // Sähköntuotanto Suomessa (kokonais)
@@ -3314,6 +3345,8 @@ async function init() {
   // rakenteellisesti joka kerta.
   const fetchYesterday = async (dsId, label) => {
     const now = new Date();
+    const cached = await wemCacheSeries(dsId, now - 2 * 3.6e6);
+    if (cached) return cached;
     const fullEnd   = new Date(now - 2   * 3.6e6);
     const fullStart = new Date(now - 168 * 3.6e6);
     const midpoint  = new Date(now - 85  * 3.6e6); // 168h ja 2h:n puolivali
@@ -3406,7 +3439,7 @@ async function init() {
   try { cRows = await fetchYesterday(DS.consumption, 'DS 124'); }
   catch(e) { errors.push('DS 124: ' + e.message); cRows = []; }
 
-  await new Promise(r => setTimeout(r, 800));
+  await wemPause(800);
 
   try { pRows = await fetchYesterday(DS.production, 'DS 192'); }
   catch(e) {
@@ -3415,21 +3448,21 @@ async function init() {
   }
 
   // Hae layer-data (nuclear, hydro, wind, CHP) — rate-limit välttämiseksi viiveet
-  await new Promise(r => setTimeout(r, 1000));
+  await wemPause(1000);
   try { nucRows = await fetchYesterday(DS.nuclear, 'DS 188'); }
   catch(e) { layerErrors.push('DS 188: ' + e.message); nucRows = null; }
 
-  await new Promise(r => setTimeout(r, 1000));
+  await wemPause(1000);
   try { hydRows = await fetchYesterday(DS.hydro, 'DS 191'); }
   catch(e) { layerErrors.push('DS 191: ' + e.message); hydRows = null; }
 
-  await new Promise(r => setTimeout(r, 1000));
+  await wemPause(1000);
   try { wndRows = await fetchYesterday(DS.wind, 'DS 181'); }
   catch(e) { layerErrors.push('DS 181: ' + e.message); wndRows = null; }
 
-  await new Promise(r => setTimeout(r, 1000));
+  await wemPause(1000);
   let chpDHRows = null, chpIndRows = null;
-  await new Promise(r => setTimeout(r, 2000)); // 429-esto: tauko ennen DS 201
+  await wemPause(2000); // 429-esto: tauko ennen DS 201
   try {
     chpDHRows = await fetchYesterday(DS.chpDH, 'DS 201');
     if (chpDHRows && chpDHRows.length) {
@@ -3447,8 +3480,8 @@ async function init() {
     if (el) el.textContent = `DS 201: VIRHE — ${e.message}`;
   }
 
-  await new Promise(r => setTimeout(r, 1000));
-  await new Promise(r => setTimeout(r, 2000)); // 429-esto: tauko ennen DS 202
+  await wemPause(1000);
+  await wemPause(2000); // 429-esto: tauko ennen DS 202
   try {
     chpIndRows = await fetchYesterday(DS.chpInd, 'DS 202');
     if (chpIndRows && chpIndRows.length) {
@@ -3523,6 +3556,9 @@ async function init() {
       ['Layerit', layerCount > 0 ? layerCount + ' h' : 'ei saatavilla', layerCount === 0],
       ['Lämpötila', tempCount > 0 ? tempCount + ' h (HKI/KUO/ROV)' + tempDiag : 'ei saatavilla', tempCount === 0],
       ['Päivitetty', lastFetch.toLocaleTimeString('fi-FI', { hour: '2-digit', minute: '2-digit' })],
+      WEM_CACHE_META
+        ? ['Lähde', 'välimuisti, data ' + Math.round((Date.now() - Date.parse(WEM_CACHE_META.generated_at)) / 60000) + ' min vanhaa']
+        : ['Lähde', 'Fingrid suoraan (välimuisti ei käytettävissä)', true],
     ];
     if (errors.length) statusItems.push(['Huom', errors.join(', '), true]);
     if (layerErrors.length) statusItems.push(['Layer-virheet', layerErrors.join(', '), true]);
