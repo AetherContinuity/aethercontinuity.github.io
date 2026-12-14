@@ -1368,7 +1368,7 @@ let WEM_CACHE_META = null;
 let _wemCachePromise = null;
 function wemCacheLoad() {
   if (!_wemCachePromise) {
-    _wemCachePromise = fetch(WEM_CACHE).then(r => r.ok ? r.json() : null).catch(() => null);
+    _wemCachePromise = _wemOrigFetch(WEM_CACHE).then(r => r.ok ? r.json() : null).catch(() => null);
   }
   return _wemCachePromise;
 }
@@ -1391,6 +1391,58 @@ async function wemCacheSeries(dsId, endMs) {
     .map(([k, v]) => ({ time: new Date(k).toISOString(), value: v.reduce((a, b) => a + b, 0) / v.length }));
 }
 const wemPause = ms => WEM_CACHE_META ? Promise.resolve() : new Promise(r => setTimeout(r, ms));
+
+// 2.18.0 (15.12.2026): muut WEM:n Fingrid-haut (§12, §16, akut, tuuliennuste) palvellaan välimuistista
+// sieppaamalla fetch-kutsut aci-transmission-proxyyn ja aci-fingrid-proxyyn. Jos välimuisti ei kata
+// pyydettyä ikkunaa tai on yli 40 min vanha, kutsu menee proxylle kuten ennen. Rivit palautetaan
+// proxyn muodossa (uusin ensin, size-raja), mutta 15 min resoluutiolla.
+const _wemOrigFetch = window.fetch.bind(window);
+const WEM_PROXY_HOSTS = ['aci-transmission-proxy.ruotsalainen-marko.workers.dev', 'aci-fingrid-proxy.ruotsalainen-marko.workers.dev'];
+const WEM_STEP_MS = 900000;
+async function wemCacheResponse(url) {
+  const ds = Number(url.searchParams.get('ds'));
+  if (!Number.isInteger(ds)) return null;
+  const j = await wemCacheLoad();
+  if (!j || !j.generated_at) return null;
+  const gen = Date.parse(j.generated_at);
+  if (!(Date.now() - gen < 40 * 60000)) return null;
+  const now = Date.now();
+  const endMs = url.searchParams.get('end') ? Date.parse(url.searchParams.get('end')) : now;
+  const startMs = url.searchParams.get('start') ? Date.parse(url.searchParams.get('start')) : endMs - 3 * 3.6e6;
+  if (!Number.isFinite(startMs) || !Number.isFinite(endMs) || startMs >= endMs) return null;
+  const isTx = url.host.startsWith('aci-transmission');
+  const size = Number(url.searchParams.get('size') || (isTx ? 168 : 1));
+  const f = j.forecast && j.forecast[ds], h = j.series && j.series[ds];
+  let s = null;
+  if (f && f.t && f.t.length && startMs >= gen - 3.6e6) {
+    if (f.t[0] * 1000 <= startMs + 30 * 60000 && f.t[f.t.length - 1] * 1000 >= endMs - 3.6e6) s = f;
+  } else if (h && h.t && h.t.length) {
+    const first = h.t[0] * 1000, last = h.t[h.t.length - 1] * 1000 + WEM_STEP_MS;
+    if (first <= startMs + WEM_STEP_MS && last >= Math.min(endMs, now) - 45 * 60000) s = h;
+  }
+  if (!s) return null;
+  const rows = [];
+  for (let i = s.t.length - 1; i >= 0 && rows.length < size; i--) {
+    const t = s.t[i] * 1000;
+    if (t < startMs || t >= endMs || s.v[i] == null) continue;
+    rows.push({ datasetId: ds, startTime: new Date(t).toISOString(), endTime: new Date(t + WEM_STEP_MS).toISOString(), value: s.v[i] });
+  }
+  if (!rows.length) return null;
+  WEM_CACHE_META = WEM_CACHE_META || { generated_at: j.generated_at };
+  return new Response(JSON.stringify({ data: rows, ds, total: rows.length, pagination: { total: rows.length }, _lahde: 'aci-wem-cache' }),
+    { status: 200, headers: { 'Content-Type': 'application/json' } });
+}
+window.fetch = async function (input, init) {
+  try {
+    const url = new URL(typeof input === 'string' ? input : input.url, location.href);
+    if (WEM_PROXY_HOSTS.includes(url.host) && url.searchParams.has('ds')
+        && !url.searchParams.has('catalog') && !url.searchParams.has('meta')) {
+      const r = await wemCacheResponse(url);
+      if (r) return r;
+    }
+  } catch (e) { /* välimuisti ei käytettävissä → proxy */ }
+  return _wemOrigFetch(input, init);
+};
 const DS = {
   consumption:  124,  // Sähkönkulutus Suomessa
   production:   192,  // Sähköntuotanto Suomessa (kokonais)
