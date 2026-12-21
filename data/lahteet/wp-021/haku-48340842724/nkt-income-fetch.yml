@@ -1,0 +1,22 @@
+name: NKT and income research fetch
+on:
+  push:
+    branches: [research/nkt-income-series]
+    paths:
+      - scripts/nkt_income_fetch.py
+      - .github/workflows/nkt-income-fetch.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/nkt_income_fetch.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nkt-income-source
+          path: nkt-income-artifact/
+          if-no-files-found: error
