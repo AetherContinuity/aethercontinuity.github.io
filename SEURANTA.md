@@ -836,6 +836,7 @@ toimivuutta, saalistusta, Kainuun osakantaa eikä suunniteltuja hankkeita.
   pääuhaksi ja päätyy siihen, että vaikutus on vähäinen? Vaatii, että kaappausistunto tallentaa
   metsäpeuraliitteet tekstinä (CLAUDE.md:n yhden hakijan sääntö). Ei rekisteröity.
 - **Pantojen keräysvuodet.** Ne on luettava Luken metatiedoista ennen kuin Q-013:n suuntaa tulkitaan.
-- **200 ha:n kynnys.** Muhos 330 ha ilman YVA:ta, Kajaani alle 200 ha, Vaala enintään noin 170 ha
+- **200 ha:n kynnys.** Kajaani alle 200 ha (yhtiön ilmoitus, LVV selvittää), Vaala enintään noin 170 ha
   (lehtitiedot, ks. TN-015 § 06e). Hankkeiden summa kynnyksen alla on seurattava rakenne, ei vielä
-  ennakkokirjaus.
+  ennakkokirjaus. Muhos (noin 330 ha ennen YVA:ta) on eri tapaus: kynnys ylittyi ilman menettelyä,
+  LVV keskeytti työt 6.10.2026 ja poliisi tutkii. Valvonnan aukko, ei summautumisen.
