@@ -341,7 +341,7 @@ footer{border-top:1px solid var(--rule);padding:2rem;max-width:1060px;margin:0 a
   </div>
   <div id="synthBanner" style="display:none;font-family:'DM Mono',monospace;font-size:.72rem;background:#fbeaea;border-left:4px solid #b00020;color:#7a0015;padding:.45rem .7rem;margin:.4rem 0">DEMO-DATA: Fingridin kulutus-/tuotantohaku epäonnistui. §01–§11:n luvut (kulutus, tuotanto, kerrokset, lämpötilat, EPP, SP, FS) ovat synteettisiä, eivät mittauksia. Erillishaut (§12, §14, §16, §17, ENTSO-E) ovat omia mittauksiaan. Päivitä hetken kuluttua.</div>
 
-  <nav class="grp-nav"><a href="#nyt">A · Tila nyt</a><a href="#rakenne">B · Rakenne</a><a href="#s18">§18 Ajurit</a><a href="#menetelma">C · Menetelmä ja rajaukset</a><a href="wem-historia.html" target="_blank" rel="noopener">Kehityshistoria ↗</a></nav>
+  <nav class="grp-nav"><a href="#nyt">A · Tila nyt</a><a href="#rakenne">B · Rakenne</a><a href="#s18">§18 Ajurit</a><a href="#menetelma">C · Menetelmä ja rajaukset</a><a href="wem-historia.html" target="_blank" rel="noopener">Kehityshistoria ↗</a><a href="/sanasto.html" target="_blank" rel="noopener">Sanasto ↗</a></nav>
 
   
   <div class="grp" id="nyt"><span class="grp-lbl">A</span><span class="grp-tit">Tila nyt</span><span class="grp-note">mitä järjestelmässä tapahtuu nyt ja mistä vaje katetaan</span></div>
@@ -464,7 +464,7 @@ footer{border-top:1px solid var(--rule);padding:2rem;max-width:1060px;margin:0 a
   </div>
 
   <div class="v4-section" id="s14">
-  <div class="shdr"><span class="snum">&sect; 14</span><span class="stit">Säätösähkömarkkinan stressi — RP</span></div>
+  <div class="shdr"><span class="snum">&sect; 14</span><span class="stit">Säätösähkömarkkinan stressi — RP <a href="/sanasto.html#rp-margin" title="Sanasto" style="text-decoration:none;color:var(--muted);font-size:.8em">ⓘ</a></span></div>
   <p class="snote">Mittaa sitä mitä EPP ei näe: <strong>mitä viimeisestä megawatista oikeasti maksettiin, ja kuinka monta niitä tarvittiin.</strong> Spot-hinta on listahinta, säätömarkkina on toteuma. Lähde: DS 244 (ylössäätöhinta) · DS 106 (alassäätöhinta) · DS 342 (aktivoitu mFRR, MW). 15 min resoluutio, W72-ikkuna.<br><br><strong>Miksi erillinen osio:</strong> 9.9.2026 klo 14:45–20:15 ylössäätöhinta oli 500–4 000 €/MWh yksitoista kertaa. Samana päivänä EPP näytti 0.566 "Elevated" ja Shortage Status 0. Kumpikaan ei näyttänyt mitään — kuusi tuntia 166:sta keskiarvoistuu näkymättömiin. §01:n oma varoitus sanoo tämän: <em>"Kokonais-EPP on lineaarinen summa — se voi keskiarvoistaa tämän näkymättömiin."</em> RP on se erillinen mittari jota varoitus edellyttää.</p>
 
   <div id="rpCards" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.7rem;margin:1rem 0"></div>
@@ -904,7 +904,7 @@ footer{border-top:1px solid var(--rule);padding:2rem;max-width:1060px;margin:0 a
 </div>
 
   <div class="v4-section" id="s18">
-  <div class="shdr"><span class="snum">&sect; 18</span><span class="stit">Ajurit ja rakenne — SE1 talven huipussa ja KMA 2025</span></div>
+  <div class="shdr"><span class="snum">&sect; 18</span><span class="stit">Ajurit ja rakenne — SE1 talven huipussa ja KMA 2025 <a href="/sanasto.html#kma" title="Sanasto" style="text-decoration:none;color:var(--muted);font-size:.8em">ⓘ</a></span></div>
   <p class="snote">Kolme ajuria, jotka muuttavat korjauskykyä vuosien aikana: <strong>SE1:n marginaali ohenee</strong> (Svk KMA 2025), <strong>CHP-kapasiteetti vähenee</strong> ja <strong>joustamaton kulutus kasvaa</strong>. Kuukausitaulukko lasketaan välimuistin kuukausisarjoista (DS 60, 124, 201, 202, 373; 15 min keskiarvot), joten se pitenee kuukausi kuukaudelta. Huipputuntitaulukko tulee ACI-Genon kuukausiajosta (<code>wem-seuranta</code>). Ei hakuja Fingridiin.</p>
   <div style="font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:.8rem 0 .3rem">Ajurit kuukausittain</div>
   <div id="ajuritTaulu" style="overflow-x:auto;font-size:.7rem">Ladataan…</div>
@@ -2672,7 +2672,7 @@ function renderDimensions(m){
   el.innerHTML =
     `<div style="border:1px solid var(--rule);padding:.7rem .9rem;background:#fff">
       <div style="font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem">
-        Viisi kysymystä — ei viittä komponenttia
+        Viisi kysymystä — ei viittä komponenttia · <a href="/sanasto.html#rp-margin" target="_blank" rel="noopener" style="color:var(--muted)">käsitteet ↗</a>
       </div>
       <table style="border-collapse:collapse;width:100%">
         ${row('FREQUENCY','Kuinka usein joudutaan stressitilaan?',
@@ -4758,8 +4758,8 @@ function drawKMA(rivit){
 }
 
 // ── Version & build stamp ─────────────────────────────────────────────────────
-const WEM_VERSION = '2.21.0';
-const WEM_BUILD   = '2026-12-21c'; // päivitä aina kun teet muutoksia
+const WEM_VERSION = '2.21.1';
+const WEM_BUILD   = '2026-12-21d'; // päivitä aina kun teet muutoksia
 // HUOM (2026-07-08): WEM_VERSION oli aiemmin kiinteasti '2.7.2' vaikka
 // changelog listasi jo muutoksia versioihin 2.7.3-2.7.5 asti, ja nama
 // ominaisuudet (persistenssipreemio, DS 188 Loviisa-korjaus, NTC-korjaus)

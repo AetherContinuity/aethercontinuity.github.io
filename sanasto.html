@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanasto — Aether Continuity Institute</title>
+<meta name="description" content="Sanasto WEM:n ja TN-025:n käsitteille: säätöreservit, RP_margin, MARI, flow-based, LOLE, KMA, CHP, lämpöakku, PPA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+
+:root{--ink:#0e0d0b;--paper:#f5f0e8;--paper-2:#ede7d8;--rule:#c8bfad;--muted:#7a7468;--accent:#8b4513;--serif:'EB Garamond',Georgia,serif;--mono:'DM Mono','Courier New',monospace}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:18px;scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);line-height:1.75;min-height:100vh}
+nav{border-bottom:1px solid var(--rule);padding:1.4rem 4rem;display:flex;justify-content:space-between;align-items:center}
+.nav-home{font-family:var(--mono);font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-home:hover{color:var(--ink)}
+.nav-home::before{content:'<- '}
+.nav-id{font-family:var(--mono);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.page{max-width:740px;margin:0 auto;padding:5rem 2rem 8rem}
+.page-label{font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1.25rem}
+h1{font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:500;line-height:1.2;letter-spacing:-.01em;margin-bottom:1rem}
+.intro{font-size:1rem;color:var(--muted);font-style:italic;margin-bottom:3rem;padding-bottom:2.5rem;border-bottom:1px solid var(--rule)}
+.doc-group{margin-bottom:3.5rem}
+.group-label{font-family:var(--mono);font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:1.25rem;padding-bottom:.5rem;border-bottom:1px solid var(--rule)}
+.doc-entry{display:grid;grid-template-columns:80px 1fr auto;gap:1.25rem;align-items:start;padding:1.25rem 0;border-bottom:1px solid var(--rule)}
+.doc-entry:last-child{border-bottom:none}
+.doc-id{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;color:var(--accent)}
+.doc-title{font-size:1.05rem;font-weight:500;margin-bottom:.2rem}
+.doc-sub{font-size:.9rem;font-style:italic;color:var(--muted);margin-bottom:.5rem}
+.doc-desc{font-size:.9rem;color:#3a3530;line-height:1.65}
+.doc-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+.tag{font-family:var(--mono);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);padding:.15rem .5rem}
+.doc-link{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);text-decoration:none;white-space:nowrap;padding-top:.2rem}
+.doc-link:hover{text-decoration:underline}
+/* Technical Notes -lohko käyttää omaa merkintätapaansa (pub-item/sup-id/
+   pub-body). Säännöt puuttuivat, joten lohko esittyi tyylittömänä. */
+.pub-item{display:grid;grid-template-columns:80px 1fr;gap:1.25rem;align-items:start;padding:1.25rem 0;border-bottom:1px solid var(--rule)}
+.pub-item:last-child{border-bottom:none}
+.sup-id{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;color:var(--accent)}
+.pub-title{font-size:1.05rem;font-weight:500;margin-bottom:.2rem}
+.pub-title a{color:inherit;text-decoration:none}
+.pub-title a:hover{text-decoration:underline}
+.pub-meta{font-size:.9rem;color:#3a3530;line-height:1.65}
+@media(max-width:640px){.pub-item{grid-template-columns:1fr;gap:.5rem}}
+.series-note{background:var(--paper-2);border:1px solid var(--rule);padding:1.5rem 1.75rem;margin-top:3.5rem;font-size:.92rem;color:#3a3530;line-height:1.75}
+.series-note-label{font-family:var(--mono);font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
+footer{border-top:1px solid var(--rule);padding:2.5rem 4rem;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;color:var(--muted);line-height:2}
+@media(max-width:640px){nav{padding:1rem 1.5rem}.page{padding:3rem 1.25rem 5rem}.doc-entry{grid-template-columns:1fr;gap:.5rem}footer{grid-template-columns:1fr;padding:2rem 1.5rem}}
+
+.term{padding:1.1rem 0;border-bottom:1px solid var(--rule);scroll-margin-top:1rem}
+.term:target{background:#fbf3df}
+.term-name{font-size:1.05rem;font-weight:500;margin-bottom:.3rem}
+.term-en{font-size:.85rem;font-style:italic;color:var(--muted);font-weight:400}
+.anchor{font-family:var(--mono);font-size:.6rem;color:var(--rule);text-decoration:none;margin-left:.3rem}
+.term p{font-size:.93rem;color:#3a3530;line-height:1.65}
+.term-meta{font-family:var(--mono);font-size:.56rem;letter-spacing:.04em;color:var(--muted);margin-top:.4rem;line-height:1.7}
+.term-meta a,.hakemisto a{color:var(--accent)}
+.hakemisto{font-size:.85rem;line-height:1.9;margin-bottom:2.5rem}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-home" href="/">ACI</a>
+  <span class="nav-id">Sanasto</span>
+</nav>
+<div class="page">
+  <div class="page-label">Sanasto · 27 käsitettä</div>
+  <h1>Käsitteet lyhyesti</h1>
+  <p class="intro">Selitykset WEM:ssä ja TN-025:ssä toistuville käsitteille. Jokaisella käsitteellä on oma osoite (esim. <code>/sanasto.html#rp-margin</code>), johon WEM:n ⓘ-merkit vievät. Luvut ovat lähteistä tarkistettuja; mittarin määritelmä löytyy myös WEM:stä.</p>
+  <div class="hakemisto"><a href="#afrr">aFRR</a> · <a href="#chp">CHP ja vastapainevoimala</a> · <a href="#epp">EPP</a> · <a href="#eraa">ERAA</a> · <a href="#fcr">FCR ja FFR</a> · <a href="#flow-based">Flow-based-kapasiteetinlaskenta</a> · <a href="#fyysinen-kaupallinen">Fyysinen ja kaupallinen siirto</a> · <a href="#kapasiteetti-energia">Kapasiteettimarkkina ja energiamarkkina</a> · <a href="#kma">KMA 2025</a> · <a href="#ldr-50">LDR-50</a> · <a href="#lole">LOLE ja luotettavuusstandardi</a> · <a href="#lahtotaso">Lähtötaso (talvi 2025–26)</a> · <a href="#lampoakku">Lämpöakku ja lämpövarasto</a> · <a href="#mari">MARI</a> · <a href="#mfrr">mFRR</a> · <a href="#ppa">PPA</a> · <a href="#enimmaiskapasiteetti">Rajan enimmäiskapasiteetti (SE1–FI 1 900 MW)</a> · <a href="#rfnbo">RFNBO</a> · <a href="#rp-margin">RP_margin</a> · <a href="#sitova">Sitova yhteys</a> · <a href="#sahkokattila">Sähkökattila</a> · <a href="#tarjottu-aktivoitu">Tarjottu ja aktivoitu säätöteho</a> · <a href="#tarjousalue">Tarjousalue (FI</a> · <a href="#strateginen-reservi">Tehoreservi ja strateginen reservi</a> · <a href="#tiukka-jakso">Tiukka jakso (RP_margin-tapahtuma)</a> · <a href="#ikkunat">W24</a> · <a href="#ylossaatohinta">Ylössäätöhinta</a></div>
+  <div class="doc-group"><div class="group-label">Säätö ja reservit</div><div class="term" id="mfrr">
+  <div class="term-name">mFRR, manuaalinen taajuuden palautusreservi <span class="term-en">manual Frequency Restoration Reserve</span> <a class="anchor" href="#mfrr">#</a></div>
+  <p>Säätöteho, jonka Fingrid aktivoi pyynnöllä ja jonka on oltava täydellä teholla 12,5 minuutissa. Ylös- ja alassäätö hankitaan erikseen. Määrä mitoitetaan suurimman yksittäisen vian (mitoittava vika) ja tasevastaavien tasevirheiden mukaan. Suomessa ylössäädön mFRR-reservi on 880–1 300 MW.</p>
+  <div class="term-meta">WEM: WEM §14: tarjottu ja aktivoitu mFRR ovat RP_marginin osat. · Lähde: <a href="https://www.fingrid.fi/en/electricity-market/reserves/power-system-reserves/">Fingrid: Power system reserves</a></div>
+</div><div class="term" id="afrr">
+  <div class="term-name">aFRR, automaattinen taajuuden palautusreservi <span class="term-en">automatic Frequency Restoration Reserve</span> <a class="anchor" href="#afrr">#</a></div>
+  <p>Säätöteho, joka seuraa Fingridin automaattista ohjaussignaalia ja palauttaa taajuuden ja rajasiirrot tavoitteeseen. Ylös- ja alassäätö ovat erillisiä tuotteita. Fingrid liittyi eurooppalaiselle aFRR-alustalle PICASSO:lle maaliskuussa 2025.</p>
+  <div class="term-meta">WEM: Ei WEM:n mittareissa. · Lähde: <a href="https://www.fingrid.fi/en/electricity-market/reserves/power-system-reserves/">Fingrid: Power system reserves</a></div>
+</div><div class="term" id="fcr">
+  <div class="term-name">FCR ja FFR, taajuusohjatut reservit <span class="term-en">Frequency Containment Reserve, Fast Frequency Reserve</span> <a class="anchor" href="#fcr">#</a></div>
+  <p>Reservit, jotka reagoivat suoraan taajuuden muutokseen sekunneissa: FCR-N normaalissa käytössä, FCR-D häiriöissä ja FFR noin sekunnissa silloin, kun järjestelmän inertia on pieni. Ne pitävät järjestelmän pystyssä hetken, eivät korvaa puuttuvaa tehoa tunneiksi.</p>
+  <div class="term-meta">WEM: Ei WEM:n mittareissa; mainitaan §17:ssä akkujen yhteydessä. · Lähde: <a href="https://www.fingrid.fi/en/electricity-market/reserves/power-system-reserves/">Fingrid: Power system reserves</a></div>
+</div><div class="term" id="kapasiteetti-energia">
+  <div class="term-name">Kapasiteettimarkkina ja energiamarkkina <span class="term-en">balancing capacity / balancing energy market</span> <a class="anchor" href="#kapasiteetti-energia">#</a></div>
+  <p>Kapasiteettimarkkinalla reservitoimittaja sitoutuu pitämään tehoa varalla ja saa siitä korvauksen. Energiamarkkinalla maksetaan toteutuneesta säädöstä. aFRR- ja mFRR-energiatarjoukset aktivoidaan hintajärjestyksessä halvimmasta alkaen, 15 minuutin jaksoissa.</p>
+  <div class="term-meta">WEM: WEM §14 mittaa energiamarkkinan tarjouksia ja aktivointeja. · Lähde: <a href="https://www.fingrid.fi/en/electricity-market/reserves/reserve-markets/">Fingrid: Reserve markets</a></div>
+</div><div class="term" id="tarjottu-aktivoitu">
+  <div class="term-name">Tarjottu ja aktivoitu säätöteho <span class="term-en">offered / activated balancing power</span> <a class="anchor" href="#tarjottu-aktivoitu">#</a></div>
+  <p>Tarjottu ylössäätö on se määrä mFRR-energiatarjouksia, joka on kullakin vartilla käytettävissä (Fingrid, avoin data DS 373). Aktivoitu on se, mitä niistä käytettiin (DS 342). Erotus kertoo, paljonko korjauskykyä oli vielä jäljellä.</p>
+  <div class="term-meta">WEM: WEM §14, §18 (tarjotun ylössäädön kuukausimediaani). · Lähde: Fingrid avoin data, DS 373 ja DS 342 (CC BY 4.0)</div>
+</div><div class="term" id="rp-margin">
+  <div class="term-name">RP_margin, säätömarginaali <span class="term-en">regulating power margin</span> <a class="anchor" href="#rp-margin">#</a></div>
+  <p>ACI:n mittari: (tarjottu ylössäätö − aktivoitu ylössäätö) / tarjottu ylössäätö. Arvo 1 tarkoittaa, että tarjouksia ei tarvittu lainkaan, arvo 0, että kaikki tarjottu käytettiin. Vyöhykerajat 60 %, 40 %, 20 % ja 5 % tulevat talven 2025–26 kalibroinnista (17 470 varttia).</p>
+  <div class="term-meta">WEM: WEM §14 ja viisikysymyskortin CORRECTION ja DURATION. · Lähde: <a href="/tools/data/rp-margin-talvi-2025-2026.json">rp-margin-talvi-2025-2026.json</a></div>
+</div><div class="term" id="tiukka-jakso">
+  <div class="term-name">Tiukka jakso (RP_margin-tapahtuma) <span class="term-en">tight period</span> <a class="anchor" href="#tiukka-jakso">#</a></div>
+  <p>Peräkkäiset vartit, joina RP_margin on rajan alla. Puuttuva vartti katkaisee jakson. Menetelmä lukittiin 16.12.2026. Talvella 2025–26 RP_margin oli alle 40 %:n 25 kertaa, ja pisin jakso kesti 2,25 tuntia.</p>
+  <div class="term-meta">WEM: WEM viisikysymyskortin DURATION. · Lähde: <a href="https://github.com/AetherContinuity/ACI-Geno/tree/main/tieto/analyysit/tiukat-jaksot">ACI-Geno: tiukat-jaksot</a></div>
+</div><div class="term" id="ylossaatohinta">
+  <div class="term-name">Ylössäätöhinta <span class="term-en">up-regulation price</span> <a class="anchor" href="#ylossaatohinta">#</a></div>
+  <p>Hinta, jolla viimeinen aktivoitu ylössäätötarjous hyväksyttiin. Piikit kertovat, että halvat tarjoukset loppuivat. Hinta ei ole vertailukelpoinen MARI-liittymän yli, koska hinnanmuodostus ja hintarajat muuttuvat.</p>
+  <div class="term-meta">WEM: WEM §14 (DS 244). · Lähde: Fingrid avoin data, DS 244</div>
+</div><div class="term" id="mari">
+  <div class="term-name">MARI <span class="term-en">Manually Activated Reserves Initiative</span> <a class="anchor" href="#mari">#</a></div>
+  <p>Eurooppalainen mFRR-säätöenergian kauppapaikka. Pohjoismaat liittyvät siihen yhdessä; todennäköisin ajankohta on syys–lokakuu 2027. Liittymisen jälkeen tarjouksia voidaan aktivoida rajojen yli, mutta vain siltä osin kuin siirtokapasiteettia on vapaana. Harmonisoitu enimmäishinta on vähintään 15 000 €/MWh.</p>
+  <div class="term-meta">WEM: WEM-seurannan rakennemuutos: talven 2027–28 tulos jaetaan ennen ja jälkeen liittymän. · Lähde: <a href="https://www.sttinfo.fi/tiedote/72285747/mari-kauppapaikan-kayttoonottoaikataulu-siirtyy?lang=fi">Fingrid 2.9.2026</a></div>
+</div></div><div class="doc-group"><div class="group-label">Siirto ja markkina-alueet</div><div class="term" id="tarjousalue">
+  <div class="term-name">Tarjousalue (FI, SE1, SE3) <span class="term-en">bidding zone</span> <a class="anchor" href="#tarjousalue">#</a></div>
+  <p>Alue, jolla sähköllä on yksi hinta. Suomi on yksi tarjousalue. Ruotsi on jaettu neljään: SE1 on pohjoisin, ja Suomi on yhteydessä SE1:een vaihtosähköllä ja SE3:een Fenno-Skan-tasasähköyhteyksillä.</p>
+  <div class="term-meta">WEM: WEM §16 ja §18. · Lähde: Nord Pool / Fingrid</div>
+</div><div class="term" id="flow-based">
+  <div class="term-name">Flow-based-kapasiteetinlaskenta <span class="term-en">flow-based capacity calculation</span> <a class="anchor" href="#flow-based">#</a></div>
+  <p>Pohjoismaissa 29.10.2024 vuorokausimarkkinalla käyttöön otettu menetelmä. Siirtokapasiteettia ei enää anneta rajakohtaisena lukuna, vaan markkina saa kuvauksen verkon fyysisistä rajoista. Siksi tunnin käytettävissä olevaa kahdenvälistä kapasiteettia ei julkaista.</p>
+  <div class="term-meta">WEM: Syy siihen, että WEM toteaa yhteyden sitovuuden hintaerosta. · Lähde: <a href="https://www.fingrid.fi/ajankohtaista/tiedotteet/2024/flow-based-kapasiteetinlaskentamenetelma-otettu-onnistuneesti-kayttoon">Fingrid 2024</a></div>
+</div><div class="term" id="sitova">
+  <div class="term-name">Sitova yhteys <span class="term-en">binding / congested interconnector</span> <a class="anchor" href="#sitova">#</a></div>
+  <p>Siirtoyhteys on sitova, kun se on täynnä ja alueiden hinnat eriytyvät. Esimerkki: 8.1.2026 ennätyshuipussa Suomen hinta oli 92 €/MWh ja SE1:n 32 €/MWh. Kun yhteys on sitova, lisätehoa ei saa rajan yli, eikä sitä tuo myöskään MARI.</p>
+  <div class="term-meta">WEM: WEM §18 (huipputuntitaulukon sarake &quot;sitova&quot;). · Lähde: ENTSO-E A44, Fingrid DS 31</div>
+</div><div class="term" id="enimmaiskapasiteetti">
+  <div class="term-name">Rajan enimmäiskapasiteetti (SE1–FI 1 900 MW) <span class="term-en">maximum border capacity</span> <a class="anchor" href="#enimmaiskapasiteetti">#</a></div>
+  <p>Fingridin ilmoittama pohjoisen Ruotsin rajan enimmäissiirto. Se ei ole fyysinen katto: 15.12.2026 tuonti SE1:stä oli 1 930 MW. Prosenttiosuus 1 900 MW:sta kertoo suuruusluokan, ei käyttöastetta.</p>
+  <div class="term-meta">WEM: WEM §16 ja §18. · Lähde: <a href="https://github.com/AetherContinuity/ACI-Geno/tree/main/tieto/analyysit/wem-seuranta">ACI-Geno: wem-seuranta</a></div>
+</div><div class="term" id="fyysinen-kaupallinen">
+  <div class="term-name">Fyysinen ja kaupallinen siirto <span class="term-en">physical / commercial flow</span> <a class="anchor" href="#fyysinen-kaupallinen">#</a></div>
+  <p>Fyysinen siirto on se, mitä johdoissa todella kulkee (Fingrid DS 60). Kaupallinen siirto on markkinan sopima määrä (DS 31). Ne poikkeavat toisistaan, koska sähkö kulkee verkossa fysiikan, ei sopimusten mukaan.</p>
+  <div class="term-meta">WEM: WEM §16 ja §18 käyttävät fyysistä siirtoa. · Lähde: Fingrid avoin data, DS 60 ja DS 31</div>
+</div></div><div class="doc-group"><div class="group-label">Riittävyys</div><div class="term" id="lole">
+  <div class="term-name">LOLE ja luotettavuusstandardi <span class="term-en">Loss of Load Expectation, reliability standard</span> <a class="anchor" href="#lole">#</a></div>
+  <p>LOLE on odotettu määrä tunteja vuodessa, joina kulutusta ei pystytä kattamaan. Se lasketaan monen säävuoden keskiarvona. Suomen luotettavuusstandardi on 2,1 tuntia vuodessa.</p>
+  <div class="term-meta">WEM: Viitekehys WEM:n ja ERAA:n vertailussa. · Lähde: <a href="https://www.fingrid.fi/globalassets/dokumentit/fi/yhtio/toimikunnat/markkinatoimikunta/sahkon-riittavyys-24.9.-sahkomarkkinatoimikunta.pdf">Fingrid, sähkön riittävyys</a></div>
+</div><div class="term" id="eraa">
+  <div class="term-name">ERAA <span class="term-en">European Resource Adequacy Assessment</span> <a class="anchor" href="#eraa">#</a></div>
+  <p>ENTSO-E:n vuosittainen eurooppalainen riittävyysarvio, jonka ACER hyväksyy. ERAA 2025 hyväksyttiin ACER:n päätöksellä 06/2026. Fingridin kommentin mukaan CHP-poistumat voivat nostaa Suomen riskin standardin yli jo 2028.</p>
+  <div class="term-meta">WEM: Rakenneajurien lähde (TN-025 Liite B). · Lähde: <a href="https://www.entsoe.eu/outlooks/eraa/">ENTSO-E: ERAA</a></div>
+</div><div class="term" id="kma">
+  <div class="term-name">KMA 2025 <span class="term-en">Kortsiktig marknadsanalys</span> <a class="anchor" href="#kma">#</a></div>
+  <p>Svenska kraftnätin lyhyen aikavälin markkina-analyysi vuosille 2026–2030. Siinä SE1:n nettovienti Suomeen pienenee 10 TWh:sta noin −1 TWh:iin ja SE1-tuontituntien osuus putoaa 87 %:sta 43 %:iin. KMA on vaativa suunnitteluskenaario, ei ennuste.</p>
+  <div class="term-meta">WEM: WEM §18 (kuva). · Lähde: Svenska kraftnät, KMA 2025 (3/2026), s. 60 ja 62</div>
+</div><div class="term" id="strateginen-reservi">
+  <div class="term-name">Tehoreservi ja strateginen reservi <span class="term-en">strategic reserve</span> <a class="anchor" href="#strateginen-reservi">#</a></div>
+  <p>Markkinan ulkopuolella pidettävää tuotantoa tai joustoa, jota käytetään vain, kun markkina ei riitä. Suomessa tehoreservistä säädetään lailla 117/2011. Ruotsin uudessa strategisessa reservissä (SFS 2025:835) toimitusvaatimukset jäivät ehdotettua 12 tunnin yhtäjaksoista toimitusta kevyemmiksi.</p>
+  <div class="term-meta">WEM: Institutionaalinen tausta WEM:n kestomittareille. · Lähde: <a href="https://www.finlex.fi/fi/laki/ajantasa/2011/20110117">Finlex 117/2011</a>; SFS 2025:835</div>
+</div></div><div class="doc-group"><div class="group-label">Tuotanto ja lämpö</div><div class="term" id="chp">
+  <div class="term-name">CHP ja vastapainevoimala <span class="term-en">combined heat and power, back-pressure plant</span> <a class="anchor" href="#chp">#</a></div>
+  <p>Laitos, joka tuottaa samaan aikaan sähköä ja kaukolämpöä. Vastapainelaitoksen sähköteho riippuu lämmön kulutuksesta: kun lämpöä ei tarvita, sähköäkään ei synny. Siksi CHP:n osuus Suomen kulutuksesta on talvella 17–20 % ja syyskuussa noin 10 %.</p>
+  <div class="term-meta">WEM: WEM §03 (DS 201 ja 202) ja §18 (CHP-osuus). · Lähde: Fingrid avoin data, DS 201 ja DS 202</div>
+</div><div class="term" id="sahkokattila">
+  <div class="term-name">Sähkökattila <span class="term-en">electric boiler</span> <a class="anchor" href="#sahkokattila">#</a></div>
+  <p>Kaukolämpöä sähköllä tuottava kattila. Se on joustava kuorma: halvalla sähköllä se korvaa polttoa, tiukkoina tunteina se voidaan kytkeä pois. Kuopion Energian 60 MW:n sähkökattila otettiin käyttöön keväällä 2026.</p>
+  <div class="term-meta">WEM: TN-025 (Kuopion skenaariot). · Lähde: <a href="https://www.kuopionenergia.fi/ajankohtaista/sahkokattila-monipuolistaa-kaukolammon-tuotantoa-joustavuus-lisaantyy-polttoaineiden-kaytto-vahenee/">Kuopion Energia 10.6.2026</a></div>
+</div><div class="term" id="lampoakku">
+  <div class="term-name">Lämpöakku ja lämpövarasto <span class="term-en">thermal storage</span> <a class="anchor" href="#lampoakku">#</a></div>
+  <p>Kuumaa vettä varastoiva säiliö, joka irrottaa lämmön tuotannon kulutushetkestä. Kuopion Haapaniemen akku: 15 000 m³, 800 MWh, lataus ja purku 85 MW. Täydellä teholla se purkautuu noin 9 tunnissa. Kausivarasto (esim. Vantaan Varanto, 90 GWh) on eri kokoluokkaa.</p>
+  <div class="term-meta">WEM: TN-025 ja LDR-50-muistio. · Lähde: <a href="https://github.com/AetherContinuity/ACI-Geno/blob/main/tn-025-scenario-lab/S0-S1-aineistorekisteri.md">ACI-Geno: aineistorekisteri</a></div>
+</div><div class="term" id="ldr-50">
+  <div class="term-name">LDR-50 <a class="anchor" href="#ldr-50">#</a></div>
+  <p>VTT:n kehittämä pieni ydinreaktori, joka tuottaa vain kaukolämpöä (noin 50 MW lämpöä), ei sähköä. Kuopion Energia selvittää pienydinvoimalaa Haapaniemi 2:n korvaajaksi. Sähköjärjestelmään se vaikuttaa lämmön kautta: se voi vapauttaa CHP:n ajamaan sähkön tarpeen mukaan.</p>
+  <div class="term-meta">WEM: TN-025 S1-skenaariot. · Lähde: <a href="https://github.com/AetherContinuity/ACI-Geno/blob/main/tn-025-scenario-lab/S1-SMR-lahteet.md">ACI-Geno: S1-SMR-lähteet</a></div>
+</div><div class="term" id="ppa">
+  <div class="term-name">PPA, sähkönostosopimus <span class="term-en">power purchase agreement</span> <a class="anchor" href="#ppa">#</a></div>
+  <p>Pitkä sopimus, jossa ostaja sitoutuu ostamaan tuotantolaitoksen sähköä sovitulla hinnalla. PPA siirtää hintariskin, ei fyysistä sähköä: kun laitos on huollossa, ostajan kuorma ottaa sähkönsä verkosta. Esimerkki: Fortum–Google (9.9.2026), 50 % Loviisan tuotannosta 2030–2049.</p>
+  <div class="term-meta">WEM: Ajuri: joustamaton kulutus kasvaa (TN-025 Liite B). · Lähde: <a href="https://github.com/AetherContinuity/ACI-Geno/blob/main/tieto/INVESTOINNIT.md">ACI-Geno: INVESTOINNIT §7</a></div>
+</div><div class="term" id="rfnbo">
+  <div class="term-name">RFNBO <span class="term-en">renewable fuels of non-biological origin</span> <a class="anchor" href="#rfnbo">#</a></div>
+  <p>EU:n määritelmä uusiutuvalle vedylle ja siitä johdetuille polttoaineille. Asetus 2023/1184 edellyttää lisäisyyttä sekä ajallista ja maantieteellistä vastaavuutta sähkön tuotannon kanssa; tunnittainen vastaavuus vaaditaan vuodesta 2030.</p>
+  <div class="term-meta">WEM: Taustaa PtX-hankkeille (TN-025 S1). · Lähde: <a href="https://eur-lex.europa.eu/eli/reg_del/2023/1184/oj">EUR-Lex 2023/1184</a></div>
+</div></div><div class="doc-group"><div class="group-label">WEM:n mittarit</div><div class="term" id="epp">
+  <div class="term-name">EPP <span class="term-en">Endurance Pressure Proxy</span> <a class="anchor" href="#epp">#</a></div>
+  <p>WEM:n alkuperäinen koostettu indeksi 168 tunnin ikkunasta. Se on jäädytetty historialliseksi sarjaksi, koska keskiarvo voi peittää yksittäisen kriittisen ulottuvuuden. Nykyinen pääkortti esittää viisi kysymystä erikseen.</p>
+  <div class="term-meta">WEM: WEM §01–§11. · Lähde: <a href="/tools/ACI-INSTRUMENT-v2.html">WEM</a></div>
+</div><div class="term" id="ikkunat">
+  <div class="term-name">W24, W72, W168 <span class="term-en">rolling windows</span> <a class="anchor" href="#ikkunat">#</a></div>
+  <p>Liukuvat aikaikkunat: viimeiset 24, 72 tai 168 tuntia (vuorokausi, kolme vuorokautta, viikko). Sama ilmiö voi näyttää eri ikkunoissa erilaiselta, joten jokainen luku kertoo ikkunansa.</p>
+  <div class="term-meta">WEM: Koko WEM. · Lähde: <a href="/tools/ACI-INSTRUMENT-v2.html">WEM</a></div>
+</div><div class="term" id="lahtotaso">
+  <div class="term-name">Lähtötaso (talvi 2025–26) <span class="term-en">baseline</span> <a class="anchor" href="#lahtotaso">#</a></div>
+  <p>Talven 2025–26 mitatut arvot, joihin tulevia talvia verrataan. Lähtötaso ei ole validointi tulevasta järjestelmästä, vaan mittaus siitä, millainen järjestelmä oli ennen tulevia rakennemuutoksia.</p>
+  <div class="term-meta">WEM: WEM DURATION ja §18. · Lähde: <a href="https://github.com/AetherContinuity/ACI-Geno/tree/main/tieto/analyysit/tiukat-jaksot">ACI-Geno: tiukat-jaksot</a></div>
+</div></div>
+</div>
+<footer>
+  <div>Aether Continuity Institute<br>Sanasto<br>aethercontinuity.org</div>
+  <div>WEM · TN-025<br>Käsitteet ja lähteet</div>
+  <div>Päivitetty 21.12.2026<br>aethercontinuity.org/sanasto.html</div>
+</footer>
+</body>
+</html>
