@@ -36,14 +36,7 @@ MAXLEN = 158
 
 # Rinnakkaisversio -> pääversio (polku juuresta)
 DUPLICATES = {
-    "papers/wp-004-rp3-1.html": "/papers/wp-004-rp3.html",
-    "papers/wp-004-rp3-2.html": "/papers/wp-004-rp3.html",
-    "papers/wp-004-recovery-capacity-invariants-1.html": "/papers/wp-004-recovery-capacity-invariants.html",
-    "papers/wp-004-recovery-capacity-invariants-9.html": "/papers/wp-004-recovery-capacity-invariants-8.html",
-    "papers/Oldindex.html": "/papers/",
-    "papers/papers-index.html": "/papers/",
-    "tools/ACI-INSTRUMENT-v2old.html": "/tools/ACI-INSTRUMENT-v2.html",
-    "tools/ACI-INSTRUMENT-vold2.html": "/tools/ACI-INSTRUMENT-v2.html",
+    # Tyhjä 21.12.2026: duplikaatit korvattu uudelleenohjaustyngillä.
 }
 
 
