@@ -1,6 +1,7 @@
 name: Site build — registry, front page, sitemap
 
-# Ajaa scripts/build-index.py (julkaisurekisteri + etusivun generoidut
+# Ajaa scripts/seo-head.py (sivukohtaiset kuvaukset, JSON-LD, canonicalit),
+# scripts/build-index.py (julkaisurekisteri + etusivun generoidut
 # lohkot) ja scripts/update-site.py (sitemap.xml), kun sisältöä tulee
 # mainiin. Tulos commitoidaan takaisin mainiin merkinnällä [skip ci],
 # joten ajo ei laukaise itseään.
@@ -21,6 +22,7 @@ on:
       - 'data/registry.json'
       - 'scripts/build-index.py'
       - 'scripts/update-site.py'
+      - 'scripts/seo-head.py'
   workflow_dispatch:
 
 permissions:
@@ -49,9 +51,10 @@ jobs:
           for i in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main
+            python3 scripts/seo-head.py
             python3 scripts/build-index.py
             python3 scripts/update-site.py
-            git add data/registry.json index.html sitemap.xml
+            git add data/registry.json index.html sitemap.xml *.html papers supplements tools fiction decisions
             if git diff --staged --quiet; then
               echo "Ei muutoksia."
               exit 0
