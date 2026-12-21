@@ -1,5 +1,6 @@
 // WEM:n muutosloki, uusin ensin. Jaettu: ACI-INSTRUMENT-v2.html (versiomerkin title) ja wem-historia.html.
 window.WEM_CHANGES = [
+  '2.20.0: Viisikysymyskortin DURATION vaihdettu T₁₆₈:sta RP_margin-tapahtuman kestoon: pisin yhtäjaksoinen RP_margin < 0,4 -jakso W72:ssa (peräkkäiset neljännestunnit, puuttuva katkaisee), verrattuna talven 2025–26 lähtötasoon (25 tapahtumaa, pisin 2,25 h; ACI-Geno tiukat-jaksot, lukittu menetelmä 16.12.2026). Syy: T₁₆₈ saturoitui ja mittasi tuontivajeen klusteroitumista, ei korjauskyvyn kestoa. T₁₆₈ jää §11:een.',
   '2.19.0: Hakupainikkeet poistettu (§14 säätösähkö, §16 rajasiirrot, §17 akut, §09 backtest). Osiot latautuvat sivun latauksessa peräkkäin aci-wem-cache-välimuistista; proxylle mennään vain, jos välimuisti on yli 40 min vanha tai ei kata ikkunaa. DS 106 (alassäätöhinta) lisätty välimuistiin.',
   '2.18.0 (15.12.2026, kirjattu jälkikäteen 21.12.): §12, §16, akkujen ja tuuliennusteen Fingrid-haut palvellaan välimuistista sieppaamalla fetch-kutsut.',
   '2.17.0 (15.12.2026, kirjattu jälkikäteen 21.12.): §01–§11 sarjat (DS 124/192/188/191/181/201/202) luetaan ensisijaisesti aci-wem-cache-välimuistista.',

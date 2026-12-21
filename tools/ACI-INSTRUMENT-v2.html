@@ -2597,10 +2597,15 @@ function renderDimensions(m){
   const sd = m.spDepth;
   const sdCls = sd==null?['—',C.grey]: sd>=.30?['korkea',C.red]: sd>=.15?['kohtalainen',C.amber]
               :['matala',C.ok];
-  // DURATION — T₁₆₈, kynnykset §11:n regiimitulkinnasta
-  const t = m.spCluster?.t168 ?? null;
-  const tCls = t==null?['—',C.grey]: t>=72?['jump',C.red]: t>=24?['metastable',C.amber]
-             :['drift',C.ok];
+  // DURATION (2.20.0) — pisin RP_margin < 0,4 -tapahtuma W72:ssa, verrattuna talven
+  // 2025–26 lähtötasoon (pisin 2,25 h). Aiempi T₁₆₈ (§11) mittasi tuontivajeen
+  // klusteroitumista, saturoitui ja kuvasi eri asiaa kuin korjauskyvyn kesto.
+  const ev = window.__rpEvents ?? null;
+  const t = ev ? ev.longest_h : null;
+  const tCls = ev===null ? ['haetaan… §14', C.grey]
+             : t === 0 ? ['ei tapahtumia', C.ok]
+             : t <= RP_EVENT_BASE.max_h ? ['lähtötason sisällä', C.amber]
+             : ['yli lähtötason', C.red];
   // CORRECTION — §14:n PÄÄMITTARI on RP_margin, ei RP_curve.
   // Vyöhykkeet talven kalibroinnista (17 470 pistettä), samat kuin §14.
   // Matala marginaali = korjaus vaikeaa -> palkki näyttää NIUKKUUDEN,
@@ -2658,8 +2663,9 @@ function renderDimensions(m){
               sp==null?'—':(sp*100).toFixed(1)+' %', sp, spCls)}
         ${row('DEPTH','Kuinka suuri fyysinen vajaus stressissä on?',
               sd==null?'—':(sd*100).toFixed(1)+' %', sd, sdCls)}
-        ${row('DURATION','Kuinka kauan stressi jatkuu yhtäjaksoisesti?',
-              t==null?'—':t+' h', t==null?null:Math.min(1,t/72), tCls)}
+        ${row('DURATION',`Kuinka kauan korjauskyky pysyy kireänä yhtäjaksoisesti? (pisin RP_margin &lt; 40 % W72:ssa; talvi ${RP_EVENT_BASE.talvi} pisin ${String(RP_EVENT_BASE.max_h).replace('.',',')} h)`,
+              t==null?'—':String(t).replace('.',',')+' h'+(ev&&ev.n?` · ${ev.n} kpl`:''),
+              t==null?null:Math.min(1,t/(2*RP_EVENT_BASE.max_h)), tCls)}
         ${row('CORRECTION','Paljonko korjauskykyä on jäljellä? (matalin hetki W72:ssa)',
               rm==null?'—':(rm*100).toFixed(0)+' % min',
               rm==null?null:Math.min(1,Math.max(0,1-rm)), rcCls)}
@@ -2672,7 +2678,7 @@ function renderDimensions(m){
          </div>`
       : '') +
     `<div style="margin-top:.45rem;font-size:.6rem;color:var(--muted);line-height:1.5">
-       Ei uutta laskentaa: SP §02 · SP_depth §10 · T₁₆₈ §11 · RP_margin §14 ·
+       Ei uutta laskentaa: SP §02 · SP_depth §10 · DURATION ja CORRECTION RP_margin §14 ·
        SOURCE aci-entsoe-proxy <code>/balance</code> (sama kuin HEM §01b; SOURCE-luokat ASETETTUJA [A],
        järjestys perusjaksossa 2015–, A72-data 1–2 vk viiveellä).
        FREQUENCY ei erottele: SP ≥ 50 % 14/20 tallennetussa otosikkunassa (2022–2026), joten sen BP-like ei yksin laukaise ristiriitahuomautusta (2026-10-15).
@@ -2680,7 +2686,8 @@ function renderDimensions(m){
        §06:n ja §11:n omia, ja CORRECTION-vyöhykkeet tulevat talven kalibroinnista
        (17 470 pistettä).<br>
        <strong>HUOM aikaperspektiivi:</strong> FREQUENCY ja DEPTH ovat osuuksia W168-ikkunassa,
-       DURATION on pisin yhtäjaksoinen jakso, ja <strong>CORRECTION on MATALIN HETKI W72:ssa</strong>
+       DURATION on pisin yhtäjaksoinen RP_margin &lt; 40 % -jakso W72:ssa (lähtötaso talven 2025–26 mittauksesta, ACI-Geno
+       <code>tiukat-jaksot</code>; T₁₆₈ on edelleen §11:ssä), ja <strong>CORRECTION on MATALIN HETKI W72:ssa</strong>
        — ei nykyhetken arvo. Yksi neljännestunti riittää painamaan sen nollaan.
        SOURCE on viikkotason varanto, ei teho: se kertoo mistä pitkä jakso katetaan, ei riittääkö tunti.
      </div></div>`;
@@ -4668,8 +4675,8 @@ window.addEventListener('resize', () => {
 setInterval(init, 30 * 60 * 1000);
 
 // ── Version & build stamp ─────────────────────────────────────────────────────
-const WEM_VERSION = '2.19.0';
-const WEM_BUILD   = '2026-12-21a'; // päivitä aina kun teet muutoksia
+const WEM_VERSION = '2.20.0';
+const WEM_BUILD   = '2026-12-21b'; // päivitä aina kun teet muutoksia
 // HUOM (2026-07-08): WEM_VERSION oli aiemmin kiinteasti '2.7.2' vaikka
 // changelog listasi jo muutoksia versioihin 2.7.3-2.7.5 asti, ja nama
 // ominaisuudet (persistenssipreemio, DS 188 Loviisa-korjaus, NTC-korjaus)
@@ -5420,6 +5427,10 @@ async function loadRP(){
   }
 }
 
+// Talven 2025–2026 lähtötaso (ACI-Geno tieto/analyysit/tiukat-jaksot/tulos-talvi-2025-2026.json,
+// lukittu menetelmä kuvaa.py 16.12.2026): RP_margin < 0,4 -tapahtumia 25, pisin 2,25 h.
+const RP_EVENT_BASE = { raja: 0.4, max_h: 2.25, n: 25, talvi: '2025–26' };
+
 function renderRP(up, dn, act, bidUp, bidDn){
   const uv = up.map(x=>x.value);
   const A = {}; act.forEach(x=>A[x.startTime]=x.value);
@@ -5468,6 +5479,20 @@ function renderRP(up, dn, act, bidUp, bidDn){
   // HUOM: tämä on mMin:n JÄLKEEN — ensimmäinen yritys sijoitti sen
   // curven viereen, jolloin arvo oli vielä määrittelemätön.
   window.__rpMargin = (typeof mMin === 'number') ? mMin : null;
+  // 2.20.0: DURATION = pisin yhtäjaksoinen RP_margin < 0,4 -tapahtuma W72:ssa.
+  // Määritelmä sama kuin ACI-Genon lukitussa tiukat-jaksot-menetelmässä:
+  // peräkkäiset neljännestunnit rajan alla; puuttuva neljännes katkaisee jakson.
+  {
+    const asc = marg.map(x => [Date.parse(x.t), x.m]).filter(([ms]) => Number.isFinite(ms)).sort((a,b) => a[0]-b[0]);
+    let run = 0, longest = 0, n = 0, prev = null;
+    for (const [ms, m] of asc) {
+      const jatkuu = prev !== null && ms - prev === 900000;
+      if (m < RP_EVENT_BASE.raja) { run = jatkuu && run > 0 ? run + 1 : 1; if (run === 1) n++; longest = Math.max(longest, run); }
+      else run = 0;
+      prev = ms;
+    }
+    window.__rpEvents = asc.length ? { longest_h: longest / 4, n, pisteet: asc.length } : null;
+  }
   drawRPChart(marg);
   if (typeof renderDimensions === 'function' && window.__lastW168)
     renderDimensions(window.__lastW168);
