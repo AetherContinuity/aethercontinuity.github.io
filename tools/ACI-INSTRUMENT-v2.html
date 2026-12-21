@@ -483,7 +483,6 @@ footer{border-top:1px solid var(--rule);padding:2rem;max-width:1060px;margin:0 a
   </div>
   <div id="rpZones"></div>
   <p class="snote" id="rpNote"></p>
-  <div style="margin-top:.8rem"><button class="btn" onclick="loadRP()">&#9654;&nbsp; Hae säätösähködata</button></div>
 </div>
 
   <!-- §12 Transmission & Endurance Layer -->
@@ -596,7 +595,6 @@ footer{border-top:1px solid var(--rule);padding:2rem;max-width:1060px;margin:0 a
   </p>
   <div id="xbCards" style="display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;margin:1rem 0"></div>
   <p class="snote" id="xbNote"></p>
-  <div style="margin-top:.8rem"><button class="btn" onclick="loadXB()">&#9654;&nbsp; Hae rajasiirrot</button></div>
 </div>
 
   
@@ -903,7 +901,6 @@ footer{border-top:1px solid var(--rule);padding:2rem;max-width:1060px;margin:0 a
   </p>
   <div id="bessCards" style="display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin:1rem 0"></div>
   <p class="snote" id="bessNote"></p>
-  <div style="margin-top:.8rem"><button class="btn" onclick="loadBESS()">&#9654;&nbsp; Hae akkudata</button></div>
 </div>
 
   <div class="v4-section" id="s13" data-paivitetty="2026-11-29" data-max-ika="100">
@@ -1208,11 +1205,10 @@ footer{border-top:1px solid var(--rule);padding:2rem;max-width:1060px;margin:0 a
     <div class="shdr"><span class="snum">&sect; 09</span><span class="stit">EPP Backtest — oikeat ikkunat 2022–2026</span></div>
     <p class="snote"><b>Päivitetty 2026-10-18:</b> backtest laskee EPP:n 20 tallennetusta oikeasta 168 tunnin ikkunasta 2022–2026 (Fingrid DS 124, 192, 188, 191, 181, 201, 202 tuntikeskiarvoina; lämpötilat ERA5 Helsinki/Kuopio/Rovaniemi) sivun omalla laskennalla, joten kaava on sama kuin livessä. Aineisto <code>data/wem-backtest-windows.json</code>, ajankohdat samat kuin C_exp-kalibroinnin otosikkunoissa. Aiempi versio laski seitsemän jaksoa kuukausikeskiarvoista ja synteettisestä tuntiprofiilista. <b>Tulkinta:</b> ennen OL3:n kaupallista käyttöä (16.4.2023) SP on rakenteellisen tuonnin takia lähes aina 100 %; otos on valikoitu (kuukausittaisia ikkunoita ja tunnettuja pakkasjaksoja), ei satunnainen. Tämä ei ole validointi: kohdemuuttuja puuttuu, kunnes fyysinen kriteeri (RP_margin, DS 336, tehoreservin aktivointi) on käytössä. <a class="hlink" href="wem-historia.html#backtest-validointi" target="_blank" rel="noopener">historia&nbsp;↗</a> EPP on ex-post-laskenta, ei ennuste.</p>
     <div class="bt-controls">
-      <button class="btn-bt" id="btnBT" onclick="runBacktest()">&#9654;&nbsp; Aja backtest</button>
       <div class="bt-progress" id="btProgress">20 tallennettua ikkunaa + live · ei hakuja</div>
     </div>
     <div id="btDPRawPanel" style="display:none;font-family:var(--mono);font-size:.65rem;line-height:1.5;color:var(--muted);background:var(--bg-y,#faf6e8);border:1px solid var(--sy,#7a6010);border-radius:3px;padding:.6rem .7rem;margin-bottom:.8rem;white-space:pre-wrap;"></div>
-    <div class="bt-timeline-wrap"><svg id="chBT" style="width:100%;height:100%;"><text x="50%" y="50%" text-anchor="middle" font-family="DM Mono" font-size="11" fill="#c8bfad">Aja backtest nähdäksesi aikajana</text></svg></div>
+    <div class="bt-timeline-wrap"><svg id="chBT" style="width:100%;height:100%;"><text x="50%" y="50%" text-anchor="middle" font-family="DM Mono" font-size="11" fill="#c8bfad">Ladataan aikajanaa…</text></svg></div>
     <div id="btTableWrap"><table class="bt-table"><thead><tr>
       <th>Periodi</th><th>Tapahtuma</th>
       <th class="rh">EPP</th><th class="rh">Luokka</th>
@@ -3737,6 +3733,13 @@ async function init() {
     fetchPriceWindChart();
     // §12 Transmission & Endurance Layer — viive rate-limiting välttämiseksi
     setTimeout(() => renderS12(rawData), 15000);
+    // 2.19.0: §14 RP, §16 rajasiirrot, §17 akut ja §09 backtest latautuvat ilman painiketta.
+    // Peräkkäin, jotta proxylle mennessä (vanha välimuisti) hakuja on vain yksi kerrallaan.
+    (async () => {
+      for (const f of [loadRP, loadXB, loadBESS, runBacktest]) {
+        try { await f(); } catch (e) { console.warn('automaattilataus:', e.message); }
+      }
+    })();
   } catch(e) { console.warn('EPP v4 render:', e.message); }
 
   btn.disabled = false;
@@ -4350,7 +4353,7 @@ let btResults = [];
 
 
 async function runBacktest() {
-  const btn = document.getElementById('btnBT');
+  const btn = document.getElementById('btnBT') || {}; // painike poistettu 2.19.0, ajo latauksessa
   const prog = document.getElementById('btProgress');
   btn.disabled = true;
 
@@ -4665,8 +4668,8 @@ window.addEventListener('resize', () => {
 setInterval(init, 30 * 60 * 1000);
 
 // ── Version & build stamp ─────────────────────────────────────────────────────
-const WEM_VERSION = '2.16.7';
-const WEM_BUILD   = '2026-11-29g'; // päivitä aina kun teet muutoksia
+const WEM_VERSION = '2.19.0';
+const WEM_BUILD   = '2026-12-21a'; // päivitä aina kun teet muutoksia
 // HUOM (2026-07-08): WEM_VERSION oli aiemmin kiinteasti '2.7.2' vaikka
 // changelog listasi jo muutoksia versioihin 2.7.3-2.7.5 asti, ja nama
 // ominaisuudet (persistenssipreemio, DS 188 Loviisa-korjaus, NTC-korjaus)
@@ -5389,8 +5392,9 @@ async function loadRP(){
     // Fingrid returned 429"). Sama raja kaatoi kalibrointihaun 43 kertaa
     // 61:stä, ja siinäkin ratkaisu oli peräkkäisyys + backoff.
     //
-    // Kolme hakua peräkkäin 900 ms välein. Hitaampi, mutta se on
-    // painikkeen takana eikä latauksessa — hitaus ei maksa mitään.
+    // 2.19.0: ajetaan latauksessa ilman painiketta. Sarjat tulevat välimuistista
+    // (fetch-sieppaus); proxylle mennään vain, jos välimuisti on vanha tai vajaa.
+    // Silloin peräkkäisyys ja 900 ms väli pitävät Fingridin 429-rajan.
     const sleep = ms => new Promise(r => setTimeout(r, ms));
     const get = async (ds, tries = 3) => {
       for (let i = 0; i < tries; i++) {
@@ -5405,10 +5409,10 @@ async function loadRP(){
         await sleep(2500 * (i + 1));
       }
     };
-    const up  = await get(244); await sleep(900);
-    const dn  = await get(106); await sleep(900);
-    const act = await get(342); await sleep(900);
-    const bidUp = await get(373); await sleep(900);   // tarjottu ylös
+    const up  = await get(244); await wemPause(900);
+    const dn  = await get(106); await wemPause(900);
+    const act = await get(342); await wemPause(900);
+    const bidUp = await get(373); await wemPause(900);   // tarjottu ylös
     const bidDn = await get(374);                     // tarjottu alas (neg.)
     renderRP(up, dn, act, bidUp, bidDn);
   }catch(e){
@@ -5723,7 +5727,7 @@ async function loadBESS(){
     const j=await r.json(); if(j.error) throw new Error('DS 424: '+j.error);
     const inst=(j.data||[]).map(d=>d.value).filter(v=>v>0)[0];
     if(!inst) throw new Error('DS 424 tyhjä');
-    await new Promise(r=>setTimeout(r,900));
+    await wemPause(900);
     const dis=(await fgRange(PROXY,398,startMs,endMs,3)).map(d=>d.value);
     const chg=(await fgRange(PROXY,399,startMs,endMs,3)).map(d=>d.value);
     const avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null;
