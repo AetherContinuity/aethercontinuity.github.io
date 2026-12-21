@@ -15,6 +15,9 @@ Mitä tekee (papers/, supplements/, tools/, fiction/, decisions/, juuren *.html)
   3. JSON-LD — lisätään papers/ ja supplements/ -sivuille, joilta se puuttuu
      (Report, tekijänä organisaatio, päivä rekisteristä).
   4. Kansioindeksien canonical osoittamaan kansio-URL:iin (/papers/ jne.).
+  6. Hakuydin (data/core-index.json): ytimeen kuulumattomat sivut saavat
+     <meta name="robots" content="noindex" data-aci-core="0">. Merkintä
+     poistetaan, jos sivu lisätään ytimeen. Sivun omaan robots-tagiin ei kosketa.
   5. DUPLICATES: vanhat rinnakkaisversiot saavat canonicalin pääversioon.
      update-site.py jättää sivut, joiden canonical osoittaa muualle,
      pois sitemapista.
@@ -30,7 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://aethercontinuity.org"
-FOLDERS = ["papers", "supplements", "tools", "fiction", "decisions"]
+FOLDERS = ["papers", "supplements", "tools", "fiction", "decisions", "music"]
 GENERIC = re.compile(r"^ACI research document:", re.I)
 MAXLEN = 158
 
@@ -72,6 +75,39 @@ def attr(s: str) -> str:
     return html.escape(s, quote=True)
 
 
+CORE_TAG = '<meta name="robots" content="noindex" data-aci-core="0">'
+
+
+def load_core() -> set | None:
+    try:
+        d = json.loads((ROOT / "data/core-index.json").read_text(encoding="utf-8"))
+        return set(d["paths"])
+    except Exception:
+        return None
+
+
+def url_path(path: Path) -> str:
+    rel = path.relative_to(ROOT).as_posix()
+    if rel == "index.html":
+        return "/"
+    if path.name == "index.html":
+        return "/" + path.parent.relative_to(ROOT).as_posix() + "/"
+    return "/" + rel
+
+
+def apply_core(head: str, path: Path, core: set) -> tuple[str, bool]:
+    in_core = url_path(path) in core
+    has_ours = 'data-aci-core="0"' in head
+    if in_core and has_ours:
+        return re.sub(r'\n?<meta name="robots" content="noindex" data-aci-core="0">', "", head), True
+    if not in_core and not has_ours and not re.search(r'<meta\s+name="robots"', head, re.I):
+        m = re.search(r"<meta\s+charset[^>]*>", head, re.I)
+        if m:
+            return head[: m.end()] + "\n" + CORE_TAG + head[m.end():], True
+        return head.replace("<head>", "<head>\n" + CORE_TAG, 1), True
+    return head, False
+
+
 def load_dates() -> dict:
     try:
         d = json.loads((ROOT / "data/registry.json").read_text(encoding="utf-8"))
@@ -80,7 +116,7 @@ def load_dates() -> dict:
         return {}
 
 
-def process(path: Path, dates: dict) -> list[str]:
+def process(path: Path, dates: dict, core: set | None = None) -> list[str]:
     rel = path.relative_to(ROOT).as_posix()
     src = path.read_text(encoding="utf-8")
     if "</head>" not in src:
@@ -156,6 +192,11 @@ def process(path: Path, dates: dict) -> list[str]:
             json.dumps(ld, ensure_ascii=False) + "</script>\n"
         changes.append("jsonld")
 
+    if core is not None:
+        head, changed = apply_core(head, path, core)
+        if changed:
+            changes.append("core")
+
     if changes:
         _write(path, head, rest, changes)
     return changes
@@ -168,12 +209,13 @@ def _write(path, head, rest, changes):
 
 def main() -> int:
     dates = load_dates()
+    core = load_core()
     files = sorted(ROOT.glob("*.html"))
     for f in FOLDERS:
         files += sorted((ROOT / f).glob("*.html"))
     total = {}
     for p in files:
-        for c in process(p, dates):
+        for c in process(p, dates, core):
             total[c] = total.get(c, 0) + 1
     print("seo-head:", ", ".join(f"{k} {v}" for k, v in sorted(total.items())) or "ei muutoksia")
     return 0
