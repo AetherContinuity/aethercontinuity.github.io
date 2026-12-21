@@ -2680,7 +2680,7 @@ function renderDimensions(m){
         ${row('DEPTH','Kuinka suuri fyysinen vajaus stressissä on?',
               sd==null?'—':(sd*100).toFixed(1)+' %', sd, sdCls)}
         ${row('DURATION',`Kuinka kauan korjauskyky pysyy kireänä yhtäjaksoisesti? (pisin RP_margin &lt; 40 % W72:ssa; talvi ${RP_EVENT_BASE.talvi} pisin ${String(RP_EVENT_BASE.max_h).replace('.',',')} h)`,
-              t==null?'—':String(t).replace('.',',')+' h'+(ev&&ev.n?` · ${ev.n} kpl`:''),
+              t==null?'—':String(t).replace('.',',')+' h'+(ev&&ev.n?` · ${ev.n} kpl`:'')+(ev&&ev.n&&ev.tuonti_ka!=null?` · mFRR-tuonti ${ev.tuonti_ka.toFixed(0)} MW`:''),
               t==null?null:Math.min(1,t/(2*RP_EVENT_BASE.max_h)), tCls)}
         ${row('CORRECTION','Paljonko korjauskykyä on jäljellä? (matalin hetki W72:ssa)',
               rm==null?'—':(rm*100).toFixed(0)+' % min',
@@ -4758,8 +4758,8 @@ function drawKMA(rivit){
 }
 
 // ── Version & build stamp ─────────────────────────────────────────────────────
-const WEM_VERSION = '2.21.1';
-const WEM_BUILD   = '2026-12-21d'; // päivitä aina kun teet muutoksia
+const WEM_VERSION = '2.22.0';
+const WEM_BUILD   = '2026-12-21e'; // päivitä aina kun teet muutoksia
 // HUOM (2026-07-08): WEM_VERSION oli aiemmin kiinteasti '2.7.2' vaikka
 // changelog listasi jo muutoksia versioihin 2.7.3-2.7.5 asti, ja nama
 // ominaisuudet (persistenssipreemio, DS 188 Loviisa-korjaus, NTC-korjaus)
@@ -5504,7 +5504,10 @@ async function loadRP(){
     const act = await get(342); await wemPause(900);
     const bidUp = await get(373); await wemPause(900);   // tarjottu ylös
     const bidDn = await get(374);                     // tarjottu alas (neg.)
-    renderRP(up, dn, act, bidUp, bidDn);
+    // 2.22.0: mFRR-energian nettovienti (+) / -tuonti (−). Virhe ei kaada §14:ää.
+    await wemPause(900);
+    const imp = await get(381).catch(() => null);
+    renderRP(up, dn, act, bidUp, bidDn, imp);
   }catch(e){
     el.innerHTML = `<div style="grid-column:1/-1;color:#8b2500">Virhe: ${e.message}</div>`;
   }
@@ -5514,7 +5517,7 @@ async function loadRP(){
 // lukittu menetelmä kuvaa.py 16.12.2026): RP_margin < 0,4 -tapahtumia 25, pisin 2,25 h.
 const RP_EVENT_BASE = { raja: 0.4, max_h: 2.25, n: 25, talvi: '2025–26' };
 
-function renderRP(up, dn, act, bidUp, bidDn){
+function renderRP(up, dn, act, bidUp, bidDn, imp){
   const uv = up.map(x=>x.value);
   const A = {}; act.forEach(x=>A[x.startTime]=x.value);
   const U = {}; up.forEach(x=>U[x.startTime]=x.value);
@@ -5576,6 +5579,19 @@ function renderRP(up, dn, act, bidUp, bidDn){
     }
     window.__rpEvents = asc.length ? { longest_h: longest / 4, n, pisteet: asc.length } : null;
   }
+  // 2.22.0: paikkaako rajan yli tuotu mFRR matalan kotimaisen marginaalin? DS 381: + vienti, − tuonti.
+  // RP_margin (DS 373/342) mittaa vain suomalaisten osapuolten tarjouksia.
+  let tuonti = null;
+  if (Array.isArray(imp)) {
+    const I = {}; imp.forEach(x => I[x.startTime] = x.value);
+    const tiukat = marg.filter(x => x.m < RP_EVENT_BASE.raja && x.t in I).map(x => -I[x.t]);
+    const kaikki = marg.filter(x => x.t in I).map(x => -I[x.t]);
+    const ka = a => a.length ? a.reduce((p, q) => p + q, 0) / a.length : null;
+    tuonti = { tiukat_n: tiukat.length, tiukat_ka: ka(tiukat), tiukat_tuonnissa: tiukat.filter(v => v > 0).length,
+               kaikki_ka: ka(kaikki), kaikki_n: kaikki.length };
+  }
+  window.__rpTuonti = tuonti;
+  if (window.__rpEvents && tuonti) window.__rpEvents.tuonti_ka = tuonti.tiukat_ka;
   drawRPChart(marg);
   if (typeof renderDimensions === 'function' && window.__lastW168)
     renderDimensions(window.__lastW168);
@@ -5609,7 +5625,13 @@ function renderRP(up, dn, act, bidUp, bidDn){
     card('Spread ylös−alas',
          sp.length ? `${med(sp).toFixed(1)} €` : '—',
          sp.length ? `mediaani · max ${Math.max(...sp).toFixed(0)} € · >100 €: ${sp.filter(x=>x>100).length} kpl` : '',
-         sp.length && med(sp) > 50);
+         sp.length && med(sp) > 50) +
+    card('mFRR-tuonti tiukoilla varteilla',
+         tuonti === null ? '—' : tuonti.tiukat_n === 0 ? 'ei tiukkoja' : `${tuonti.tiukat_ka >= 0 ? '' : '−'}${Math.abs(tuonti.tiukat_ka).toFixed(0)} MW`,
+         tuonti === null ? 'DS 381 ei palauttanut dataa'
+           : (tuonti.tiukat_n ? `keskim. nettotuonti, kun RP_margin &lt; 40 % (${tuonti.tiukat_n} varttia, tuonnissa ${tuonti.tiukat_tuonnissa}) · ` : '')
+             + `koko W72 keskim. ${tuonti.kaikki_ka == null ? '—' : tuonti.kaikki_ka.toFixed(0) + ' MW'} · + tuonti Suomeen, − vienti (DS 381)`,
+         false);
 
   // vyöhyketaulukko, talvivertailulla
   const rows = RP_Z.map(([lo,hi,nimi])=>{
