@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Winter Endurance Monitor · ACI</title>
+<meta name="description" content="Instrumentti ei kysy, riittääkö sähkö tällä tunnilla, vaan kasvaako Suomen talvijärjestelmän riippuvuus ohuista monipäiväisistä marginaaleista. Viisi…" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -482,7 +483,6 @@ footer{border-top:1px solid var(--rule);padding:2rem;max-width:1060px;margin:0 a
   </div>
   <div id="rpZones"></div>
   <p class="snote" id="rpNote"></p>
-  <div style="margin-top:.8rem"><button class="btn" onclick="loadRP()">&#9654;&nbsp; Hae säätösähködata</button></div>
 </div>
 
   <!-- §12 Transmission & Endurance Layer -->
@@ -595,7 +595,6 @@ footer{border-top:1px solid var(--rule);padding:2rem;max-width:1060px;margin:0 a
   </p>
   <div id="xbCards" style="display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;margin:1rem 0"></div>
   <p class="snote" id="xbNote"></p>
-  <div style="margin-top:.8rem"><button class="btn" onclick="loadXB()">&#9654;&nbsp; Hae rajasiirrot</button></div>
 </div>
 
   
@@ -902,7 +901,6 @@ footer{border-top:1px solid var(--rule);padding:2rem;max-width:1060px;margin:0 a
   </p>
   <div id="bessCards" style="display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin:1rem 0"></div>
   <p class="snote" id="bessNote"></p>
-  <div style="margin-top:.8rem"><button class="btn" onclick="loadBESS()">&#9654;&nbsp; Hae akkudata</button></div>
 </div>
 
   <div class="v4-section" id="s13" data-paivitetty="2026-11-29" data-max-ika="100">
@@ -1207,11 +1205,10 @@ footer{border-top:1px solid var(--rule);padding:2rem;max-width:1060px;margin:0 a
     <div class="shdr"><span class="snum">&sect; 09</span><span class="stit">EPP Backtest — oikeat ikkunat 2022–2026</span></div>
     <p class="snote"><b>Päivitetty 2026-10-18:</b> backtest laskee EPP:n 20 tallennetusta oikeasta 168 tunnin ikkunasta 2022–2026 (Fingrid DS 124, 192, 188, 191, 181, 201, 202 tuntikeskiarvoina; lämpötilat ERA5 Helsinki/Kuopio/Rovaniemi) sivun omalla laskennalla, joten kaava on sama kuin livessä. Aineisto <code>data/wem-backtest-windows.json</code>, ajankohdat samat kuin C_exp-kalibroinnin otosikkunoissa. Aiempi versio laski seitsemän jaksoa kuukausikeskiarvoista ja synteettisestä tuntiprofiilista. <b>Tulkinta:</b> ennen OL3:n kaupallista käyttöä (16.4.2023) SP on rakenteellisen tuonnin takia lähes aina 100 %; otos on valikoitu (kuukausittaisia ikkunoita ja tunnettuja pakkasjaksoja), ei satunnainen. Tämä ei ole validointi: kohdemuuttuja puuttuu, kunnes fyysinen kriteeri (RP_margin, DS 336, tehoreservin aktivointi) on käytössä. <a class="hlink" href="wem-historia.html#backtest-validointi" target="_blank" rel="noopener">historia&nbsp;↗</a> EPP on ex-post-laskenta, ei ennuste.</p>
     <div class="bt-controls">
-      <button class="btn-bt" id="btnBT" onclick="runBacktest()">&#9654;&nbsp; Aja backtest</button>
       <div class="bt-progress" id="btProgress">20 tallennettua ikkunaa + live · ei hakuja</div>
     </div>
     <div id="btDPRawPanel" style="display:none;font-family:var(--mono);font-size:.65rem;line-height:1.5;color:var(--muted);background:var(--bg-y,#faf6e8);border:1px solid var(--sy,#7a6010);border-radius:3px;padding:.6rem .7rem;margin-bottom:.8rem;white-space:pre-wrap;"></div>
-    <div class="bt-timeline-wrap"><svg id="chBT" style="width:100%;height:100%;"><text x="50%" y="50%" text-anchor="middle" font-family="DM Mono" font-size="11" fill="#c8bfad">Aja backtest nähdäksesi aikajana</text></svg></div>
+    <div class="bt-timeline-wrap"><svg id="chBT" style="width:100%;height:100%;"><text x="50%" y="50%" text-anchor="middle" font-family="DM Mono" font-size="11" fill="#c8bfad">Ladataan aikajanaa…</text></svg></div>
     <div id="btTableWrap"><table class="bt-table"><thead><tr>
       <th>Periodi</th><th>Tapahtuma</th>
       <th class="rh">EPP</th><th class="rh">Luokka</th>
@@ -1360,6 +1357,89 @@ Rakenteellinen rajoite 1 — Tuonti ≠ stressi:</strong> NIR kohtelee kaikkea n
 // manuaalista konsolikirjoitusta.
 window.WEM_FS_DEBUG = new URLSearchParams(location.search).get('fsdebug') === '1';
 const PROXY = 'https://aci-fingrid-proxy.ruotsalainen-marko.workers.dev/api';
+// 2.17.0 (15.12.2026): §01–§11 sarjat (DS 124/192/188/191/181/201/202) luetaan ensisijaisesti
+// välimuistista (aci-wem-cache, päivittyy 15 min välein, 15 min keskiarvot, 168 h). Kävijä ei
+// kutsu Fingridiä. Jos välimuisti puuttuu tai sarja on vajaa (< 160 h), käytetään proxya kuten ennen.
+const WEM_CACHE = 'https://aci-wem-cache.ruotsalainen-marko.workers.dev/wem/latest.json';
+let WEM_CACHE_META = null;
+let _wemCachePromise = null;
+function wemCacheLoad() {
+  if (!_wemCachePromise) {
+    _wemCachePromise = _wemOrigFetch(WEM_CACHE).then(r => r.ok ? r.json() : null).catch(() => null);
+  }
+  return _wemCachePromise;
+}
+async function wemCacheSeries(dsId, endMs) {
+  const j = await wemCacheLoad();
+  const s = j && j.series && j.series[dsId];
+  if (!s || !Array.isArray(s.t)) return null;
+  const startMs = endMs - 166 * 3.6e6;
+  const hour = new Map();
+  for (let i = 0; i < s.t.length; i++) {
+    const ms = s.t[i] * 1000;
+    if (ms < startMs || ms >= endMs || s.v[i] == null) continue;
+    const k = Math.floor(ms / 3.6e6) * 3.6e6;
+    if (!hour.has(k)) hour.set(k, []);
+    hour.get(k).push(Number(s.v[i]));
+  }
+  if (hour.size < 160) return null;
+  WEM_CACHE_META = { generated_at: j.generated_at };
+  return Array.from(hour.entries()).sort((a, b) => a[0] - b[0])
+    .map(([k, v]) => ({ time: new Date(k).toISOString(), value: v.reduce((a, b) => a + b, 0) / v.length }));
+}
+const wemPause = ms => WEM_CACHE_META ? Promise.resolve() : new Promise(r => setTimeout(r, ms));
+
+// 2.18.0 (15.12.2026): muut WEM:n Fingrid-haut (§12, §16, akut, tuuliennuste) palvellaan välimuistista
+// sieppaamalla fetch-kutsut aci-transmission-proxyyn ja aci-fingrid-proxyyn. Jos välimuisti ei kata
+// pyydettyä ikkunaa tai on yli 40 min vanha, kutsu menee proxylle kuten ennen. Rivit palautetaan
+// proxyn muodossa (uusin ensin, size-raja), mutta 15 min resoluutiolla.
+const _wemOrigFetch = window.fetch.bind(window);
+const WEM_PROXY_HOSTS = ['aci-transmission-proxy.ruotsalainen-marko.workers.dev', 'aci-fingrid-proxy.ruotsalainen-marko.workers.dev'];
+const WEM_STEP_MS = 900000;
+async function wemCacheResponse(url) {
+  const ds = Number(url.searchParams.get('ds'));
+  if (!Number.isInteger(ds)) return null;
+  const j = await wemCacheLoad();
+  if (!j || !j.generated_at) return null;
+  const gen = Date.parse(j.generated_at);
+  if (!(Date.now() - gen < 40 * 60000)) return null;
+  const now = Date.now();
+  const endMs = url.searchParams.get('end') ? Date.parse(url.searchParams.get('end')) : now;
+  const startMs = url.searchParams.get('start') ? Date.parse(url.searchParams.get('start')) : endMs - 3 * 3.6e6;
+  if (!Number.isFinite(startMs) || !Number.isFinite(endMs) || startMs >= endMs) return null;
+  const isTx = url.host.startsWith('aci-transmission');
+  const size = Number(url.searchParams.get('size') || (isTx ? 168 : 1));
+  const f = j.forecast && j.forecast[ds], h = j.series && j.series[ds];
+  let s = null;
+  if (f && f.t && f.t.length && startMs >= gen - 3.6e6) {
+    if (f.t[0] * 1000 <= startMs + 30 * 60000 && f.t[f.t.length - 1] * 1000 >= endMs - 3.6e6) s = f;
+  } else if (h && h.t && h.t.length) {
+    const first = h.t[0] * 1000, last = h.t[h.t.length - 1] * 1000 + WEM_STEP_MS;
+    if (first <= startMs + WEM_STEP_MS && last >= Math.min(endMs, now) - 45 * 60000) s = h;
+  }
+  if (!s) return null;
+  const rows = [];
+  for (let i = s.t.length - 1; i >= 0 && rows.length < size; i--) {
+    const t = s.t[i] * 1000;
+    if (t < startMs || t >= endMs || s.v[i] == null) continue;
+    rows.push({ datasetId: ds, startTime: new Date(t).toISOString(), endTime: new Date(t + WEM_STEP_MS).toISOString(), value: s.v[i] });
+  }
+  if (!rows.length) return null;
+  WEM_CACHE_META = WEM_CACHE_META || { generated_at: j.generated_at };
+  return new Response(JSON.stringify({ data: rows, ds, total: rows.length, pagination: { total: rows.length }, _lahde: 'aci-wem-cache' }),
+    { status: 200, headers: { 'Content-Type': 'application/json' } });
+}
+window.fetch = async function (input, init) {
+  try {
+    const url = new URL(typeof input === 'string' ? input : input.url, location.href);
+    if (WEM_PROXY_HOSTS.includes(url.host) && url.searchParams.has('ds')
+        && !url.searchParams.has('catalog') && !url.searchParams.has('meta')) {
+      const r = await wemCacheResponse(url);
+      if (r) return r;
+    }
+  } catch (e) { /* välimuisti ei käytettävissä → proxy */ }
+  return _wemOrigFetch(input, init);
+};
 const DS = {
   consumption:  124,  // Sähkönkulutus Suomessa
   production:   192,  // Sähköntuotanto Suomessa (kokonais)
@@ -2517,10 +2597,15 @@ function renderDimensions(m){
   const sd = m.spDepth;
   const sdCls = sd==null?['—',C.grey]: sd>=.30?['korkea',C.red]: sd>=.15?['kohtalainen',C.amber]
               :['matala',C.ok];
-  // DURATION — T₁₆₈, kynnykset §11:n regiimitulkinnasta
-  const t = m.spCluster?.t168 ?? null;
-  const tCls = t==null?['—',C.grey]: t>=72?['jump',C.red]: t>=24?['metastable',C.amber]
-             :['drift',C.ok];
+  // DURATION (2.20.0) — pisin RP_margin < 0,4 -tapahtuma W72:ssa, verrattuna talven
+  // 2025–26 lähtötasoon (pisin 2,25 h). Aiempi T₁₆₈ (§11) mittasi tuontivajeen
+  // klusteroitumista, saturoitui ja kuvasi eri asiaa kuin korjauskyvyn kesto.
+  const ev = window.__rpEvents ?? null;
+  const t = ev ? ev.longest_h : null;
+  const tCls = ev===null ? ['haetaan… §14', C.grey]
+             : t === 0 ? ['ei tapahtumia', C.ok]
+             : t <= RP_EVENT_BASE.max_h ? ['lähtötason sisällä', C.amber]
+             : ['yli lähtötason', C.red];
   // CORRECTION — §14:n PÄÄMITTARI on RP_margin, ei RP_curve.
   // Vyöhykkeet talven kalibroinnista (17 470 pistettä), samat kuin §14.
   // Matala marginaali = korjaus vaikeaa -> palkki näyttää NIUKKUUDEN,
@@ -2578,8 +2663,9 @@ function renderDimensions(m){
               sp==null?'—':(sp*100).toFixed(1)+' %', sp, spCls)}
         ${row('DEPTH','Kuinka suuri fyysinen vajaus stressissä on?',
               sd==null?'—':(sd*100).toFixed(1)+' %', sd, sdCls)}
-        ${row('DURATION','Kuinka kauan stressi jatkuu yhtäjaksoisesti?',
-              t==null?'—':t+' h', t==null?null:Math.min(1,t/72), tCls)}
+        ${row('DURATION',`Kuinka kauan korjauskyky pysyy kireänä yhtäjaksoisesti? (pisin RP_margin &lt; 40 % W72:ssa; talvi ${RP_EVENT_BASE.talvi} pisin ${String(RP_EVENT_BASE.max_h).replace('.',',')} h)`,
+              t==null?'—':String(t).replace('.',',')+' h'+(ev&&ev.n?` · ${ev.n} kpl`:''),
+              t==null?null:Math.min(1,t/(2*RP_EVENT_BASE.max_h)), tCls)}
         ${row('CORRECTION','Paljonko korjauskykyä on jäljellä? (matalin hetki W72:ssa)',
               rm==null?'—':(rm*100).toFixed(0)+' % min',
               rm==null?null:Math.min(1,Math.max(0,1-rm)), rcCls)}
@@ -2592,7 +2678,7 @@ function renderDimensions(m){
          </div>`
       : '') +
     `<div style="margin-top:.45rem;font-size:.6rem;color:var(--muted);line-height:1.5">
-       Ei uutta laskentaa: SP §02 · SP_depth §10 · T₁₆₈ §11 · RP_margin §14 ·
+       Ei uutta laskentaa: SP §02 · SP_depth §10 · DURATION ja CORRECTION RP_margin §14 ·
        SOURCE aci-entsoe-proxy <code>/balance</code> (sama kuin HEM §01b; SOURCE-luokat ASETETTUJA [A],
        järjestys perusjaksossa 2015–, A72-data 1–2 vk viiveellä).
        FREQUENCY ei erottele: SP ≥ 50 % 14/20 tallennetussa otosikkunassa (2022–2026), joten sen BP-like ei yksin laukaise ristiriitahuomautusta (2026-10-15).
@@ -2600,7 +2686,8 @@ function renderDimensions(m){
        §06:n ja §11:n omia, ja CORRECTION-vyöhykkeet tulevat talven kalibroinnista
        (17 470 pistettä).<br>
        <strong>HUOM aikaperspektiivi:</strong> FREQUENCY ja DEPTH ovat osuuksia W168-ikkunassa,
-       DURATION on pisin yhtäjaksoinen jakso, ja <strong>CORRECTION on MATALIN HETKI W72:ssa</strong>
+       DURATION on pisin yhtäjaksoinen RP_margin &lt; 40 % -jakso W72:ssa (lähtötaso talven 2025–26 mittauksesta, ACI-Geno
+       <code>tiukat-jaksot</code>; T₁₆₈ on edelleen §11:ssä), ja <strong>CORRECTION on MATALIN HETKI W72:ssa</strong>
        — ei nykyhetken arvo. Yksi neljännestunti riittää painamaan sen nollaan.
        SOURCE on viikkotason varanto, ei teho: se kertoo mistä pitkä jakso katetaan, ei riittääkö tunti.
      </div></div>`;
@@ -3314,6 +3401,8 @@ async function init() {
   // rakenteellisesti joka kerta.
   const fetchYesterday = async (dsId, label) => {
     const now = new Date();
+    const cached = await wemCacheSeries(dsId, now - 2 * 3.6e6);
+    if (cached) return cached;
     const fullEnd   = new Date(now - 2   * 3.6e6);
     const fullStart = new Date(now - 168 * 3.6e6);
     const midpoint  = new Date(now - 85  * 3.6e6); // 168h ja 2h:n puolivali
@@ -3406,7 +3495,7 @@ async function init() {
   try { cRows = await fetchYesterday(DS.consumption, 'DS 124'); }
   catch(e) { errors.push('DS 124: ' + e.message); cRows = []; }
 
-  await new Promise(r => setTimeout(r, 800));
+  await wemPause(800);
 
   try { pRows = await fetchYesterday(DS.production, 'DS 192'); }
   catch(e) {
@@ -3415,21 +3504,21 @@ async function init() {
   }
 
   // Hae layer-data (nuclear, hydro, wind, CHP) — rate-limit välttämiseksi viiveet
-  await new Promise(r => setTimeout(r, 1000));
+  await wemPause(1000);
   try { nucRows = await fetchYesterday(DS.nuclear, 'DS 188'); }
   catch(e) { layerErrors.push('DS 188: ' + e.message); nucRows = null; }
 
-  await new Promise(r => setTimeout(r, 1000));
+  await wemPause(1000);
   try { hydRows = await fetchYesterday(DS.hydro, 'DS 191'); }
   catch(e) { layerErrors.push('DS 191: ' + e.message); hydRows = null; }
 
-  await new Promise(r => setTimeout(r, 1000));
+  await wemPause(1000);
   try { wndRows = await fetchYesterday(DS.wind, 'DS 181'); }
   catch(e) { layerErrors.push('DS 181: ' + e.message); wndRows = null; }
 
-  await new Promise(r => setTimeout(r, 1000));
+  await wemPause(1000);
   let chpDHRows = null, chpIndRows = null;
-  await new Promise(r => setTimeout(r, 2000)); // 429-esto: tauko ennen DS 201
+  await wemPause(2000); // 429-esto: tauko ennen DS 201
   try {
     chpDHRows = await fetchYesterday(DS.chpDH, 'DS 201');
     if (chpDHRows && chpDHRows.length) {
@@ -3447,8 +3536,8 @@ async function init() {
     if (el) el.textContent = `DS 201: VIRHE — ${e.message}`;
   }
 
-  await new Promise(r => setTimeout(r, 1000));
-  await new Promise(r => setTimeout(r, 2000)); // 429-esto: tauko ennen DS 202
+  await wemPause(1000);
+  await wemPause(2000); // 429-esto: tauko ennen DS 202
   try {
     chpIndRows = await fetchYesterday(DS.chpInd, 'DS 202');
     if (chpIndRows && chpIndRows.length) {
@@ -3523,6 +3612,9 @@ async function init() {
       ['Layerit', layerCount > 0 ? layerCount + ' h' : 'ei saatavilla', layerCount === 0],
       ['Lämpötila', tempCount > 0 ? tempCount + ' h (HKI/KUO/ROV)' + tempDiag : 'ei saatavilla', tempCount === 0],
       ['Päivitetty', lastFetch.toLocaleTimeString('fi-FI', { hour: '2-digit', minute: '2-digit' })],
+      WEM_CACHE_META
+        ? ['Lähde', 'välimuisti, data ' + Math.round((Date.now() - Date.parse(WEM_CACHE_META.generated_at)) / 60000) + ' min vanhaa']
+        : ['Lähde', 'Fingrid suoraan (välimuisti ei käytettävissä)', true],
     ];
     if (errors.length) statusItems.push(['Huom', errors.join(', '), true]);
     if (layerErrors.length) statusItems.push(['Layer-virheet', layerErrors.join(', '), true]);
@@ -3648,6 +3740,13 @@ async function init() {
     fetchPriceWindChart();
     // §12 Transmission & Endurance Layer — viive rate-limiting välttämiseksi
     setTimeout(() => renderS12(rawData), 15000);
+    // 2.19.0: §14 RP, §16 rajasiirrot, §17 akut ja §09 backtest latautuvat ilman painiketta.
+    // Peräkkäin, jotta proxylle mennessä (vanha välimuisti) hakuja on vain yksi kerrallaan.
+    (async () => {
+      for (const f of [loadRP, loadXB, loadBESS, runBacktest]) {
+        try { await f(); } catch (e) { console.warn('automaattilataus:', e.message); }
+      }
+    })();
   } catch(e) { console.warn('EPP v4 render:', e.message); }
 
   btn.disabled = false;
@@ -4261,7 +4360,7 @@ let btResults = [];
 
 
 async function runBacktest() {
-  const btn = document.getElementById('btnBT');
+  const btn = document.getElementById('btnBT') || {}; // painike poistettu 2.19.0, ajo latauksessa
   const prog = document.getElementById('btProgress');
   btn.disabled = true;
 
@@ -4576,8 +4675,8 @@ window.addEventListener('resize', () => {
 setInterval(init, 30 * 60 * 1000);
 
 // ── Version & build stamp ─────────────────────────────────────────────────────
-const WEM_VERSION = '2.16.7';
-const WEM_BUILD   = '2026-11-29g'; // päivitä aina kun teet muutoksia
+const WEM_VERSION = '2.20.0';
+const WEM_BUILD   = '2026-12-21b'; // päivitä aina kun teet muutoksia
 // HUOM (2026-07-08): WEM_VERSION oli aiemmin kiinteasti '2.7.2' vaikka
 // changelog listasi jo muutoksia versioihin 2.7.3-2.7.5 asti, ja nama
 // ominaisuudet (persistenssipreemio, DS 188 Loviisa-korjaus, NTC-korjaus)
@@ -5300,8 +5399,9 @@ async function loadRP(){
     // Fingrid returned 429"). Sama raja kaatoi kalibrointihaun 43 kertaa
     // 61:stä, ja siinäkin ratkaisu oli peräkkäisyys + backoff.
     //
-    // Kolme hakua peräkkäin 900 ms välein. Hitaampi, mutta se on
-    // painikkeen takana eikä latauksessa — hitaus ei maksa mitään.
+    // 2.19.0: ajetaan latauksessa ilman painiketta. Sarjat tulevat välimuistista
+    // (fetch-sieppaus); proxylle mennään vain, jos välimuisti on vanha tai vajaa.
+    // Silloin peräkkäisyys ja 900 ms väli pitävät Fingridin 429-rajan.
     const sleep = ms => new Promise(r => setTimeout(r, ms));
     const get = async (ds, tries = 3) => {
       for (let i = 0; i < tries; i++) {
@@ -5316,16 +5416,20 @@ async function loadRP(){
         await sleep(2500 * (i + 1));
       }
     };
-    const up  = await get(244); await sleep(900);
-    const dn  = await get(106); await sleep(900);
-    const act = await get(342); await sleep(900);
-    const bidUp = await get(373); await sleep(900);   // tarjottu ylös
+    const up  = await get(244); await wemPause(900);
+    const dn  = await get(106); await wemPause(900);
+    const act = await get(342); await wemPause(900);
+    const bidUp = await get(373); await wemPause(900);   // tarjottu ylös
     const bidDn = await get(374);                     // tarjottu alas (neg.)
     renderRP(up, dn, act, bidUp, bidDn);
   }catch(e){
     el.innerHTML = `<div style="grid-column:1/-1;color:#8b2500">Virhe: ${e.message}</div>`;
   }
 }
+
+// Talven 2025–2026 lähtötaso (ACI-Geno tieto/analyysit/tiukat-jaksot/tulos-talvi-2025-2026.json,
+// lukittu menetelmä kuvaa.py 16.12.2026): RP_margin < 0,4 -tapahtumia 25, pisin 2,25 h.
+const RP_EVENT_BASE = { raja: 0.4, max_h: 2.25, n: 25, talvi: '2025–26' };
 
 function renderRP(up, dn, act, bidUp, bidDn){
   const uv = up.map(x=>x.value);
@@ -5375,6 +5479,20 @@ function renderRP(up, dn, act, bidUp, bidDn){
   // HUOM: tämä on mMin:n JÄLKEEN — ensimmäinen yritys sijoitti sen
   // curven viereen, jolloin arvo oli vielä määrittelemätön.
   window.__rpMargin = (typeof mMin === 'number') ? mMin : null;
+  // 2.20.0: DURATION = pisin yhtäjaksoinen RP_margin < 0,4 -tapahtuma W72:ssa.
+  // Määritelmä sama kuin ACI-Genon lukitussa tiukat-jaksot-menetelmässä:
+  // peräkkäiset neljännestunnit rajan alla; puuttuva neljännes katkaisee jakson.
+  {
+    const asc = marg.map(x => [Date.parse(x.t), x.m]).filter(([ms]) => Number.isFinite(ms)).sort((a,b) => a[0]-b[0]);
+    let run = 0, longest = 0, n = 0, prev = null;
+    for (const [ms, m] of asc) {
+      const jatkuu = prev !== null && ms - prev === 900000;
+      if (m < RP_EVENT_BASE.raja) { run = jatkuu && run > 0 ? run + 1 : 1; if (run === 1) n++; longest = Math.max(longest, run); }
+      else run = 0;
+      prev = ms;
+    }
+    window.__rpEvents = asc.length ? { longest_h: longest / 4, n, pisteet: asc.length } : null;
+  }
   drawRPChart(marg);
   if (typeof renderDimensions === 'function' && window.__lastW168)
     renderDimensions(window.__lastW168);
@@ -5634,7 +5752,7 @@ async function loadBESS(){
     const j=await r.json(); if(j.error) throw new Error('DS 424: '+j.error);
     const inst=(j.data||[]).map(d=>d.value).filter(v=>v>0)[0];
     if(!inst) throw new Error('DS 424 tyhjä');
-    await new Promise(r=>setTimeout(r,900));
+    await wemPause(900);
     const dis=(await fgRange(PROXY,398,startMs,endMs,3)).map(d=>d.value);
     const chg=(await fgRange(PROXY,399,startMs,endMs,3)).map(d=>d.value);
     const avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null;

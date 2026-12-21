@@ -59,7 +59,17 @@ def is_stub(filepath: Path) -> bool:
         head = filepath.read_text(encoding="utf-8", errors="ignore")[:1500]
     except OSError:
         return False
-    return bool(re.search(r'http-equiv="refresh"|name="robots" content="noindex', head, re.I))
+    if re.search(r'http-equiv="refresh"|name="robots" content="noindex', head, re.I):
+        return True
+    # Rinnakkaisversio: canonical osoittaa toiselle sivulle -> ei sitemapiin.
+    # Kansioindeksit (index.html) käsitellään erikseen kansio-URL:ina.
+    full = filepath.read_text(encoding="utf-8", errors="ignore").split("</head>", 1)[0]
+    m = re.search(r'<link\s+rel="canonical"\s+href="([^"]+)"', full)
+    if m and filepath.name != "index.html":
+        own = "/" + filepath.relative_to(Path(__file__).resolve().parent.parent).as_posix()
+        if not m.group(1).endswith(own):
+            return True
+    return False
 
 
 def get_title(filepath: Path) -> str:
@@ -92,6 +102,16 @@ def get_lastmod(filepath: Path) -> str:
 def collect_html_files(root: Path) -> list[dict]:
     entries = []
 
+    # Etusivu
+    entries.append({
+        "url": "/",
+        "lastmod": get_lastmod(root / "index.html"),
+        "priority": "1.0",
+        "title": get_title(root / "index.html"),
+        "folder": "root",
+        "filename": "index.html",
+    })
+
     # Root HTML files
     for f in sorted(root.glob("*.html")):
         if f.name in EXCLUDE or is_internal(f.name) or is_stub(f):
@@ -107,7 +127,7 @@ def collect_html_files(root: Path) -> list[dict]:
         })
 
     # Folder indexes (papers/, supplements/, tools/, fiction/)
-    for folder in ["papers", "supplements", "tools", "fiction"]:
+    for folder in ["papers", "supplements", "tools", "fiction", "decisions"]:
         folder_path = root / folder
         if not folder_path.exists():
             continue
