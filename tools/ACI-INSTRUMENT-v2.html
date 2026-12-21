@@ -341,7 +341,7 @@ footer{border-top:1px solid var(--rule);padding:2rem;max-width:1060px;margin:0 a
   </div>
   <div id="synthBanner" style="display:none;font-family:'DM Mono',monospace;font-size:.72rem;background:#fbeaea;border-left:4px solid #b00020;color:#7a0015;padding:.45rem .7rem;margin:.4rem 0">DEMO-DATA: Fingridin kulutus-/tuotantohaku epäonnistui. §01–§11:n luvut (kulutus, tuotanto, kerrokset, lämpötilat, EPP, SP, FS) ovat synteettisiä, eivät mittauksia. Erillishaut (§12, §14, §16, §17, ENTSO-E) ovat omia mittauksiaan. Päivitä hetken kuluttua.</div>
 
-  <nav class="grp-nav"><a href="#nyt">A · Tila nyt</a><a href="#rakenne">B · Rakenne</a><a href="#menetelma">C · Menetelmä ja rajaukset</a><a href="wem-historia.html" target="_blank" rel="noopener">Kehityshistoria ↗</a></nav>
+  <nav class="grp-nav"><a href="#nyt">A · Tila nyt</a><a href="#rakenne">B · Rakenne</a><a href="#s18">§18 Ajurit</a><a href="#menetelma">C · Menetelmä ja rajaukset</a><a href="wem-historia.html" target="_blank" rel="noopener">Kehityshistoria ↗</a></nav>
 
   
   <div class="grp" id="nyt"><span class="grp-lbl">A</span><span class="grp-tit">Tila nyt</span><span class="grp-note">mitä järjestelmässä tapahtuu nyt ja mistä vaje katetaan</span></div>
@@ -901,6 +901,22 @@ footer{border-top:1px solid var(--rule);padding:2rem;max-width:1060px;margin:0 a
   </p>
   <div id="bessCards" style="display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin:1rem 0"></div>
   <p class="snote" id="bessNote"></p>
+</div>
+
+  <div class="v4-section" id="s18">
+  <div class="shdr"><span class="snum">&sect; 18</span><span class="stit">Ajurit ja rakenne — SE1 talven huipussa ja KMA 2025</span></div>
+  <p class="snote">Kolme ajuria, jotka muuttavat korjauskykyä vuosien aikana: <strong>SE1:n marginaali ohenee</strong> (Svk KMA 2025), <strong>CHP-kapasiteetti vähenee</strong> ja <strong>joustamaton kulutus kasvaa</strong>. Kuukausitaulukko lasketaan välimuistin kuukausisarjoista (DS 60, 124, 201, 202, 373; 15 min keskiarvot), joten se pitenee kuukausi kuukaudelta. Huipputuntitaulukko tulee ACI-Genon kuukausiajosta (<code>wem-seuranta</code>). Ei hakuja Fingridiin.</p>
+  <div style="font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:.8rem 0 .3rem">Ajurit kuukausittain</div>
+  <div id="ajuritTaulu" style="overflow-x:auto;font-size:.7rem">Ladataan…</div>
+  <div style="font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:1rem 0 .3rem">SE1-tuonti talven kulutushuipussa</div>
+  <div id="huippuTaulu" style="overflow-x:auto;font-size:.7rem">Ladataan…</div>
+  <div style="font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:1rem 0 .3rem">SE1-tuontituntien osuus: KMA 2025 ja mitattu</div>
+  <div class="chart-wrap" style="height:200px"><svg id="chKMA" style="width:100%;height:100%"></svg></div>
+  <p class="snote" style="font-size:.66rem">
+    <strong>KMA 2025</strong> (Svenska kraftnät, Kortsiktig marknadsanalys, 3/2026): SE1→FI-nettovienti 10 / 8 / 4 / 1 / −1 TWh vuosina 2026–2030; SE1→FI-tuontituntien osuus 87 % (2026) → 43 % (2030) (s. 60); täyttä, noin 1 900 MW:n tuontia yhä noin 1 000 h vuonna 2030; SE1–FI-yhteys sitova 19,6 % ajasta 2030 (s. 62). Välivuosien osuuksia ei ole varmennettu, joten kuvassa on vain päätepisteet.<br>
+    <strong>Rajaukset:</strong> KMA on vaativa suunnitteluskenaario, ei ennuste. KMA:n osuus on vuositaso, mitatut pisteet ovat kuukausia (talvikuukausina tuontia on enemmän kuin vuoden keskimäärin), joten ne eivät ole sama suure. 1 900 MW on Fingridin ilmoittama rajan enimmäiskapasiteetti; flow-based-laskennassa tunnin kahdenvälistä kapasiteettia ei julkaista, ja fyysinen siirto voi ylittää sen (1 930 MW 15.12.2026).
+    Lähtötaso talvi 2025–26: CHP-osuus kulutuksesta 17–20 %, tarjotun ylössäädön mediaani 1 059 MW (ACI-Geno <code>tiukat-jaksot/README.md</code>; <code>rp-margin-talvi-2025-2026.json</code>).
+  </p>
 </div>
 
   <div class="v4-section" id="s13" data-paivitetty="2026-11-29" data-max-ika="100">
@@ -3743,7 +3759,7 @@ async function init() {
     // 2.19.0: §14 RP, §16 rajasiirrot, §17 akut ja §09 backtest latautuvat ilman painiketta.
     // Peräkkäin, jotta proxylle mennessä (vanha välimuisti) hakuja on vain yksi kerrallaan.
     (async () => {
-      for (const f of [loadRP, loadXB, loadBESS, runBacktest]) {
+      for (const f of [loadRP, loadXB, loadBESS, runBacktest, loadRakenne]) {
         try { await f(); } catch (e) { console.warn('automaattilataus:', e.message); }
       }
     })();
@@ -4674,9 +4690,76 @@ window.addEventListener('resize', () => {
 // Auto-refresh every 30 min
 setInterval(init, 30 * 60 * 1000);
 
+
+// ── §18 Ajurit ja rakenne (2.21.0) ─────────────────────────────────────
+// Lukee vain välimuistin kuukausisarjoja ja ACI-Genon tulostiedostoja. Ei Fingrid-hakuja.
+const WEM_SARJA = 'https://aci-wem-cache.ruotsalainen-marko.workers.dev/wem/sarja';
+const GENO_RAW = 'https://raw.githubusercontent.com/AetherContinuity/ACI-Geno';
+const KMA_SE1 = { netto_twh: {2026:10, 2027:8, 2028:4, 2029:1, 2030:-1}, tuonti_osuus: {2026:.87, 2030:.43} };
+async function loadRakenne(){
+  const fmt = (v, d=0) => v==null ? '—' : v.toLocaleString('fi-FI', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const kk = await fetch(`${WEM_SARJA}/60/`).then(r => r.ok ? r.json() : null).catch(() => null);
+  const kuukaudet = (kk && kk.kuukaudet || []).slice().sort();
+  const rivit = [];
+  for (const m of kuukaudet) {
+    const S = {};
+    for (const ds of [60, 124, 201, 202, 373]) {
+      S[ds] = await fetch(`${WEM_SARJA}/${ds}/${m}.json`).then(r => r.ok ? r.json() : null).catch(() => null);
+    }
+    const map = ds => { const o = {}; const s = S[ds]; if (s && s.t) s.t.forEach((t, i) => { if (s.v[i] != null) o[t] = s.v[i]; }); return o; };
+    const se1 = Object.values(map(60)), kul = map(124), d201 = map(201), d202 = map(202), of = Object.values(map(373)).filter(v => v > 0);
+    const chp = Object.keys(kul).filter(t => t in d201 && t in d202 && kul[t] > 0).map(t => (d201[t] + d202[t]) / kul[t]);
+    const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+    const med = a => { const b = [...a].sort((x, y) => x - y); return b.length ? b[b.length >> 1] : null; };
+    rivit.push({ m, n: se1.length, tuonti: se1.length ? se1.filter(v => v < 0).length / se1.length : null,
+      chp: avg(chp), tarjottu: med(of), huippu: Object.values(kul).length ? Math.max(...Object.values(kul)) : null });
+  }
+  const th = 'style="text-align:right;padding:.15rem .5rem;border-bottom:1px solid var(--rule);font-weight:normal;color:var(--muted)"';
+  const td = 'style="text-align:right;padding:.15rem .5rem"';
+  document.getElementById('ajuritTaulu').innerHTML = `<table style="border-collapse:collapse;font-family:var(--mono)">
+    <tr><th ${th}>kuukausi</th><th ${th}>SE1-tuontivarttien osuus</th><th ${th}>CHP-osuus kulutuksesta</th><th ${th}>tarjottu ylössäätö, mediaani</th><th ${th}>kulutushuippu</th><th ${th}>varttia</th></tr>
+    <tr style="color:var(--muted)"><td ${td}>talvi 2025–26</td><td ${td}>—</td><td ${td}>17–20 %</td><td ${td}>1 059 MW</td><td ${td}>15 553 MW</td><td ${td}>lähtötaso</td></tr>
+    ${rivit.map(r => `<tr><td ${td}>${r.m}</td><td ${td}>${fmt(r.tuonti==null?null:r.tuonti*100)} %</td><td ${td}>${fmt(r.chp==null?null:r.chp*100,1)} %</td><td ${td}>${fmt(r.tarjottu)} MW</td><td ${td}>${fmt(r.huippu)} MW</td><td ${td}>${r.n}</td></tr>`).join('')}
+  </table>` + (rivit.length ? '' : '<div style="color:#8b2500">Kuukausisarjoja ei saatu.</div>');
+  // Huipputunnit: lähtötaso mainista, kuluva ja myöhemmät talvet kuukausiajon haarasta.
+  const nyt = new Date(), y = nyt.getUTCMonth() >= 9 ? nyt.getUTCFullYear() : nyt.getUTCFullYear() - 1;
+  const talvet = [];
+  for (let a = 2025; a <= y; a++) talvet.push(`${a}-${a + 1}`);
+  const huiput = [];
+  for (const t of talvet) {
+    const url = t === '2025-2026' ? `${GENO_RAW}/main/tieto/analyysit/wem-seuranta/huipputunti-talvi-2025-2026.json`
+                                  : `${GENO_RAW}/wem-seuranta/tieto/analyysit/wem-seuranta/tulokset/huipputunti-talvi-${t}.json`;
+    const j = await fetch(url).then(r => r.ok ? r.json() : null).catch(() => null);
+    if (j) huiput.push(j);
+  }
+  document.getElementById('huippuTaulu').innerHTML = huiput.length ? `<table style="border-collapse:collapse;font-family:var(--mono)">
+    <tr><th ${th}>talvi</th><th ${th}>huippu (UTC)</th><th ${th}>kulutus</th><th ${th}>SE1-tuonti</th><th ${th}>osuus 1 900 MW:sta</th><th ${th}>sitova</th></tr>
+    ${huiput.map(h => `<tr><td ${td}>${h.talvi}${h.kuukaudet_datassa ? ' (kesken)' : ''}</td><td ${td}>${(h.huippu_utc||'').slice(0,16).replace('T',' ')}</td><td ${td}>${fmt(h.kulutus_mw)} MW</td><td ${td}>${fmt(h.se1_tuonti_mw)} MW</td><td ${td}>${fmt(h.se1_tuonti_mw/1900*100)} %</td><td ${td}>${h.sitova===true?'kyllä':h.sitova===false?'ei':'—'}</td></tr>`).join('')}
+  </table>` : '<div style="color:#8b2500">Huipputunteja ei saatu.</div>';
+  drawKMA(rivit);
+}
+function drawKMA(rivit){
+  const svg = document.getElementById('chKMA'); if (!svg) return;
+  const W = svg.clientWidth || 600, H = svg.clientHeight || 200, L = 40, R = 10, T = 10, B = 24;
+  const x0 = Date.UTC(2026, 0, 1), x1 = Date.UTC(2031, 0, 1);
+  const X = ms => L + (ms - x0) / (x1 - x0) * (W - L - R), Y = v => T + (1 - v) * (H - T - B);
+  let g = '';
+  for (const v of [0, .25, .5, .75, 1]) g += `<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eee"/><text x="${L-4}" y="${Y(v)+3}" font-size="9" text-anchor="end" fill="#999">${v*100}%</text>`;
+  for (let a = 2026; a <= 2030; a++) g += `<text x="${X(Date.UTC(a,6,1))}" y="${H-8}" font-size="9" text-anchor="middle" fill="#999">${a}</text>`;
+  const k = [[Date.UTC(2026,6,1), KMA_SE1.tuonti_osuus[2026]], [Date.UTC(2030,6,1), KMA_SE1.tuonti_osuus[2030]]];
+  g += `<line x1="${X(k[0][0])}" y1="${Y(k[0][1])}" x2="${X(k[1][0])}" y2="${Y(k[1][1])}" stroke="#8b3a10" stroke-dasharray="4 4"/>`;
+  for (const [ms, v] of k) g += `<circle cx="${X(ms)}" cy="${Y(v)}" r="4" fill="#8b3a10"/><text x="${X(ms)+6}" y="${Y(v)-6}" font-size="9" fill="#8b3a10">KMA ${Math.round(v*100)} %</text>`;
+  for (const r of rivit) if (r.tuonti != null) {
+    const [yy, mm] = r.m.split('-').map(Number), ms = Date.UTC(yy, mm - 1, 15);
+    g += `<rect x="${X(ms)-3.5}" y="${Y(r.tuonti)-3.5}" width="7" height="7" fill="#2d5016"/><text x="${X(ms)+6}" y="${Y(r.tuonti)+12}" font-size="9" fill="#2d5016">${r.m} ${Math.round(r.tuonti*100)} %</text>`;
+  }
+  g += `<text x="${W-R}" y="${T+8}" font-size="9" text-anchor="end" fill="#999">● KMA vuositaso · ■ mitattu kuukausi</text>`;
+  svg.innerHTML = g;
+}
+
 // ── Version & build stamp ─────────────────────────────────────────────────────
-const WEM_VERSION = '2.20.0';
-const WEM_BUILD   = '2026-12-21b'; // päivitä aina kun teet muutoksia
+const WEM_VERSION = '2.21.0';
+const WEM_BUILD   = '2026-12-21c'; // päivitä aina kun teet muutoksia
 // HUOM (2026-07-08): WEM_VERSION oli aiemmin kiinteasti '2.7.2' vaikka
 // changelog listasi jo muutoksia versioihin 2.7.3-2.7.5 asti, ja nama
 // ominaisuudet (persistenssipreemio, DS 188 Loviisa-korjaus, NTC-korjaus)
