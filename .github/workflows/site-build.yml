@@ -20,6 +20,8 @@ on:
       - 'decisions/**'
       - '*.html'
       - 'data/registry.json'
+      - 'data/core-index.json'
+      - 'music/**'
       - 'scripts/build-index.py'
       - 'scripts/update-site.py'
       - 'scripts/seo-head.py'
@@ -54,7 +56,7 @@ jobs:
             python3 scripts/seo-head.py
             python3 scripts/build-index.py
             python3 scripts/update-site.py
-            git add data/registry.json index.html sitemap.xml *.html papers supplements tools fiction decisions
+            git add data/registry.json index.html sitemap.xml *.html papers supplements tools fiction decisions music
             if git diff --staged --quiet; then
               echo "Ei muutoksia."
               exit 0

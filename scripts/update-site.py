@@ -102,6 +102,16 @@ def get_lastmod(filepath: Path) -> str:
 def collect_html_files(root: Path) -> list[dict]:
     entries = []
 
+    # Etusivu
+    entries.append({
+        "url": "/",
+        "lastmod": get_lastmod(root / "index.html"),
+        "priority": "1.0",
+        "title": get_title(root / "index.html"),
+        "folder": "root",
+        "filename": "index.html",
+    })
+
     # Root HTML files
     for f in sorted(root.glob("*.html")):
         if f.name in EXCLUDE or is_internal(f.name) or is_stub(f):
@@ -117,7 +127,7 @@ def collect_html_files(root: Path) -> list[dict]:
         })
 
     # Folder indexes (papers/, supplements/, tools/, fiction/)
-    for folder in ["papers", "supplements", "tools", "fiction"]:
+    for folder in ["papers", "supplements", "tools", "fiction", "decisions"]:
         folder_path = root / folder
         if not folder_path.exists():
             continue
