@@ -213,9 +213,9 @@ As of 2 October 2026. The authoritative list is `data/registry.json`
 | Working Papers (WP) | WP-001 – WP-020 | WP-021 |
 | Supporting Papers (SP) | SP-001 – SP-010 | SP-011 |
 | Diagnostic Assessments (DA) | DA-001 – DA-009 | DA-010 |
-| Technical Notes (TN) | TN-001 – TN-024 | TN-025 |
+| Technical Notes (TN) | TN-001 – TN-026 | TN-027 |
 | Concept Notes (CN) | CN-001 – CN-031 | CN-032 |
-| Synthesis Memos (SM) | SM-001 – SM-021 | SM-022 |
+| Synthesis Memos (SM) | SM-001 – SM-024 | SM-025 |
 | Resilience Doctrine (DRD) | DRD-01 – DRD-09 | DRD-10 |
 | Decision Tracks (DT) | DT-001 – DT-006 | DT-007 |
 | DASC series (DASC) | DASC-001 – DASC-002 | DASC-003 |

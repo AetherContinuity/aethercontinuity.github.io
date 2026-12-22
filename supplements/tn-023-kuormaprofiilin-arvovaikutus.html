@@ -2,8 +2,8 @@
 <html lang="fi">
 <head>
 <meta charset="UTF-8">
-<meta name="robots" content="noindex" data-aci-core="0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex" data-aci-core="0">
 <title>TN-023 — Kuormaprofiilin arvovaikutus: laskentaketju · ACI</title>
 <meta name="description" content="CN-031:n kertoimen 4,4 täysi laskentaketju: aineiston alkuperä, kuormaprofiilien määrittely, arvokaava, hajotelma ja herkkyystarkastelu. 8 735 tuntia ENTSO-E-dataa.">
 <style>
@@ -72,6 +72,8 @@ code { font-family: var(--mono); font-size: 0.85em; background: var(--paper-2); 
   </div>
   <div class="dih-meta">
     <strong>Päiväys</strong>2026-08-15
+    <strong>Päivitetty</strong>2026-12-22
+    <strong>Versio</strong>v1.2
     <strong>Versio</strong>v1.1
     <strong>Kieli</strong>Suomi
     <strong>Emopaperi</strong>CN-031
@@ -93,8 +95,8 @@ code { font-family: var(--mono); font-size: 0.85em; background: var(--paper-2); 
     <tr><th>Symboli</th><th>Merkitys</th><th>Arvo</th></tr>
     <tr><td><code>P_rated</code></td><td>Voimalan nimellisteho</td><td class="num">100 kW</td></tr>
     <tr><td><code>C_inst</code></td><td>Suomen asennettu tuulikapasiteetti (loppu 2025)</td><td class="num">9 430 MW</td></tr>
-    <tr><td><code>K_osto</code></td><td>Ostokiila: siirto + vero + marginaali</td><td class="num">41,0 €/MWh</td></tr>
-    <tr><td><code>K_myynti</code></td><td>Myyntikiila: marginaali + tuotannon verkkopalvelu</td><td class="num">4,5 €/MWh</td></tr>
+    <tr><td><code>K_osto</code></td><td>Ostokiila: siirto + vero + marginaali</td><td class="num">46,1 €/MWh</td></tr>
+    <tr><td><code>K_myynti</code></td><td>Myyntikiila: myyjän marginaali</td><td class="num">3,0 €/MWh</td></tr>
     <tr><td><code>L(t)</code></td><td>Kuorma tunnilla t</td><td class="num">kW</td></tr>
     <tr><td><code>G(t)</code></td><td>Tuotanto tunnilla t</td><td class="num">kW</td></tr>
     <tr><td><code>p(t)</code></td><td>Day-ahead-hinta tunnilla t</td><td class="num">€/MWh</td></tr>
@@ -104,21 +106,21 @@ code { font-family: var(--mono); font-size: 0.85em; background: var(--paper-2); 
 
   <table>
     <tr><th>Erä</th><th class="num">€/MWh</th><th>Lähde</th></tr>
-    <tr><td>Siirron energiamaksu</td><td class="num">36,3</td><td>Savon Voima yleissiirto 4,55 snt/kWh sis. alv</td></tr>
+    <tr><td>Siirron energiamaksu</td><td class="num">41,4</td><td>Savon Voima yleissähkö 5,20 snt/kWh sis. alv, hinnasto 1.6.2026</td></tr>
     <tr><td>Sähkövero II + huoltovarmuusmaksu</td><td class="num">0,76</td><td>maatalouden alennettu veroluokka</td></tr>
     <tr><td>Ostomarginaali</td><td class="num">3,9</td><td>0,49 snt/kWh sis. alv</td></tr>
-    <tr><td><strong>K_osto</strong></td><td class="num"><strong>41,0</strong></td><td></td></tr>
+    <tr><td><strong>K_osto</strong></td><td class="num"><strong>46,1</strong></td><td></td></tr>
     <tr><td>Myyntimarginaali</td><td class="num">3,0</td><td>oletus</td></tr>
-    <tr><td>Sähköntuotannon verkkopalvelu</td><td class="num">1,5</td><td>oletus; tuote on olemassa</td></tr>
-    <tr><td><strong>K_myynti</strong></td><td class="num"><strong>4,5</strong></td><td></td></tr>
-    <tr><td><strong>KIILA yhteensä</strong></td><td class="num"><strong>45,5</strong></td><td></td></tr>
+    <tr><td>Sähköntuotannon verkkopalvelu</td><td class="num">0,0</td><td>vahvistettu: alle 1 MVA jakeluverkossa 0,00 snt/kWh</td></tr>
+    <tr><td><strong>K_myynti</strong></td><td class="num"><strong>3,0</strong></td><td></td></tr>
+    <tr><td><strong>KIILA yhteensä</strong></td><td class="num"><strong>49,1</strong></td><td></td></tr>
   </table>
 
-  <p>Kaksi viimeistä erää ovat oletuksia. Kuten §05 osoittaa, ne eivät vaikuta kertoimeen — vain absoluuttisiin arvoihin.</p>
+  <p>Vain myyjän marginaali on oletus; siirto, vero ja tuotannon verkkopalvelu ovat vahvistetusta hinnastosta (päivitetty v1.2, 22.12.2026). Kuten §05 osoittaa, kiilan taso ei vaikuta kertoimeen — vain absoluuttisiin arvoihin.</p>
 
   <div class="finding">
     <div class="finding-label">Sitova rajaus: laskenta pätee vain liittymän takana olevaan tuotantoon</div>
-    <p>Omakäytön määritelmä <code>min(L(t), G(t))</code> olettaa, että voimala on <strong>saman verkkoliittymän takana</strong> kuin kuorma. Vain silloin ostokiila 41,0 €/MWh todella vältetään.</p>
+    <p>Omakäytön määritelmä <code>min(L(t), G(t))</code> olettaa, että voimala on <strong>saman verkkoliittymän takana</strong> kuin kuorma. Vain silloin ostokiila 46,1 €/MWh todella vältetään.</p>
     <p>Jos tuotanto on omalla liittymällään — peltoalueen voimala, osuuskunnan yhteinen laitos, hajautettu energiayhteisö — sähkö kulkee jakeluverkon kautta, siirtomaksu ja sähkövero maksetaan silti, eikä omakäyttöä synny mittarin mielessä. Tällöin arvo on <code>capture − K_myynti</code> riippumatta kuormaprofiilista, ja koko §05:n kerroin katoaa.</p>
     <p><strong>Liittymäraja on siis samalla tariffiraja.</strong> Tämä on CN-031:n mittakaavajaon taloudellinen ydin: kiila on olemassa tilan sisällä ja katoaa rajan yli.</p>
   </div>
@@ -180,14 +182,14 @@ arvo (€/MWh) = ─────────────────────
 
   <h2>§05 Tulos ja hajotelma</h2>
 
-  <p>Tuotanto 222,9 MWh/a. Aikapainotettu spot-keskihinta 55,85 €/MWh. Tuulen capture-hinta koko tuotannolle 34,40 €/MWh eli 62 % aikapainotetusta. Pelkkä myynti ilman omaa kuormaa tuottaa <code>34,40 − 4,50 = 29,90 €/MWh</code>.</p>
+  <p>Tuotanto 222,9 MWh/a. Aikapainotettu spot-keskihinta 55,85 €/MWh. Tuulen capture-hinta koko tuotannolle 34,40 €/MWh eli 62 % aikapainotetusta. Pelkkä myynti ilman omaa kuormaa tuottaa <code>34,40 − 3,00 = 31,40 €/MWh</code>.</p>
 
   <table>
     <tr><th>Tila</th><th class="num">Omakäyttöaste s</th><th class="num">Arvo €/MWh</th><th class="num">Preemio</th><th class="num">s × KIILA</th></tr>
-    <tr><td>Karjatila</td><td class="num">69,0 %</td><td class="num">61,26</td><td class="num">+31,36</td><td class="num">31,36</td></tr>
-    <tr><td>Vihannestila</td><td class="num">40,9 %</td><td class="num">48,51</td><td class="num">+18,61</td><td class="num">18,61</td></tr>
-    <tr><td>Viljatila</td><td class="num">16,5 %</td><td class="num">37,38</td><td class="num">+7,48</td><td class="num">7,48</td></tr>
-    <tr><td>Pelkkä myynti</td><td class="num">0 %</td><td class="num">29,90</td><td class="num">—</td><td class="num">0</td></tr>
+    <tr><td>Karjatila</td><td class="num">69,0 %</td><td class="num">65,3</td><td class="num">+33,9</td><td class="num">33,9</td></tr>
+    <tr><td>Vihannestila</td><td class="num">40,9 %</td><td class="num">51,5</td><td class="num">+20,1</td><td class="num">20,1</td></tr>
+    <tr><td>Viljatila</td><td class="num">16,5 %</td><td class="num">39,5</td><td class="num">+8,1</td><td class="num">8,1</td></tr>
+    <tr><td>Pelkkä myynti</td><td class="num">0 %</td><td class="num">31,4</td><td class="num">—</td><td class="num">0</td></tr>
   </table>
 
   <div class="finding">
@@ -205,7 +207,7 @@ omakäyttöasteista   0,690 / 0,165  = 4,19    ← sama luku</pre>
 
   <div class="finding">
     <div class="finding-label">Tarkennus: kerroin on preemioiden suhde, ei arvojen suhde</div>
-    <p>Lukija, joka laskee 61,26 / 37,38, saa 1,64. Se ei ole CN-031:n väite. Kerroin lasketaan <strong>omakäytöstä syntyvästä lisäarvosta</strong>, kun pelkkä myynti on molempien lattia: 29,90 €/MWh on saatavissa ilman mitään omaa kuormaa, joten se ei ole kuormaprofiilin ansiota.</p>
+    <p>Lukija, joka laskee 65,3 / 39,5, saa 1,65. Se ei ole CN-031:n väite. Kerroin lasketaan <strong>omakäytöstä syntyvästä lisäarvosta</strong>, kun pelkkä myynti on molempien lattia: 31,40 €/MWh on saatavissa ilman mitään omaa kuormaa, joten se ei ole kuormaprofiilin ansiota.</p>
   </div>
 
   <div class="finding">
@@ -214,7 +216,7 @@ omakäyttöasteista   0,690 / 0,165  = 4,19    ← sama luku</pre>
       <tr><th class="num">KIILA €/MWh</th><th class="num">Karjatila</th><th class="num">Vihannestila</th><th class="num">Viljatila</th><th class="num">Kerroin</th></tr>
       <tr><td class="num">20,0</td><td class="num">13,80</td><td class="num">8,19</td><td class="num">3,29</td><td class="num">4,19</td></tr>
       <tr><td class="num">30,0</td><td class="num">20,69</td><td class="num">12,28</td><td class="num">4,94</td><td class="num">4,19</td></tr>
-      <tr><td class="num">45,5</td><td class="num">31,39</td><td class="num">18,62</td><td class="num">7,49</td><td class="num">4,19</td></tr>
+      <tr><td class="num">49,1</td><td class="num">33,88</td><td class="num">20,09</td><td class="num">8,10</td><td class="num">4,19</td></tr>
       <tr><td class="num">60,0</td><td class="num">41,39</td><td class="num">24,56</td><td class="num">9,88</td><td class="num">4,19</td></tr>
       <tr><td class="num">80,0</td><td class="num">55,19</td><td class="num">32,75</td><td class="num">13,17</td><td class="num">4,19</td></tr>
     </table>
@@ -238,11 +240,11 @@ omakäyttöasteista   0,690 / 0,165  = 4,19    ← sama luku</pre>
 
   <h2>§07 Herkkyys ja versiokorjaus</h2>
 
-  <p>Kertoimen herkkyys on käsitelty §05:ssä: se on nolla. Absoluuttiset arvot skaalautuvat lineaarisesti kiilan mukana, ja kiilan kaksi epävarminta erää (myyntimarginaali, tuotannon verkkopalvelumaksu) ovat yhteensä 4,5 €/MWh eli noin 10 % kiilasta.</p>
+  <p>Kertoimen herkkyys on käsitelty §05:ssä: se on nolla. Absoluuttiset arvot skaalautuvat lineaarisesti kiilan mukana, ja kiilan ainoa oletukseen perustuva erä (myyjän marginaali 3,0 €/MWh) on noin 6 % kiilasta.</p>
 
   <div class="finding">
     <div class="finding-label">Korjaus aiempaan lukuun: 4,42 → 4,19</div>
-    <p>Tämän muistion ensimmäinen versio käytti vältettynä kustannuksena vakiota 90 €/MWh ja jätti myyntipuolen tariffit huomiotta kokonaan. Vakio-oletus sekoitti hintavaikutuksen kertoimeen, koska todellinen vältetty kustannus on tuntikohtainen <code>p(t) + K_osto</code>. Molempien puolten kirjoittaminen auki poistaa hintatermin ja antaa kertoimeksi omakäyttöasteiden suhteen. Vanhat luvut 67,84 / 53,91 / 41,97 ja kerroin 4,42 korvautuvat luvuilla 61,26 / 48,51 / 37,38 ja kertoimella 4,19.</p>
+    <p>Tämän muistion ensimmäinen versio käytti vältettynä kustannuksena vakiota 90 €/MWh ja jätti myyntipuolen tariffit huomiotta kokonaan. Vakio-oletus sekoitti hintavaikutuksen kertoimeen, koska todellinen vältetty kustannus on tuntikohtainen <code>p(t) + K_osto</code>. Molempien puolten kirjoittaminen auki poistaa hintatermin ja antaa kertoimeksi omakäyttöasteiden suhteen. Vanhat luvut 67,84 / 53,91 / 41,97 ja kerroin 4,42 korvautuvat luvuilla 65,3 / 51,5 / 39,5 ja kertoimella 4,19. Versiossa 1.2 kiila päivitettiin vahvistetusta hinnastosta (41,4 €/MWh siirto, 0,00 snt/kWh syöttömaksu alle 1 MVA), mikä nosti KIILAn 45,5 → 49,1 €/MWh ja arvot vastaavasti; kerroin pysyi ennallaan.</p>
   </div>
 
   <h2>§08 Toistaminen</h2>
@@ -292,6 +294,7 @@ Tuotetut tiedostot:
 
 <strong>ACTION — What can be built:</strong>
 <a href="/papers/cn-031-sulkeutumiskoko.html" style="color:#8b2500;text-decoration:none">CN-031 — Sulkeutumiskoko</a> &nbsp;·&nbsp;
+<a href="/supplements/tn-026-kiilan-dynamiikka.html" style="color:#8b2500;text-decoration:none">TN-026 — Kiilan dynamiikka</a> &nbsp;·&nbsp;
 <a href="/supplements/tn-022-node-capex-model.html" style="color:#8b2500;text-decoration:none">TN-022 — CAPEX Model</a> &nbsp;·&nbsp;
 <a href="/tools/tn022-phase-diagram.html" style="color:#8b2500;text-decoration:none">Phase Diagram Tool</a>
 </div>
