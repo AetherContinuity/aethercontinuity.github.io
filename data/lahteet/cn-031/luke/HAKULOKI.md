@@ -1,5 +1,7 @@
 # Hakuloki — Luke, maa- ja puutarhatalouden energiankulutus
 
+(Finlex- ja eduskuntahaut: ks. ylätason README.md.)
+
 Haettu 22.12.2026 ACI PxWeb -proxyn kautta (`up=luke`, lisätty samana päivänä,
 AetherContinuity/aci-pxweb-proxy#1).
 
