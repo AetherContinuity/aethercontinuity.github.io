@@ -122,7 +122,14 @@ def process(path: Path, dates: dict, core: set | None = None) -> list[str]:
     if "</head>" not in src:
         return []
     head, rest = src.split("</head>", 1)
-    if re.search(r'http-equiv="refresh"|name="robots"\s+content="noindex', head, re.I):
+    # Ohitetaan uudelleenohjaustyngät ja sivut, joilla on oma robots-tagi.
+    # Skriptin itse lisäämä hakuytimen merkintä ei ole "oma": jos se
+    # laukaisisi tämän, kohdan 6 poistohaaraan ei koskaan päästäisi ja
+    # ytimeen lisätty sivu jäisi pysyvästi noindexiin.
+    if re.search(r'http-equiv="refresh"', head, re.I) or (
+        re.search(r'name="robots"\s+content="noindex', head, re.I)
+        and 'data-aci-core="0"' not in head
+    ):
         return []
     changes = []
 
