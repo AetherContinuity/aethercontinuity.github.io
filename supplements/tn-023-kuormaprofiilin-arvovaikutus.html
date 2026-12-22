@@ -73,8 +73,7 @@ code { font-family: var(--mono); font-size: 0.85em; background: var(--paper-2); 
   <div class="dih-meta">
     <strong>Päiväys</strong>2026-08-15
     <strong>Päivitetty</strong>2026-12-22
-    <strong>Versio</strong>v1.2
-    <strong>Versio</strong>v1.1
+    <strong>Versio</strong>v1.3
     <strong>Kieli</strong>Suomi
     <strong>Emopaperi</strong>CN-031
     <strong>Domain</strong>D-1
@@ -123,6 +122,9 @@ code { font-family: var(--mono); font-size: 0.85em; background: var(--paper-2); 
     <p>Omakäytön määritelmä <code>min(L(t), G(t))</code> olettaa, että voimala on <strong>saman verkkoliittymän takana</strong> kuin kuorma. Vain silloin ostokiila 46,1 €/MWh todella vältetään.</p>
     <p>Jos tuotanto on omalla liittymällään — peltoalueen voimala, osuuskunnan yhteinen laitos, hajautettu energiayhteisö — sähkö kulkee jakeluverkon kautta, siirtomaksu ja sähkövero maksetaan silti, eikä omakäyttöä synny mittarin mielessä. Tällöin arvo on <code>capture − K_myynti</code> riippumatta kuormaprofiilista, ja koko §05:n kerroin katoaa.</p>
     <p><strong>Liittymäraja on siis samalla tariffiraja.</strong> Tämä on CN-031:n mittakaavajaon taloudellinen ydin: kiila on olemassa tilan sisällä ja katoaa rajan yli.</p>
+    <p>Raja on myös oikeudellinen, ja se on juuri liikkunut. Laki sähkömarkkinalain muuttamisesta <strong>933/2025</strong> tuli voimaan 1.1.2026 (HE 45/2025 vp, EV 86/2025 vp). Sen 4 §:n mukaan luvanvaraista ei ole <q>erillisen linjan kautta tapahtuva sähkönjakelu erilliselle asiakkaalle, tuottajan ja sähköntoimittajan omiin tiloihin, tytäryrityksille tai asiakkaille tämän tai näiden sähkönkäyttökohteeseen tai suljettuun jakeluverkkoon</q>, ja 13 §:n 2 a kohta sallii saman linjan rakentamisen toisen vastuualueelle. Luvanvapaus ei riipu voimalaitoksen koosta.</p>
+    <p>Olennaista on, mitä luettelo kattaa ja mitä ei. Saman lain 4 b §:n mukaan <em>sähköntuotannon liittymisverkolla</em> tarkoitetaan verkkoa, jolla <q>kaksi tai useampi erillinen voimalaitoskokonaisuus liittyvät yhteisellä liittymällä</q> ja joka voi olla tuottajien itsensä määräysvallassa; sen kautta kulkeva sähkö on 4 §:n 4 kohdan nojalla luvanvapaata, kunhan sähköä ei toimiteta tukkuasiakkaille tai loppukäyttäjille. <strong>Tuotannon niputtaminen on siis nimenomaisesti sallittu, kulutuksen niputtaminen ei ole luettelossa lainkaan.</strong></p>
+    <p>Tämä on §03:n mitoitushavainnon vastapari, ja se on epäsymmetria eikä kielto. Useampi tila <em>saa</em> rakentaa yhdessä kaupallisen kokoluokan voimalan ja jakaa sen liittymän. Mutta koska sähköä ei saa sitä kautta toimittaa loppukäyttäjille, se menee verkkoon ja kukin tila ostaa sen takaisin täydellä tariffilla — eli juuri se kiila, jonka vuoksi oma tuotanto kannatti, katoaa. Laki tarjoaa siis reitin tekniseen kokoluokkaan hinnalla, joka poistaa taloudellisen perusteen. Epäselvässä tapauksessa 4 a § antaa mahdollisuuden hakea Energiavirastolta sitova ennakkotieto siitä, tarvitaanko sähköverkkolupaa.</p>
   </div>
 
   <h2>§02 Aineiston alkuperä ja käsittely</h2>
@@ -143,7 +145,7 @@ CF      ka 0,2552 · mediaani 0,2155 · min 0,0000 · max 0,7930</pre>
 
   <h2>§03 Kuormaprofiilit</h2>
 
-  <p>Profiilit ovat <strong>synteettisiä</strong>. Ne on määritelty eksplisiittisesti alla, jotta ne voidaan korvata mitatuilla profiileilla ilman muita muutoksia laskentaan.</p>
+  <p>Profiilien <strong>muoto</strong> on synteettinen ja määritelty eksplisiittisesti alla. Profiilien <strong>taso</strong> on v1.3:sta alkaen kalibroitu Luken tilastoon (ks. kalibrointilaatikko tämän pykälän lopussa); aiemmat versiot käyttivät myös tasolle arviota.</p>
 
   <h3>Karjatila (80 ey)</h3>
   <pre>L(t) = [25 + 5·cos(2π·(doy − 15)/365)] × d(t)
@@ -160,10 +162,45 @@ d(t) = 1,20  kun tunti ∈ [5,9) ∪ [15,19)     (lypsy)
 
   <table>
     <tr><th>Tila</th><th class="num">min kW</th><th class="num">ka kW</th><th class="num">max kW</th><th class="num">MWh/a</th></tr>
-    <tr><td>Karjatila</td><td class="num">18,4</td><td class="num">25,3</td><td class="num">36,0</td><td class="num">221,4</td></tr>
-    <tr><td>Vihannestila</td><td class="num">10,0</td><td class="num">18,9</td><td class="num">55,0</td><td class="num">164,8</td></tr>
-    <tr><td>Viljatila</td><td class="num">3,0</td><td class="num">6,7</td><td class="num">53,0</td><td class="num">58,6</td></tr>
+    <tr><td>Karjatila</td><td class="num">6,1</td><td class="num">8,4</td><td class="num">11,9</td><td class="num">73,2</td></tr>
+    <tr><td>Vihannestila</td><td class="num">1,8</td><td class="num">3,3</td><td class="num">9,7</td><td class="num">29,0</td></tr>
+    <tr><td>Viljatila</td><td class="num">0,5</td><td class="num">1,1</td><td class="num">8,5</td><td class="num">9,4</td></tr>
   </table>
+
+  <div class="finding">
+    <div class="finding-label">Kalibrointi Luken tilastoon (v1.3, 22.12.2026)</div>
+    <p>Versioon v1.2 asti myös kuormien <strong>taso</strong> oli arvio. Luken tilasto <em>Maa- ja puutarhatalouden energiankulutus</em> (2023) yhdessä yritysten lukumäärän kanssa antaa tilakohtaisen sähkönkulutuksen tuotantosuunnittain. Arviot olivat 3,0–6,2-kertaiset tilastoituun nähden:</p>
+    <table>
+      <tr><th>Profiili</th><th>Luken tuotantosuunta</th><th class="num">arvio MWh/a</th><th class="num">tilasto MWh/a</th><th class="num">suhde</th></tr>
+      <tr><td>Karjatila</td><td>Lypsykarjatalous</td><td class="num">221,4</td><td class="num">73,2</td><td class="num">3,02×</td></tr>
+      <tr><td>Vihannestila</td><td>Avomaan tuotanto</td><td class="num">164,8</td><td class="num">29,0</td><td class="num">5,68×</td></tr>
+      <tr><td>Viljatila</td><td>Viljanviljely</td><td class="num">58,6</td><td class="num">9,4</td><td class="num">6,21×</td></tr>
+    </table>
+    <p>Profiilit on skaalattu tilastoituun tasoon muotoa muuttamatta. Tilastoluku on keskiarvo kaikkien tuotantosuunnan tilojen yli, pienimmät mukaan lukien — ei siis investointia harkitseva tila. Hajontaa ei ole haettu, joten luvut kuvaavat massaa eivätkä marginaalia.</p>
+    <p><strong>Viljatilan taso on yhden vuoden luku, ja se heiluu.</strong> Tilastossa on vain vuodet 2020 ja 2023, ja viljanviljelyn sähkönkulutus putosi niiden välillä 36,5 prosenttia (202,8 → 128,8 GWh) samalla kun tilamäärä laski vain 6,9 prosenttia. Tilakohtainen luku on siis 13,8 MWh (2020) tai 9,4 MWh (2023), nimellistehona 6,2 tai 4,2 kW. Viljasato oli 2020 noin 104 ja 2023 noin 91 prosenttia yhdeksän vuoden keskiarvosta, mikä selittää erosta vain osan; kuivausenergia riippuu enemmän sadon kosteudesta kuin määrästä, eikä kosteus ole tässä aineistossa. Myös kuivausöljy (−22,3 %) ja moottoripolttoöljy (−7,7 %) laskivat, joten kyse ei ole polttoaineen vaihdosta. <em>Tämän muistion laskennassa käytetään vuotta 2023; viljatilan luvut on luettava kahden vuoden haarukkana, ei pisteenä.</em></p>
+    <p>Karjatilalla muutos on vastakkainen ja rakenteellinen: sähkö väheni 8,2 prosenttia mutta tilamäärä 21,2, joten tilakohtainen kulutus nousi 28,2:sta 32,8 kilowattiin kolmessa vuodessa. Se on keskittymistä, ei säätä.</p>
+  </div>
+
+  <div class="finding">
+    <div class="finding-label">Seuraus: tilan oma kuorma kantaa 3–33 kW tuulta</div>
+    <p>Kun voimala mitoitetaan niin että vuosituotanto vastaa tilan omaa sähkönkulutusta (<code>P = kulutus / ΣCF</code>, ΣCF = 2 229 kWh/kW), nimellisteho on tuotantosuunnittain:</p>
+    <table>
+      <tr><th>Tuotantosuunta</th><th class="num">tiloja</th><th class="num">sähkö MWh/a per tila</th><th class="num">nimellisteho kW</th></tr>
+      <tr><td>Kasvihuonetuotanto</td><td class="num">593</td><td class="num">828,2</td><td class="num">371,5</td></tr>
+      <tr><td>Sikatalous</td><td class="num">378</td><td class="num">180,4</td><td class="num">80,9</td></tr>
+      <tr><td>Siipikarjatalous</td><td class="num">369</td><td class="num">124,4</td><td class="num">55,8</td></tr>
+      <tr><td>Lypsykarjatalous</td><td class="num">4 226</td><td class="num">73,2</td><td class="num">32,8</td></tr>
+      <tr><td>Muu nautakarjatalous</td><td class="num">278</td><td class="num">38,3</td><td class="num">17,2</td></tr>
+      <tr><td>Sekamuotoinen tuotanto</td><td class="num">1 421</td><td class="num">32,3</td><td class="num">14,5</td></tr>
+      <tr><td>Avomaan tuotanto</td><td class="num">1 269</td><td class="num">29,0</td><td class="num">13,0</td></tr>
+      <tr><td>Naudanlihantuotanto</td><td class="num">2 538</td><td class="num">25,2</td><td class="num">11,3</td></tr>
+      <tr><td>Muu laidunkarja</td><td class="num">713</td><td class="num">10,8</td><td class="num">4,9</td></tr>
+      <tr><td>Viljanviljely</td><td class="num">13 645</td><td class="num">9,4</td><td class="num">4,2</td></tr>
+      <tr><td>Muu kasvinviljely</td><td class="num">16 841</td><td class="num">7,2</td><td class="num">3,2</td></tr>
+    </table>
+    <p>Vain kasvihuonetuotanto yltää kaupallisten tuulivoimaloiden kokoluokkaan. Viljanviljely ja muu kasvinviljely — 30 486 tilaa eli 72 % kaikista 42 271:stä — tukee 3–4 kilowattia, jonka kokoista tuulivoimalaa ei ole markkinoilla. Aurinkosähkö sen sijaan skaalautuu tähän kokoon ongelmitta, mikä on tämän mittauksen tuki CN-031 §02:n havainnolle: katolle asennettu aurinko sulkeutuu tilakoossa, tuuli ei.</p>
+    <p>Riippumaton vertailukohta: SAMKin Kokemäen case-tilalla pystypaneelien simuloinnissa noin 30 kW todettiin tilalle sopivaksi (omakäyttö ~80 % ilman varastoa). Tämän laskennan lypsykarjatilan mitoitus on 32,8 kW. Kaksi eri menetelmää, sama kokoluokka.</p>
+  </div>
 
   <h2>§04 Arvokaava</h2>
 
@@ -186,9 +223,9 @@ arvo (€/MWh) = ─────────────────────
 
   <table>
     <tr><th>Tila</th><th class="num">Omakäyttöaste s</th><th class="num">Arvo €/MWh</th><th class="num">Preemio</th><th class="num">s × KIILA</th></tr>
-    <tr><td>Karjatila</td><td class="num">69,0 %</td><td class="num">65,3</td><td class="num">+33,9</td><td class="num">33,9</td></tr>
-    <tr><td>Vihannestila</td><td class="num">40,9 %</td><td class="num">51,5</td><td class="num">+20,1</td><td class="num">20,1</td></tr>
-    <tr><td>Viljatila</td><td class="num">16,5 %</td><td class="num">39,5</td><td class="num">+8,1</td><td class="num">8,1</td></tr>
+    <tr><td>Karjatila</td><td class="num">29,0 %</td><td class="num">45,7</td><td class="num">+14,3</td><td class="num">14,3</td></tr>
+    <tr><td>Vihannestila</td><td class="num">11,5 %</td><td class="num">37,1</td><td class="num">+5,7</td><td class="num">5,7</td></tr>
+    <tr><td>Viljatila</td><td class="num">3,9 %</td><td class="num">33,3</td><td class="num">+1,9</td><td class="num">1,9</td></tr>
     <tr><td>Pelkkä myynti</td><td class="num">0 %</td><td class="num">31,4</td><td class="num">—</td><td class="num">0</td></tr>
   </table>
 
@@ -202,25 +239,38 @@ preemio = arvo − (capture − K_myynti) = s · KIILA</pre>
 
   <h3>Kerroin</h3>
 
-  <pre>preemioista        31,36 / 7,48   = 4,19
-omakäyttöasteista   0,690 / 0,165  = 4,19    ← sama luku</pre>
+  <pre>preemioista        14,25 / 1,90    = 7,50
+omakäyttöasteista   0,2903 / 0,0387 = 7,50    ← sama luku</pre>
 
   <div class="finding">
     <div class="finding-label">Tarkennus: kerroin on preemioiden suhde, ei arvojen suhde</div>
-    <p>Lukija, joka laskee 65,3 / 39,5, saa 1,65. Se ei ole CN-031:n väite. Kerroin lasketaan <strong>omakäytöstä syntyvästä lisäarvosta</strong>, kun pelkkä myynti on molempien lattia: 31,40 €/MWh on saatavissa ilman mitään omaa kuormaa, joten se ei ole kuormaprofiilin ansiota.</p>
+    <p>Lukija, joka laskee 45,7 / 33,3, saa 1,37. Se ei ole CN-031:n väite. Kerroin lasketaan <strong>omakäytöstä syntyvästä lisäarvosta</strong>, kun pelkkä myynti on molempien lattia: 31,40 €/MWh on saatavissa ilman mitään omaa kuormaa, joten se ei ole kuormaprofiilin ansiota.</p>
   </div>
 
   <div class="finding">
     <div class="finding-label">Kerroin ei riipu yhdestäkään tariffioletuksesta</div>
     <table>
       <tr><th class="num">KIILA €/MWh</th><th class="num">Karjatila</th><th class="num">Vihannestila</th><th class="num">Viljatila</th><th class="num">Kerroin</th></tr>
-      <tr><td class="num">20,0</td><td class="num">13,80</td><td class="num">8,19</td><td class="num">3,29</td><td class="num">4,19</td></tr>
-      <tr><td class="num">30,0</td><td class="num">20,69</td><td class="num">12,28</td><td class="num">4,94</td><td class="num">4,19</td></tr>
-      <tr><td class="num">49,1</td><td class="num">33,88</td><td class="num">20,09</td><td class="num">8,10</td><td class="num">4,19</td></tr>
-      <tr><td class="num">60,0</td><td class="num">41,39</td><td class="num">24,56</td><td class="num">9,88</td><td class="num">4,19</td></tr>
-      <tr><td class="num">80,0</td><td class="num">55,19</td><td class="num">32,75</td><td class="num">13,17</td><td class="num">4,19</td></tr>
+      <tr><td class="num">20,0</td><td class="num">5,81</td><td class="num">2,31</td><td class="num">0,77</td><td class="num">7,50</td></tr>
+      <tr><td class="num">30,0</td><td class="num">8,71</td><td class="num">3,46</td><td class="num">1,16</td><td class="num">7,50</td></tr>
+      <tr><td class="num">49,1</td><td class="num">14,25</td><td class="num">5,66</td><td class="num">1,90</td><td class="num">7,50</td></tr>
+      <tr><td class="num">60,0</td><td class="num">17,42</td><td class="num">6,92</td><td class="num">2,32</td><td class="num">7,50</td></tr>
+      <tr><td class="num">80,0</td><td class="num">23,23</td><td class="num">9,23</td><td class="num">3,10</td><td class="num">7,50</td></tr>
     </table>
-    <p>Kiilan koko määrää preemion suuruuden, ei tilatyyppien suhdetta. <strong>Kerroin 4,19 on kahden mitatun omakäyttöasteen suhde eikä sisällä yhtään hinta- tai tariffioletusta.</strong> Se on tämän tuloksen vahvin mahdollinen muoto.</p>
+    <p>Kiilan koko määrää preemion suuruuden, ei tilatyyppien suhdetta. <strong>Kerroin 7,50 on kahden omakäyttöasteen suhde eikä sisällä yhtään hinta- tai tariffioletusta.</strong> Kuormatasosta se sen sijaan riippuu, ks. seuraava laatikko — se on tämän tuloksen olennaisin rajaus.</p>
+  </div>
+
+  <div class="finding">
+    <div class="finding-label">Mutta kerroin riippuu kuormatasosta — kahden skenaarion ero</div>
+    <p>Tämä laskenta käyttää <strong>kiinteää 100 kW:n voimalaa</strong> kaikille tilatyypeille (§01). Silloin omakäyttöaste riippuu siitä, kuinka suuri kuorma on suhteessa tuotantoon, eli kuormatasosta — ei pelkästä muodosta.</p>
+    <table>
+      <tr><th>Skenaario</th><th class="num">Karjatila</th><th class="num">Vihannestila</th><th class="num">Viljatila</th><th class="num">Kerroin</th></tr>
+      <tr><td>A. energiatasapainotettu <code>P = kulutus / ΣCF</code></td><td class="num">0,693</td><td class="num">0,491</td><td class="num">0,412</td><td class="num">1,68</td></tr>
+      <tr><td>B. kiinteä 100 kW, arvioitu taso (v1.2)</td><td class="num">0,690</td><td class="num">0,409</td><td class="num">0,165</td><td class="num">4,19</td></tr>
+      <tr><td>B. kiinteä 100 kW, Luke-taso (v1.3)</td><td class="num">0,290</td><td class="num">0,115</td><td class="num">0,039</td><td class="num">7,50</td></tr>
+    </table>
+    <p>Skenaariossa A tuotanto skaalautuu kuorman mukana, jolloin omakäyttöaste on <strong>mittakaavariippumaton</strong>: se on sama arvioidulla ja tilastoidulla tasolla, ja kerroin 1,68 on puhtaasti muodon ominaisuus. Skenaariossa B taso ratkaisee, ja kolminkertainen tasovirhe siirtyi suoraan kertoimeen.</p>
+    <p><strong>Kumpi luku on oikea, riippuu kysymyksestä.</strong> Jos kysytään miten tilatyypin kuormamuoto vaikuttaa oman voimalan arvoon, vastaus on 1,68. Jos kysytään miten saman kokoinen voimala käyttäytyy eri tilatyypeillä, vastaus on 7,50. CN-031 esittää jälkimmäisen, ja §03:n mitoitustaulukko kertoo miksi se on käytännössä teoreettinen: 100 kW:n voimala on 3–24-kertainen siihen nähden mitä tilan oma kulutus kantaa.</p>
   </div>
 
   <h2>§06 Havainto: omakäyttö heikentää jäännöksen capture-hintaa</h2>
@@ -229,9 +279,9 @@ omakäyttöasteista   0,690 / 0,165  = 4,19    ← sama luku</pre>
 
   <table>
     <tr><th>Tila</th><th class="num">Myydyn capture</th><th class="num">Koko capture</th><th class="num">Ero</th></tr>
-    <tr><td>Karjatila</td><td class="num">18,57</td><td class="num">34,40</td><td class="num">−15,83</td></tr>
-    <tr><td>Vihannestila</td><td class="num">28,90</td><td class="num">34,40</td><td class="num">−5,49</td></tr>
-    <tr><td>Viljatila</td><td class="num">32,51</td><td class="num">34,40</td><td class="num">−1,89</td></tr>
+    <tr><td>Karjatila</td><td class="num">27,81</td><td class="num">34,40</td><td class="num">−6,59</td></tr>
+    <tr><td>Vihannestila</td><td class="num">32,94</td><td class="num">34,40</td><td class="num">−1,46</td></tr>
+    <tr><td>Viljatila</td><td class="num">33,81</td><td class="num">34,40</td><td class="num">−0,59</td></tr>
   </table>
 
   <p>Mekanismi: omakäyttö toteutuu tunneilla, joilla tuotanto on kuormaa pienempi — eli matalan tuulen tunneilla, joilla hinta on korkea. Ylijäämäksi jää tuulisia tunteja, joilla hinta on matala. <strong>Omakäyttö poimii arvokkaimmat tunnit ja jättää halvimmat myytäväksi.</strong></p>
@@ -240,11 +290,18 @@ omakäyttöasteista   0,690 / 0,165  = 4,19    ← sama luku</pre>
 
   <h2>§07 Herkkyys ja versiokorjaus</h2>
 
-  <p>Kertoimen herkkyys on käsitelty §05:ssä: se on nolla. Absoluuttiset arvot skaalautuvat lineaarisesti kiilan mukana, ja kiilan ainoa oletukseen perustuva erä (myyjän marginaali 3,0 €/MWh) on noin 6 % kiilasta.</p>
+  <p>Kertoimen herkkyys <em>tariffioletuksille</em> on käsitelty §05:ssä: se on nolla. Absoluuttiset arvot skaalautuvat lineaarisesti kiilan mukana, ja kiilan ainoa oletukseen perustuva erä (myyjän marginaali 3,0 €/MWh) on noin 6 % kiilasta. Kuormatasolle kerroin sen sijaan on herkkä — v1.3:n korjaus syntyi juuri siitä, ja §05:n viimeinen laatikko erottaa herkän ja herkistymättömän skenaarion toisistaan.</p>
 
   <div class="finding">
     <div class="finding-label">Korjaus aiempaan lukuun: 4,42 → 4,19</div>
     <p>Tämän muistion ensimmäinen versio käytti vältettynä kustannuksena vakiota 90 €/MWh ja jätti myyntipuolen tariffit huomiotta kokonaan. Vakio-oletus sekoitti hintavaikutuksen kertoimeen, koska todellinen vältetty kustannus on tuntikohtainen <code>p(t) + K_osto</code>. Molempien puolten kirjoittaminen auki poistaa hintatermin ja antaa kertoimeksi omakäyttöasteiden suhteen. Vanhat luvut 67,84 / 53,91 / 41,97 ja kerroin 4,42 korvautuvat luvuilla 65,3 / 51,5 / 39,5 ja kertoimella 4,19. Versiossa 1.2 kiila päivitettiin vahvistetusta hinnastosta (41,4 €/MWh siirto, 0,00 snt/kWh syöttömaksu alle 1 MVA), mikä nosti KIILAn 45,5 → 49,1 €/MWh ja arvot vastaavasti; kerroin pysyi ennallaan.</p>
+  </div>
+
+  <div class="finding">
+    <div class="finding-label">Korjaus aiempaan lukuun: 4,19 → 7,50 (v1.3, 22.12.2026)</div>
+    <p>Versioon v1.2 asti kuormien taso oli arvio, jota ei ollut verrattu tilastoon. Luken tilastoon kalibroituna arviot olivat 3,0–6,2-kertaiset (§03). Koska tämä laskenta käyttää kiinteää 100 kW:n voimalaa, tasovirhe siirtyi suoraan omakäyttöasteisiin ja niiden kautta kertoimeen.</p>
+    <p>Virheen alkuperä on nimettävissä: profiilit kirjoitettiin kuormamuodon tutkimiseksi, ja taso valittiin sen mukana ilman erillistä perustetta. Muoto tarkistettiin, tasoa ei. Energiatasapainotettu skenaario, jossa tasolla ei ole merkitystä, oli laskettu jo v1.0:ssa mutta jäi raportoimatta — jos se olisi raportoitu rinnalla, ero olisi paljastunut heti.</p>
+    <p>Johtopäätöksen suunta vahvistui korjauksessa: omakäytön preemio on pienempi ja tilatyyppien ero suurempi kuin aiemmin esitettiin.</p>
   </div>
 
   <h2>§08 Toistaminen</h2>
@@ -256,11 +313,18 @@ omakäyttöasteista   0,690 / 0,165  = 4,19    ← sama luku</pre>
 
 Tuotetut tiedostot:
    audit_tuntiaineisto.csv   8 735 riviä · kuormat, CF, tuotanto, hinta
-   audit_hajotelma.csv       §05:n taulukko</pre>
+   audit_hajotelma.csv       §05:n taulukko
+
+4. luke_kalibrointi.py   §03:n kalibrointi ja mitoitustaulukko
+   riippuvuudet: vain standardikirjasto</pre>
+
+  <p>Lähdeaineisto ja tarkisteet on arkistoitu repoon: <code>data/lahteet/cn-031/</code> sisältää Luken PxWeb-haut sellaisenaan, hakulokin, tuntiaineiston ja kalibrointiskriptin, sekä SHA-256-tarkisteet tiedostoittain.</p>
 
   <h2>§09 Rajoitteet</h2>
 
-  <p><strong>Kuormaprofiilit ovat synteettisiä.</strong> Tämä on laskennan merkittävin rajoite. Tuotanto- ja hinta-aineisto on todellista ja tarkistettavissa; kuormat ovat §03:n mukaisia oletuksia.</p>
+  <p><strong>Kuormaprofiilien muoto on synteettinen.</strong> Tämä on laskennan merkittävin rajoite. Tuotanto- ja hinta-aineisto on todellista ja tarkistettavissa, ja v1.3:sta alkaen myös kuormien <em>taso</em> on tilastoitu (§03) — mutta tuntijakauma on yhä §03:n kaavojen mukainen oletus.</p>
+
+  <p><strong>Taso on keskiarvo, ei tyypillinen investoija.</strong> Luken tilastoluku on kaikkien tuotantosuunnan tilojen keskiarvo, pienimmät mukaan lukien. Voimalaa harkitseva tila on keskimääräistä suurempi, joten §05:n omakäyttöasteet ovat tällaiselle tilalle aliarvio. Hajontaa ei ole haettu.</p>
 
   <p><strong>Kansallinen tuulimuoto yhden kohteen sijasta.</strong> Aggregaatti on spatiaalisesti tasoitettu. Yksittäisellä voimalalla olisi enemmän nollatunteja ja enemmän täystunteja, mikä laskisi omakäyttöastetta. Esitetyt luvut ovat siis omakäytölle <em>optimistisia</em>.</p>
 
@@ -274,7 +338,8 @@ Tuotetut tiedostot:
 
   <div class="finding">
     <div class="finding-label">Millä havainnolla tämä muistio päivitetään</div>
-    <p>Yhden todellisen tilan mitattu sähköliittymätason tuntikulutus vuoden ajalta, verrattuna §03:n synteettiseen profiiliin samalle tilatyypille. Jos mitattu omakäyttöaste poikkeaa lasketusta enemmän kuin ±10 prosenttiyksikköä, §05:n luvut lasketaan uudelleen. Jos tilatyyppien <em>järjestys</em> muuttuu, CN-031:n keskeinen väite on kumottu ja paperi on vedettävä takaisin.</p>
+    <p>Yhden todellisen tilan mitattu sähköliittymätason tuntikulutus vuoden ajalta, verrattuna §03:n synteettiseen muotoon samalle tilatyypille ja skaalattuna saman tilan omaan vuosikulutukseen. Jos mitattu omakäyttöaste poikkeaa lasketusta enemmän kuin ±10 prosenttiyksikköä, §05:n luvut lasketaan uudelleen. Jos tilatyyppien <em>järjestys</em> muuttuu, CN-031:n keskeinen väite on kumottu ja paperi on vedettävä takaisin.</p>
+    <p>Kolmas revisioehto: jos Luken tilastosta tai muusta lähteestä saadaan tilakohtaisen sähkönkulutuksen <em>hajonta</em> tuotantosuunnittain, §03:n mitoitustaulukko lasketaan uudelleen ylemmällä desiilillä keskiarvon sijaan. Keskiarvo kuvaa massaa; investointipäätös tehdään jakauman yläpäässä.</p>
     <p>Toinen revisioehto: jos yksittäisen kohteen mitattu tuulisarja antaa olennaisesti eri omakäyttöasteen kuin kansallinen aggregaatti, §09:n toinen rajoite on kvantifioitava ja luvut korjattava alaspäin.</p>
   </div>
 

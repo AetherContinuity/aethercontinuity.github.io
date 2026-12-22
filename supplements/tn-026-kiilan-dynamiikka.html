@@ -71,7 +71,7 @@ code { font-family: var(--mono); font-size: 0.85em; background: var(--paper-2); 
   </div>
   <div class="dih-meta">
     <strong>Päiväys</strong>2026-12-22
-    <strong>Versio</strong>v1.1
+    <strong>Versio</strong>v1.2
     <strong>Emopaperi</strong>CN-031
     <strong>Domain</strong>D-1
   </div>
@@ -88,9 +88,9 @@ code { font-family: var(--mono); font-size: 0.85em; background: var(--paper-2); 
   <h2>§01 Lähtöarvot</h2>
 
   <pre>Omakäyttöasteet (100 kW voimala, tuntitason kohtaanto):
-  Karjatila     s = 0,690
-  Vihannestila  s = 0,409
-  Viljatila     s = 0,165
+  Karjatila     s = 0,290
+  Vihannestila  s = 0,115
+  Viljatila     s = 0,039
 
 KIILA, Savon Voima Verkko 1.6.2026, alv 0 % = 49,1 €/MWh
   ostopuoli    41,4 siirto + 0,76 sähkövero II + 3,9 marginaali = 46,1
@@ -104,6 +104,11 @@ Tuotannon verkkopalvelu, alle 1 MVA jakeluverkossa: 0,00 snt/kWh</pre>
     <p>Versio 1.0 oletti myyntipuolelle 1,5 €/MWh tuotannon verkkopalvelumaksua. Vahvistetun hinnaston mukaan alle 1 MVA:n voimalaitokselle jakeluverkossa se on <strong>0,00 snt/kWh</strong>. Myyntikiila on siis pelkkä myyjän marginaali, ja KIILA nousee 45,5:stä 49,1 €/MWh:iin. Kerroin tilatyyppien välillä (4,19) ei muutu, koska se ei riipu kiilasta.</p>
   </div>
 
+  <div class="finding">
+    <div class="finding-label">Korjaus v1.2 — omakäyttöasteet kalibroitu</div>
+    <p>Versiot 1.0 ja 1.1 käyttivät omakäyttöasteita 0,690 / 0,409 / 0,165. Ne perustuivat kuormatasoihin, joita ei ollut verrattu tilastoon; Luken tilastoon kalibroituna arviot olivat 3,0–6,2-kertaiset. Korjatut arvot ovat 0,290 / 0,115 / 0,039 ja kerroin 4,19 → 7,50. Kaikki tämän muistion preemiot skaalautuvat suoraan näiden mukana, koska <code>preemio = s · KIILA</code>; kiilan arvot ja §05:n suhde 3,4 eivät muutu lainkaan, koska ne eivät riipu omakäyttöasteesta. Lähde ja virheen alkuperä: <a href="/supplements/tn-023-kuormaprofiilin-arvovaikutus.html" style="color:#8b2500;text-decoration:none">TN-023</a> §03 ja §07.</p>
+  </div>
+
   <h2>§02 Kiila kasvaa siirtomaksujen myötä</h2>
 
   <p>PKS Sähkönsiirto on arvioinut, että toimitusvarmuusvaatimusten täyttäminen nykyisessä muodossaan voisi nostaa siirtomaksuja pitkällä aikavälillä yli 83 prosenttia. Luku on ehdollinen skenaario ja samalla neuvotteluasema — yhtiö esittää määräajan siirtoa 2036:sta 2044:ään ja katkojen sallitun keston nostoa maaseudulla 36:sta 72 tuntiin. Suunta on silti riippumaton luvusta: Fingrid nostaa kantaverkkomaksuja 4 % vuoden 2027 alusta, ja Omakotiliiton selvityksen mukaan 38 jakeluverkkoyhtiötä 77:stä oli jo nostanut perusmaksuaan.</p>
@@ -112,12 +117,12 @@ Tuotannon verkkopalvelu, alle 1 MVA jakeluverkossa: 0,00 snt/kWh</pre>
 
   <table>
     <tr><th>Skenaario</th><th class="num">Siirto</th><th class="num">KIILA</th><th class="num">Karjatila</th><th class="num">Vihannestila</th><th class="num">Viljatila</th></tr>
-    <tr><td>Nykyinen</td><td class="num">41,4</td><td class="num">49,1</td><td class="num">33,9</td><td class="num">20,1</td><td class="num">8,1</td></tr>
-    <tr><td>+42 % (puolet skenaariosta)</td><td class="num">58,8</td><td class="num">66,5</td><td class="num">45,9</td><td class="num">27,2</td><td class="num">11,0</td></tr>
-    <tr><td>+83 % (täysi skenaario)</td><td class="num">75,8</td><td class="num">83,5</td><td class="num">57,6</td><td class="num">34,2</td><td class="num">13,8</td></tr>
+    <tr><td>Nykyinen</td><td class="num">41,4</td><td class="num">49,1</td><td class="num">14,3</td><td class="num">5,7</td><td class="num">1,9</td></tr>
+    <tr><td>+42 % (puolet skenaariosta)</td><td class="num">58,8</td><td class="num">66,5</td><td class="num">19,3</td><td class="num">7,7</td><td class="num">2,6</td></tr>
+    <tr><td>+83 % (täysi skenaario)</td><td class="num">75,8</td><td class="num">83,5</td><td class="num">24,2</td><td class="num">9,6</td><td class="num">3,2</td></tr>
   </table>
 
-  <p>Preemio kasvaa lineaarisesti kiilan mukana, koska <code>s</code> on tariffista riippumaton. Karjatilalla täysi skenaario nostaa omakäytön arvoa 33,9 → 57,6 €/MWh eli 70 prosenttia.</p>
+  <p>Preemio kasvaa lineaarisesti kiilan mukana, koska <code>s</code> on tariffista riippumaton. Karjatilalla täysi skenaario nostaa omakäytön arvoa 14,3 → 24,2 €/MWh eli 70 prosenttia.</p>
 
   <div class="finding">
     <div class="finding-label">Takaisinkytkentä</div>
@@ -131,7 +136,7 @@ Tuotannon verkkopalvelu, alle 1 MVA jakeluverkossa: 0,00 snt/kWh</pre>
 
   <pre>preemio = s · KIILA        ei sisällä p(t):tä lainkaan</pre>
 
-  <p>Tämä on laskennan vahvin yksittäinen ominaisuus. Kerroin tilatyyppien välillä (4,19) pätee millä tahansa hintatasolla, millä tahansa volatiliteetilla ja millä tahansa tariffilla — se on kahden mitatun omakäyttöasteen suhde eikä mitään muuta.</p>
+  <p>Tämä on laskennan vahvin yksittäinen ominaisuus. Kerroin tilatyyppien välillä (7,50) pätee millä tahansa hintatasolla, millä tahansa volatiliteetilla ja millä tahansa tariffilla — se on kahden mitatun omakäyttöasteen suhde eikä mitään muuta.</p>
 
   <h2>§04 Mutta kiila ei anna suojaa hintapiikeiltä</h2>
 
@@ -158,12 +163,12 @@ Tuotannon verkkopalvelu, alle 1 MVA jakeluverkossa: 0,00 snt/kWh</pre>
   <p>Siirtomaksun energiaosa laskee jännitetason noustessa, koska suurempi asiakas käyttää vähemmän verkkoa per siirretty kilowattitunti. Luvut ovat Savon Voima Verkon vahvistetusta hinnastosta (voimassa 1.6.2026, alv 0 %), ja siirtomaksu on painotettu karjatilan oman kulutusprofiilin mukaan tuntitasolla — eli kausi- ja aikaporrastus on laskettu eikä arvioitu:</p>
 
   <table>
-    <tr><th>Tuote</th><th class="num">Siirto</th><th class="num">KIILA</th><th class="num">Preemio (s = 0,690)</th></tr>
-    <tr><td>Yleissähkö (pienjännite)</td><td class="num">41,4</td><td class="num">49,1</td><td class="num">33,9</td></tr>
-    <tr><td>Pj-tehosähkö 1</td><td class="num">25,2</td><td class="num">32,8</td><td class="num">22,6</td></tr>
-    <tr><td>Kj-tehosähkö 1 (20 kV)</td><td class="num">23,0</td><td class="num">30,7</td><td class="num">21,2</td></tr>
-    <tr><td>Kj-tehosähkö 3 (suuri)</td><td class="num">8,8</td><td class="num">16,5</td><td class="num">11,4</td></tr>
-    <tr><td>Sj-tehosähkö 110 kV</td><td class="num">6,8</td><td class="num">14,4</td><td class="num">9,9</td></tr>
+    <tr><th>Tuote</th><th class="num">Siirto</th><th class="num">KIILA</th><th class="num">Preemio (s = 0,290)</th></tr>
+    <tr><td>Yleissähkö (pienjännite)</td><td class="num">41,4</td><td class="num">49,1</td><td class="num">14,3</td></tr>
+    <tr><td>Pj-tehosähkö 1</td><td class="num">25,2</td><td class="num">32,8</td><td class="num">9,5</td></tr>
+    <tr><td>Kj-tehosähkö 1 (20 kV)</td><td class="num">23,0</td><td class="num">30,7</td><td class="num">8,9</td></tr>
+    <tr><td>Kj-tehosähkö 3 (suuri)</td><td class="num">8,8</td><td class="num">16,5</td><td class="num">4,8</td></tr>
+    <tr><td>Sj-tehosähkö 110 kV</td><td class="num">6,8</td><td class="num">14,4</td><td class="num">4,2</td></tr>
   </table>
 
   <p>Yleissähkön kiila on <strong>3,4-kertainen</strong> 110 kilovoltin liittymään verrattuna. Versio 1.0 arvioi suhteeksi 3,3 pelkistä suuruusluokista; vahvistettu hinnasto antaa 3,4, joten arvio osui.</p>
