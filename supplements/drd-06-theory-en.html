@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex" data-aci-core="0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WP 2026-06 — C2-CI Nonlinear Dynamics — Aether Continuity Institute</title>
-<meta name="description" content="Theory note establishing the mathematical basis for bifurcation in C2-CI degradation. Derives the critical adversary tempo threshold AT_c, analyses saddle-node bifurcation, and demonstrates hysteresis asymmetry. DRD Series Paper VI.">
+<meta name="description" content="Corrected C2-CI dynamics. The positive equilibrium approaches zero continuously. The scalar model gives a stability threshold and critical slowing down.">
 <style>
 :root {
   --ink: #0e0d0b; --paper: #f5f0e8; --paper-2: #ede7d8; --paper-3: #e4dccb;
@@ -70,7 +70,7 @@ ul.body-list li { font-size: 0.95rem; line-height: 1.8; color: #2a2520; margin-b
     "@context": "https://schema.org",
     "@type": "ScholarlyArticle",
     "headline": "WP 2026-06 — C2-CI Nonlinear Dynamics — Aether Continuity Institute",
-    "description": "Theory note establishing the mathematical basis for bifurcation in C2-CI degradation. Derives the critical adversary tempo threshold AT_c, analyses saddle-node bifurcation, and demonstrates hysteresis",
+    "description": "Corrected C2-CI dynamics. The positive equilibrium approaches zero continuously. The scalar model gives a stability threshold and critical slowing down.",
     "author": {"@type": "Organization", "name": "Aether Continuity Institute"},
     "publisher": {"@type": "Organization", "name": "ACI", "url": "https://aethercontinuity.org"},
     "url": "https://aethercontinuity.org/supplements/drd-06-theory-en.html",
@@ -80,7 +80,7 @@ ul.body-list li { font-size: 0.95rem; line-height: 1.8; color: #2a2520; margin-b
 
   <!-- Open Graph -->
   <meta property="og:title" content="WP 2026-06 — C2-CI Nonlinear Dynamics — Aether Continuity Institute" />
-  <meta property="og:description" content="Theory note establishing the mathematical basis for bifurcation in C2-CI degradation. Derives the critical adversary tempo threshold AT_c, analyses saddle-node bifurcation, and demonstrates hystere..." />
+  <meta property="og:description" content="Corrected C2-CI dynamics. The positive equilibrium approaches zero continuously. The scalar model gives a stability threshold and critical slowing down." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://aethercontinuity.org/supplements/drd-06-theory-en.html" />
   <meta property="og:site_name" content="Aether Continuity Institute" />
@@ -88,7 +88,7 @@ ul.body-list li { font-size: 0.95rem; line-height: 1.8; color: #2a2520; margin-b
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Report",
     "name":"WP 2026-06 — C2-CI Nonlinear Dynamics — Aether Continuity Institute",
-    "description":"Theory note establishing the mathematical basis for bifurcation in C2-CI degradation. Derives the critical adversary tempo threshold AT_c, analyses saddle-node bifurcation, and demonstrates hystere...",
+    "description":"Corrected C2-CI dynamics. The positive equilibrium approaches zero continuously. The scalar model gives a stability threshold and critical slowing down.",
     "url":"https://aethercontinuity.org/supplements/drd-06-theory-en.html",
     "creator":{"@type":"Organization","name":"Aether Continuity Institute","url":"https://aethercontinuity.org"},
     "publisher":{"@type":"Organization","name":"Aether Continuity Institute"},
@@ -105,7 +105,7 @@ ul.body-list li { font-size: 0.95rem; line-height: 1.8; color: #2a2520; margin-b
 <div class="dih">
   <div class="dih-left">
     <span class="dih-institute">Aether Continuity Institute</span>
-    <span class="dih-series">Distributed Resilience Doctrine · <span class="series-accent">Paper VI of VII</span></span>
+    <span class="dih-series">Distributed Resilience Doctrine · <span class="series-accent">Paper VI</span></span>
   </div>
   <div class="dih-right">
     <div class="dih-meta">
@@ -126,16 +126,16 @@ ul.body-list li { font-size: 0.95rem; line-height: 1.8; color: #2a2520; margin-b
   <div class="title-block">
     <div class="paper-label">WP 2026-06 · Theory Note · Distributed Resilience Doctrine Series</div>
     <h1 class="paper-title">Nonlinear Dynamics and Phase Transitions in C2-CI Structure</h1>
-    <p class="paper-subtitle">Why command-and-control continuity does not degrade linearly — a mathematical derivation</p>
+<p class="paper-subtitle">A continuous stability threshold in a scalar model of command continuity</p>
     <div class="citation-box">
-      ACI Defence Studies Working Paper Series · No. 2026-06 · February 2026 · Theory Note — sixth paper in the DRD series
+      ACI Defence Studies Working Paper Series · No. 2026-06 · February 2026 · Theory Note — sixth paper in the DRD series · Correction 1.1 · 23 December 2026
     </div>
   </div>
 
   <div class="abstract-block">
     <div class="abstract-label">Abstract</div>
-    <p class="abstract-text">This theory note establishes a mathematically rigorous foundation for a claim that has appeared in earlier papers as intuition: C2-CI does not degrade linearly as stress increases, but undergoes bifurcation — a phase transition — in which the system moves abruptly from a functional to a non-functional state. The paper derives a differential-equation-based state evolution model, defines the critical threshold condition AT_c = √(R/(1+α)), analyses the bifurcation as saddle-node type, and demonstrates that recovery requires substantially more resources than reaching the collapse threshold. The result has a direct design implication: preventive construction is asymmetrically more effective than reactive restoration.</p>
-    <p class="keywords">Keywords: bifurcation theory · nonlinear dynamics · phase transition · C2-CI · distributed resilience · hysteresis · critical threshold</p>
+<p class="abstract-text">The model has a threshold at AT_c = √(R/(1+α)). As constant pressure rises towards that threshold, the positive equilibrium tends continuously to zero and local recovery slows. The equation gives no separate threshold for recovery.</p>
+<p class="keywords">Keywords: nonlinear dynamics · C2-CI · transcritical bifurcation · critical slowing down</p>
   </div>
 
   <div class="section">
@@ -143,11 +143,8 @@ ul.body-list li { font-size: 0.95rem; line-height: 1.8; color: #2a2520; margin-b
       <span class="section-num">01</span>
       <h2 class="section-title">Introduction and Motivation</h2>
     </div>
-    <p>The preceding papers in this series constructed the C2-CI concept, identified its component hierarchy, addressed organisational resilience, and operationalised C2-CI measurement. Throughout these papers a recurring assumption has appeared: system degradation is not a linear process. This claim has been treated as narrative assertion rather than mathematical demonstration.</p>
-    <p>This theory note corrects that gap. The objective is threefold: to derive a dynamic state model in which C2-CI is the solution of a differential equation; to demonstrate that the model exhibits bifurcation when adversary tempo exceeds a critical value; and to analyse hysteresis — recovery from collapse requires more resources than preventing collapse.</p>
-    <div class="callout">
-      <p>Claim 1: C2 collapse can occur abruptly and unpredictably even from moderate stress, once it reaches a critical level. Claim 2: Preventive construction is asymmetrically more effective than reactive restoration.</p>
-    </div>
+<div class="callout"><p><strong>Correction · 23 December 2026.</strong> We retain the equation and withdraw the earlier claims of a saddle-node, an abrupt equilibrium jump, hysteresis and a proven cost advantage for prevention. Sections 3–7 explain the correction. <a href="https://github.com/AetherContinuity/aethercontinuity.github.io/blob/5b9d38ab34f1fda687690dc0ab6e520f2d880520/supplements/drd-06-theory-en.html">Previous text</a></p></div>
+<p>This note asks how a stylised measure of continuity changes as pressure rises. The state variable is a model construct. Equating it to an exercise score would require an observation model and independent calibration.</p>
   </div>
 
   <div class="section">
@@ -178,124 +175,35 @@ ul.body-list li { font-size: 0.95rem; line-height: 1.8; color: #2a2520; margin-b
     <p>The parameter α captures the degree of coupling between system components. High α indicates that local failures propagate as chain reactions — consistent with centralised C2 architectures. Low α indicates modular independence — the design target of distributed architectures.</p>
   </div>
 
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">03</span>
-      <h2 class="section-title">Equilibria and Bifurcation Analysis</h2>
-    </div>
+<div class="section">
+<div class="section-header"><span class="section-num">03</span><h2 class="section-title">Equilibria and the threshold</h2></div>
+<p>Hold R &gt; 0, α ≥ 0 and AT ≥ 0 constant. Use a common time scale for R and AT². Write q = AT², a = R − (1 + α)q and b = R − αq.</p>
+<div class="formula-block">dΦ/dt = Φ(a − bΦ) &nbsp; · &nbsp; b = a + q</div>
+<p>The interval [0,1] is invariant. The derivative vanishes at zero and equals −q at one. For a &gt; 0 the second equilibrium Φ* = a/b lies in (0,1]. Its linearisation has slope −a, while the slope at zero is a. Every positive initial state approaches Φ*.</p>
+<p>At q = R/(1+α), b = R/(1+α) &gt; 0. Hence Φ* tends continuously to zero as AT approaches AT_c = √(R/(1+α)) from below. For a &lt; 0 the factor a − bΦ = a(1 − Φ) − qΦ is negative throughout (0,1], even when b vanishes or changes sign. Zero is then the only physical equilibrium.</p>
+</div>
 
-    <h3 class="subsection">Critical Threshold</h3>
-    <div class="formula-block">
-      <div class="formula-label">Central Result</div>
-      <strong>AT_c = √(R / (1 + α))</strong><br><br>
-      When AT &lt; AT_c: the system has a functional equilibrium Φ* &gt; 0<br>
-      When AT &gt; AT_c: the only equilibrium is Φ* = 0 (collapse)<br><br>
-      Non-trivial equilibrium: Φ* = 1 − AT² / (R − α · AT²)
-    </div>
+<div class="section">
+<div class="section-header"><span class="section-num">04</span><h2 class="section-title">Stability and recovery</h2></div>
+<p>On the extended real line the two branches cross and exchange stability locally. Rescaling x = bΦ for each fixed parameter near the crossing gives the <a href="https://webspace.maths.qmul.ac.uk/f.vivaldi/teaching/dynsys/Notes.pdf#page=11">transcritical normal form</a> dx/dt = ax − x². On [0,1] the positive branch meets the boundary.</p>
+<p>At the threshold Φ(t) = Φ(0)/(1 + bΦ(0)t). Decay is algebraic. Below the threshold the local relaxation time 1/a around Φ* diverges as a approaches zero. Slow recovery over a short observation period can look like persistent loss.</p>
+<p>After a return to a &gt; 0, even a small positive state approaches Φ*. Exact zero remains zero under every parameter change in this equation. There is no interval of two attracting equilibria or distinct static recovery threshold. Rounding a small state to zero in a simulation can create spurious irreversibility.</p>
+</div>
 
-    <h3 class="subsection">Bifurcation Type: Saddle-Node</h3>
-    <p>The change in the number of equilibria at AT_c is a saddle-node bifurcation: the functional equilibrium and the unstable intermediate level collide and disappear simultaneously. The disappearance is abrupt — the system does not slide gradually toward zero. Instead, the functional equilibrium simply ceases to exist and the system jumps to the collapse point.</p>
-    <p>Near the threshold the system may appear stable even when it is already in the critical region. This phenomenon is known as <em>critical slowing down</em>: recovery time from perturbations increases significantly before the actual bifurcation — a measurable early warning signal.</p>
+<div class="section">
+<div class="section-header"><span class="section-num">05</span><h2 class="section-title">A reproducible check</h2></div>
+<p>Set R = 2 and α = 1. At q = 0.9 the attracting positive equilibrium is 2/11. At q = 0.99 it is 2/101. At q = 1, starting from Φ(0) = 1 gives Φ(t) = 1/(1+t). At q = 1.1 all positive states decay towards zero. These dimensionless examples test the algebra only.</p>
+</div>
 
-    <div class="callout">
-      <p>The practical implication is severe: a C2 system under escalating adversary tempo will look functional right up to the moment it collapses. There is no gradual warning in system output — only in recovery time, which requires active monitoring to detect.</p>
-    </div>
-  </div>
+<div class="section">
+<div class="section-header"><span class="section-num">06</span><h2 class="section-title">Limits of interpretation</h2></div>
+<p>Increasing R raises the threshold with α fixed. This comparative result says nothing about the cost of changing R. Comparing prevention with restoration requires separate cost functions, a time horizon and observations of both choices. A fixed threshold alone cannot predict a transition time under changing pressure.</p>
+</div>
 
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">04</span>
-      <h2 class="section-title">Hysteresis and Recovery Asymmetry</h2>
-    </div>
-
-    <h3 class="subsection">Mechanism</h3>
-    <p>When the system has collapsed (AT &gt; AT_c), simply reducing tempo back below AT_c is insufficient to restore functional equilibrium. The reason is that in the collapsed state (Φ ≈ 0) the growth function G(Φ) ≈ 0 — the system cannot self-recover.</p>
-
-    <div class="formula-block">
-      <div class="formula-label">Recovery Cost Asymmetry</div>
-      ΔAT_collapse = tempo increase required to trigger collapse from baseline AT_0<br>
-      ΔR_recovery = additional resilience required to recover at the same tempo level<br><br>
-      <strong>The resilience increase required for recovery is always greater than<br>
-      the resilience decrease that led to collapse.</strong><br><br>
-      Intuition: recovery requires not only restoring the same resilience but also<br>
-      externally driving system state above the unstable intermediate level.
-    </div>
-
-    <p>This asymmetry is the mathematical basis for the DRD design principle that preventive investment dominates reactive restoration. A unit of resilience invested before collapse prevents collapse at lower cost than a unit invested after collapse restores function. The ratio is not marginal — it is structural and unbounded as the system approaches the collapsed attractor.</p>
-  </div>
-
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">05</span>
-      <h2 class="section-title">Stability Regions and Design Criteria</h2>
-    </div>
-
-    <h3 class="subsection">Three Dynamic Regimes</h3>
-    <div class="formula-block">
-      <div class="formula-label">Regimes</div>
-      Regime I — Stable operation (AT ≪ AT_c):<br>
-      &nbsp;&nbsp;Φ* high and stable. Perturbations decay naturally.<br><br>
-      Regime II — Vulnerable zone (AT ≈ AT_c):<br>
-      &nbsp;&nbsp;Φ* low but functional. Recovery slow. Critical slowing down present.<br><br>
-      Regime III — Collapse (AT &gt; AT_c):<br>
-      &nbsp;&nbsp;No functional equilibrium. Recovery requires massive external intervention.
-    </div>
-
-    <h3 class="subsection">Three Design Criteria</h3>
-    <div class="formula-block">
-      <div class="formula-label">Operational Design Criteria</div>
-      Criterion 1 — Threshold margin maintenance:<br>
-      &nbsp;&nbsp;AT_max ≤ β · AT_c = β · √(R / (1 + α))<br>
-      &nbsp;&nbsp;where β = safety margin (e.g. 0.75)<br><br>
-      Criterion 2 — Nonlinearity minimisation:<br>
-      &nbsp;&nbsp;Modular architecture reduces α, because local failure<br>
-      &nbsp;&nbsp;no longer propagates as chain reaction.<br><br>
-      Criterion 3 — Recovery capacity sizing:<br>
-      &nbsp;&nbsp;Reserve capacity must be sized for the recovery scenario,<br>
-      &nbsp;&nbsp;not only for normal operations.
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">06</span>
-      <h2 class="section-title">Doctrinal Implications</h2>
-    </div>
-
-    <h3 class="subsection">Bifurcation Index as Operational Metric</h3>
-    <div class="formula-block">
-      <div class="formula-label">Bifurcation Index</div>
-      BI = AT / AT_c = AT · √((1 + α) / R)<br><br>
-      As BI → 1, the system approaches the critical threshold.<br>
-      When BI &gt; 1, the system is in the collapse region.<br><br>
-      BI is a simple, computable indicator that connects<br>
-      WP 2026-05's measurement toolkit to the bifurcation analysis.
-    </div>
-
-    <h3 class="subsection">Distributed Architecture Raises the Critical Threshold</h3>
-    <p>Distributed C2-CI architecture affects the threshold formula AT_c = √(R/(1+α)) through two simultaneous mechanisms: it raises effective resilience R, because capacity is distributed across multiple nodes (failure of a single node does not eliminate total capacity); and it reduces α, because modular structure prevents chain-reaction propagation. The combined effect is significant: a distributed system can sustain substantially higher adversary tempo before bifurcation.</p>
-
-    <p>This is the mathematical grounding for DRD's central design preference. Centralised architectures have high α and are vulnerable to cascade failure. Distributed architectures have low α and raise AT_c. The formula quantifies the advantage rather than asserting it.</p>
-
-    <div class="callout">
-      <p>The mathematical structure is now formalised. Raising the threshold and reducing the hysteresis effect are strategic priorities, not merely design options. The Bifurcation Index provides a single computable indicator for tracking proximity to collapse across operational timescales.</p>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">07</span>
-      <h2 class="section-title">Connection to WP 2026-07 Monte Carlo Analysis</h2>
-    </div>
-
-    <p>WP 2026-07 extends this framework with empirical probability distributions across three defence posture scenarios. The connection to the formal model is direct.</p>
-
-    <p>The standoff precision strike platform standoff precision munition suppression probability (Beta(α=2, β=8), E=0.20) represents the adversary tempo variable AT in scenario-specific terms. At low suppression probability, AT rises rapidly toward AT_c — and in the platform-centric scenario, where resilience R is concentrated in high-value targets and α is high (centralised C2 dependency), AT_c itself is low. The 42% rapid defeat probability in scenario A reflects a system operating in Regime III before the first week of conflict ends.</p>
-
-    <p>The DRD posture addresses both parameters simultaneously: it raises R through distributed capacity and reduces α through modular architecture. The result — AT_c increases materially — maps directly onto the 17% rapid defeat probability in scenario B versus 42% in scenario A. The Monte Carlo number is the empirical expression of the threshold formula.</p>
-
-    <p>The fiscal endurance variable (Normal(μ=4, σ=1.5) months) maps onto the hysteresis asymmetry: once C2 has been degraded past bifurcation, restoration costs exceed prevention costs by a structural margin. Platform-centric's 21% fiscal collapse probability reflects a system that cannot recover once its high-value interceptor stocks are attrited below the operational threshold — a direct instance of the G(Φ) ≈ 0 condition in the collapsed state.</p>
-  </div>
+<div class="section">
+<div class="section-header"><span class="section-num">07</span><h2 class="section-title">Relation to DRD-07</h2></div>
+<p>The scenario labels and fiscal assumptions in DRD-07 require their own justification. To test the link, specify how observations map to Φ and how scenario inputs map to R, α and AT. Compare predictions with held-out observations before treating transition times as estimates.</p>
+</div>
 
 
   <div class="section">
@@ -304,33 +212,13 @@ ul.body-list li { font-size: 0.95rem; line-height: 1.8; color: #2a2520; margin-b
       <h2 class="section-title">Three Formal Extensions from Adversarial Analysis</h2>
     </div>
 
-    <p>The following extensions were developed through adversarial modelling and diagram analysis
-    in May 2026. They extend the core dΦ/dt formulation, the C_crit threshold structure,
-    and the AT(t) input assumption, producing a more complete dynamical model.</p>
+<p>The May 2026 extensions below are separate hypotheses. The scalar equation supplies neither their parameter values nor a mapping from their indices to the state variable.</p>
 
     <h3>Extension A — A-Layer Multiplicative Coherence</h3>
 
-    <p>The original model treats the degradation pressure α and the resilience term R as
-    independent scalars. Adversarial analysis of the DAGRA architecture (DRD-08) identifies
-    A-layer coherence as a multiplicative factor, not an additive one: partial A-layer loss
-    does not reduce C2 effectiveness linearly but collapses G- and R-layer operational
-    capacity non-linearly, before the formal bifurcation threshold is crossed.</p>
-
-    <p>The corrected dynamic equation introduces A(t) ∈ [0, 1] as the A-layer coherence state:</p>
-
+    <p><strong>Extension A correction.</strong> The May proposal used A(t) ∈ [0,1] for coherence and the separate equation below.</p>
     <p><code>dΦ/dt = −α · A(t) · Φ + R · (1 − Φ) − β · Φ²</code></p>
-
-    <p>where A(t) = 1 represents full sensor fusion and datanet coherence, A(t) = 0 represents
-    complete A-layer collapse. The multiplicative coupling means that at A(t) = 0.5, the
-    effective degradation pressure is halved — but the system's ability to resist further
-    collapse is simultaneously degraded because G and R layers lose coordination capacity.
-    The bifurcation threshold AT_c must be recalculated as a function of A(t):</p>
-
-    <p><code>AT_c(A) = √(R · A(t) / (1 + α))</code></p>
-
-    <p>This formalises the DRD-08 finding that A-layer investment is not primarily about
-    platform count but about maintaining the coherence multiplier above the level where
-    G and R can function as coordinated rather than independent systems.</p>
+    <p>With R &gt; 0 and α, β ≥ 0, the right side equals R at zero and is nonpositive at one. For constant A it decreases strictly with Φ, giving exactly one equilibrium in (0,1]. Increasing A weakly reduces the growth rate at fixed Φ. This conflicts with the proposed protective interpretation. AT is absent. We therefore withdraw the earlier AT_c(A) expression and do not use this equation to infer the effect of coherence.</p>
 
     <h3>Extension B — C_crit Two-Component Decomposition</h3>
 
@@ -354,25 +242,11 @@ ul.body-list li { font-size: 0.95rem; line-height: 1.8; color: #2a2520; margin-b
       correlated failure modes)</li>
     </ul>
 
-    <p>This decomposition has a direct investment implication: reducing K (dispersing critical
-    nodes, eliminating single points of failure) operates on the subtractive term g and may
-    produce higher C_crit lift per euro than increasing R_d alone. The testable hypothesis is
-    whether marginal investment in K-reduction yields greater threshold displacement than
-    equivalent investment in redundancy R_d. DRD-08's sensitivity analysis suggests K-reduction
-    is the higher-leverage intervention at current Finnish infrastructure concentration levels.</p>
+    <p>Test the proposed effects separately. If K is a deterministic function of D, treating them as independent inputs can double-count the same variation. Ranking changes by cost requires estimates for f, g and costs.</p>
 
     <h3>Extension C — Pulsed AT(t) and Recovery Dynamics</h3>
 
-    <p>The original model treats AT as a parameter — either a constant or monotonically
-    increasing pressure. The diagram analysis introduces a pulsed structure: three distinct
-    attack waves (T+0, T+6h, T+24h) targeting different DAGRA layers. This changes the
-    bifurcation analysis fundamentally.</p>
-
-    <p>If AT(t) is pulsed rather than sustained, the threshold crossing may be temporary:
-    the system can enter Phase III (fragmented) and return to Phase II (distributed coherent)
-    if resilience is sufficient and the pulse duration is shorter than the recovery timescale.
-    The existing hysteresis model does not accommodate this — it assumes that once AT_c is
-    exceeded, recovery requires a full state restoration.</p>
+<p>For varying AT(t), the instantaneous equilibrium need not describe the actual state. A finite pulse can leave a small positive state. The following alternative rule approximates relaxation after the pulse.</p>
 
     <p>The proposed recovery dynamics equation:</p>
 
@@ -380,22 +254,13 @@ ul.body-list li { font-size: 0.95rem; line-height: 1.8; color: #2a2520; margin-b
 
     <p>where:</p>
     <ul>
-      <li>γ = recovery rate constant (system-specific, calibrated from historical C2 restoration data)</li>
+      <li>γ = recovery rate constant (system-specific, to be estimated from historical C2 restoration data)</li>
       <li>R_eff = √(E · D) — the E×D multiplicative resilience index from DRD-08 Extension 1</li>
       <li>Φ_collapse = CI immediately post-pulse</li>
       <li>Φ_eq = equilibrium CI at current AT level</li>
     </ul>
 
-    <p>This formulation directly links DRD-06's hysteresis model to DRD-08's E×D infrastructure
-    decomposition. The recovery rate is governed by R_eff — meaning energy and data resilience
-    jointly determine not just whether the system survives a pulse, but how quickly it returns
-    to Phase II coherence after a temporary threshold crossing.</p>
-
-    <p>The critical design implication: under pulsed AT(t), the minimum R_eff required to
-    recover before the next pulse arrives sets a hard infrastructure investment floor independent
-    of the AT_c threshold calculation. If pulse interval is 6 hours and recovery with R_eff = 0.35
-    requires 14+ hours, no amount of AT_c-raising investment prevents cumulative coherence
-    degradation across pulse sequences.</p>
+<p>This exponential rule can move a zero state towards a positive equilibrium. That property differs from the original differential equation. A time series would be needed to estimate the rate and compare the two recovery models.</p>
 
   </div>
 
