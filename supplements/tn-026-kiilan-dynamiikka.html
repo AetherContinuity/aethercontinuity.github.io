@@ -49,7 +49,7 @@ code { font-family: var(--mono); font-size: 0.85em; background: var(--paper-2); 
     "url":"https://aethercontinuity.org/supplements/tn-026-kiilan-dynamiikka.html",
     "creator":{"@type":"Organization","name":"Aether Continuity Institute","url":"https://aethercontinuity.org"},
     "publisher":{"@type":"Organization","name":"Aether Continuity Institute"},
-    "datePublished":"2026-12-22","inLanguage":"fi"}
+    "datePublished":"2026-12-22","dateModified":"2026-12-23","inLanguage":"fi"}
   </script>
   <meta property="og:title" content="TN-026 — Kiilan dynamiikka · ACI" />
   <meta property="og:description" content="Tariffikiila kasvaa, ei suojaa hintapiikeiltä, ja kutistuu kokoluokan kasvaessa." />
@@ -70,8 +70,8 @@ code { font-family: var(--mono); font-size: 0.85em; background: var(--paper-2); 
     <div class="dih-series">Technical Note · <span class="series-accent">TN-026</span></div>
   </div>
   <div class="dih-meta">
-    <strong>Päiväys</strong>2026-12-22
-    <strong>Versio</strong>v1.2
+    <strong>Päiväys</strong>2026-12-22 (v1.3: 2026-12-23)
+    <strong>Versio</strong>v1.3
     <strong>Emopaperi</strong>CN-031
     <strong>Domain</strong>D-1
   </div>
@@ -81,7 +81,7 @@ code { font-family: var(--mono); font-size: 0.85em; background: var(--paper-2); 
 
   <div class="paper-label">TN-026 · Technical Note · Laskentaspesifikaatio</div>
   <h1 class="paper-title">Kiilan dynamiikka</h1>
-  <p class="paper-subtitle">Omakäytön tariffikiila ei ole vakio. Se kasvaa siirtomaksujen myötä, se on immuuni sähkön hintavaihtelulle, se ei anna suojaa hintapiikeiltä — ja se kutistuu kokoluokan kasvaessa.</p>
+  <p class="paper-subtitle">Omakäytön tariffikiila ei ole vakio. Se kasvaa siirtomaksujen myötä, se on immuuni sähkön hintavaihtelulle silloin kun kuorma ei reagoi hintaan, se ei anna suojaa hintapiikeiltä — ja se kutistuu kokoluokan kasvaessa.</p>
 
   <p>TN-023 osoitti, että omakäytön preemio on <code>s × KIILA</code>, missä <code>s</code> on omakäyttöaste ja KIILA ostoon ja myyntiin kohdistuvien tariffierien summa. Tämä muistio tarkastelee, mitä tapahtuu kun KIILA ei pysy paikallaan. Aineisto ja menetelmä ovat samat: ENTSO-E FI, 1.8.2025–31.7.2026, 8 735 tuntia, sama kolme synteettistä kuormaprofiilia.</p>
 
@@ -92,11 +92,12 @@ code { font-family: var(--mono); font-size: 0.85em; background: var(--paper-2); 
   Vihannestila  s = 0,115
   Viljatila     s = 0,039
 
-KIILA, Savon Voima Verkko 1.6.2026, alv 0 % = 49,1 €/MWh
-  ostopuoli    41,4 siirto + 0,76 sähkövero II + 3,9 marginaali = 46,1
+KIILA, Savon Voima Verkko 1.6.2026, alv 0 % = 49,7 €/MWh
+  ostopuoli    41,4 siirto + 1,35 sähkövero II + 3,9 marginaali = 46,7
   myyntipuoli  3,0 myyjän marginaali                            =  3,0
 
 Siirto: yleissähkö 5,20 snt/kWh (sis. alv) -> 41,4 €/MWh alv 0 %
+Sähkövero II: 0,05 valmistevero + 0,085 huoltovarmuusmaksu = 0,135 snt/kWh (1.4.2026 alkaen)
 Tuotannon verkkopalvelu, alle 1 MVA jakeluverkossa: 0,00 snt/kWh</pre>
 
   <div class="finding">
@@ -109,24 +110,37 @@ Tuotannon verkkopalvelu, alle 1 MVA jakeluverkossa: 0,00 snt/kWh</pre>
     <p>Versiot 1.0 ja 1.1 käyttivät omakäyttöasteita 0,690 / 0,409 / 0,165. Ne perustuivat kuormatasoihin, joita ei ollut verrattu tilastoon; Luken tilastoon kalibroituna arviot olivat 3,0–6,2-kertaiset. Korjatut arvot ovat 0,290 / 0,115 / 0,039 ja kerroin 4,19 → 7,50. Kaikki tämän muistion preemiot skaalautuvat suoraan näiden mukana, koska <code>preemio = s · KIILA</code>; kiilan arvot ja §05:n suhde 3,4 eivät muutu lainkaan, koska ne eivät riipu omakäyttöasteesta. Lähde ja virheen alkuperä: <a href="/supplements/tn-023-kuormaprofiilin-arvovaikutus.html" style="color:#8b2500;text-decoration:none">TN-023</a> §03 ja §07.</p>
   </div>
 
+  <div class="finding">
+    <div class="finding-label">Korjaus v1.3 — §02 laskettu väärän yhtiön hinnastolla, sähkövero vanhentunut</div>
+    <p><strong>§02.</strong> Versiot 1.0–1.2 kertoivat PKS Sähkönsiirron 83 prosentin skenaarion Savon Voima Verkon siirtomaksulla (41,4 €/MWh). Tulos ei kuvannut kummankaan yhtiön asiakasta, eikä sitä mainittu rajoitteissa. §02 on nyt laskettu PKS:n omalla hinnastolla (43,5 €/MWh). Lisäksi §02 kertoo nyt, että kiila kasvaa vain siltä osin kuin korotus tehdään energiamaksuun.</p>
+    <p><strong>Sähkövero.</strong> Versiot 1.0–1.2 käyttivät veroluokan II verona 0,76 €/MWh. Huoltovarmuusmaksun korotuksen jälkeen oikea arvo on 1,35 €/MWh. Kiilat nousevat 0,6 €/MWh ja preemiot enintään 0,2 €/MWh; §05:n suhde muuttuu 3,4:stä 3,3:een. Kerroin tilatyyppien välillä (7,50) ei muutu. <a href="/supplements/tn-023-kuormaprofiilin-arvovaikutus.html" style="color:#8b2500;text-decoration:none">TN-023</a> käytti samaa veroa ja kiilaa 49,1 versioon 1.3 asti.</p>
+    <p><strong>§03.</strong> Immuniteetti hintavaihtelulle on rajattu kuormaan, joka ei reagoi hintaan.</p>
+    <p>Laskenta ja hinnastojen lähteet: <code>data/lahteet/tn-026/</code>. Skripti toistaa myös v1.2:n luvut.</p>
+  </div>
+
   <h2>§02 Kiila kasvaa siirtomaksujen myötä</h2>
 
   <p>PKS Sähkönsiirto on arvioinut, että toimitusvarmuusvaatimusten täyttäminen nykyisessä muodossaan voisi nostaa siirtomaksuja pitkällä aikavälillä yli 83 prosenttia. Luku on ehdollinen skenaario ja samalla neuvotteluasema — yhtiö esittää määräajan siirtoa 2036:sta 2044:ään ja katkojen sallitun keston nostoa maaseudulla 36:sta 72 tuntiin. Suunta on silti riippumaton luvusta: Fingrid nostaa kantaverkkomaksuja 4 % vuoden 2027 alusta, ja Omakotiliiton selvityksen mukaan 38 jakeluverkkoyhtiötä 77:stä oli jo nostanut perusmaksuaan.</p>
 
-  <p>Vaikutus preemioon, €/MWh:</p>
+  <p>Alla oleva taulukko on laskettu PKS Sähkönsiirron hinnastolla (1.8.2026): yleissiirto 5,463 snt/kWh sis. alv eli 43,5 €/MWh alv 0 %. Muut kiilan erät ovat §01:n mukaiset. Skenaario olettaa, että energiamaksu nousee samassa suhteessa kuin siirtomaksut kokonaisuutena.</p>
+
+  <p>Vaikutus preemioon PKS:n alueella, €/MWh:</p>
 
   <table>
     <tr><th>Skenaario</th><th class="num">Siirto</th><th class="num">KIILA</th><th class="num">Karjatila</th><th class="num">Vihannestila</th><th class="num">Viljatila</th></tr>
-    <tr><td>Nykyinen</td><td class="num">41,4</td><td class="num">49,1</td><td class="num">14,3</td><td class="num">5,7</td><td class="num">1,9</td></tr>
-    <tr><td>+42 % (puolet skenaariosta)</td><td class="num">58,8</td><td class="num">66,5</td><td class="num">19,3</td><td class="num">7,7</td><td class="num">2,6</td></tr>
-    <tr><td>+83 % (täysi skenaario)</td><td class="num">75,8</td><td class="num">83,5</td><td class="num">24,2</td><td class="num">9,6</td><td class="num">3,2</td></tr>
+    <tr><td>Nykyinen</td><td class="num">43,5</td><td class="num">51,8</td><td class="num">15,0</td><td class="num">6,0</td><td class="num">2,0</td></tr>
+    <tr><td>+42 % (puolet skenaariosta)</td><td class="num">61,8</td><td class="num">70,1</td><td class="num">20,3</td><td class="num">8,1</td><td class="num">2,7</td></tr>
+    <tr><td>+83 % (täysi skenaario)</td><td class="num">79,7</td><td class="num">87,9</td><td class="num">25,5</td><td class="num">10,1</td><td class="num">3,4</td></tr>
+    <tr><td>+83 % vain perusmaksuun</td><td class="num">43,5</td><td class="num">51,8</td><td class="num">15,0</td><td class="num">6,0</td><td class="num">2,0</td></tr>
   </table>
 
-  <p>Preemio kasvaa lineaarisesti kiilan mukana, koska <code>s</code> on tariffista riippumaton. Karjatilalla täysi skenaario nostaa omakäytön arvoa 14,3 → 24,2 €/MWh eli 70 prosenttia.</p>
+  <p>Preemio kasvaa lineaarisesti kiilan mukana, koska <code>s</code> on tariffista riippumaton. Karjatilalla täysi skenaario nostaa omakäytön arvoa 15,0 → 25,5 €/MWh eli 70 prosenttia.</p>
+
+  <p>Taulukon viimeinen rivi on alaraja. Oma tuotanto välttää vain energiamaksun, joten perusmaksuun tehty korotus nostaa asiakkaan laskua mutta ei kiilaa. Korotuksen jakautumista energia- ja perusmaksuun emme löytäneet julkisista lähteistä. Todellinen vaikutus on siis 0 ja 70 prosentin välissä, ellei energiamaksua koroteta muita maksuja enemmän.</p>
 
   <div class="finding">
     <div class="finding-label">Takaisinkytkentä</div>
-    <p>Mitä korkeampi kiila, sitä kannattavampaa on tuottaa itse tai irrottautua verkosta. Mitä useampi tekee niin, sitä harvemmille jakeluverkon kiinteät kustannukset jakautuvat — ja PKS:n ongelma on nimenomaan se, että alueella on vähän asiakkaita mutta paljon verkkoa. Kytkentä on positiivinen ja sen kierrosnopeus on kääntäen verrannollinen asiakastiheyteen. Se on nopein siellä, missä verkko on jo kallein.</p>
+    <p>Mitä korkeampi kiila, sitä kannattavampaa on tuottaa itse. Perusmaksun korotus ei kannusta omaan tuotantoon, mutta se kannustaa irrottautumaan verkosta kokonaan. Mitä useampi tekee niin, sitä harvemmille jakeluverkon kiinteät kustannukset jakautuvat — ja PKS:n ongelma on nimenomaan se, että alueella on vähän asiakkaita mutta paljon verkkoa. Kytkentä on positiivinen ja sen kierrosnopeus on kääntäen verrannollinen asiakastiheyteen. Se on nopein siellä, missä verkko on jo kallein.</p>
     <p>Tämä ei ole tämän muistion laskettavissa, koska se vaatisi jakeluverkon kustannusrakenteen ja asiakaspoistuman mallin. Se on merkittävä avoin kysymys.</p>
   </div>
 
@@ -136,7 +150,7 @@ Tuotannon verkkopalvelu, alle 1 MVA jakeluverkossa: 0,00 snt/kWh</pre>
 
   <pre>preemio = s · KIILA        ei sisällä p(t):tä lainkaan</pre>
 
-  <p>Tämä on laskennan vahvin yksittäinen ominaisuus. Kerroin tilatyyppien välillä (7,50) pätee millä tahansa hintatasolla, millä tahansa volatiliteetilla ja millä tahansa tariffilla — se on kahden mitatun omakäyttöasteen suhde eikä mitään muuta.</p>
+  <p>Tämä on laskennan vahvin yksittäinen ominaisuus, ja sillä on ehto: kuorma <code>L(t)</code> ei reagoi hintaan. Jos tila siirtää kulutustaan hinnan mukaan tai käyttää varastoa, <code>s</code> riippuu hinnasta, ja sitä kautta myös preemio. Kiinteällä kuormalla kerroin tilatyyppien välillä (7,50) pätee millä tahansa hintatasolla, millä tahansa volatiliteetilla ja millä tahansa tariffilla — se on kahden mitatun omakäyttöasteen suhde eikä mitään muuta.</p>
 
   <h2>§04 Mutta kiila ei anna suojaa hintapiikeiltä</h2>
 
@@ -164,16 +178,29 @@ Tuotannon verkkopalvelu, alle 1 MVA jakeluverkossa: 0,00 snt/kWh</pre>
 
   <table>
     <tr><th>Tuote</th><th class="num">Siirto</th><th class="num">KIILA</th><th class="num">Preemio (s = 0,290)</th></tr>
-    <tr><td>Yleissähkö (pienjännite)</td><td class="num">41,4</td><td class="num">49,1</td><td class="num">14,3</td></tr>
-    <tr><td>Pj-tehosähkö 1</td><td class="num">25,2</td><td class="num">32,8</td><td class="num">9,5</td></tr>
-    <tr><td>Kj-tehosähkö 1 (20 kV)</td><td class="num">23,0</td><td class="num">30,7</td><td class="num">8,9</td></tr>
-    <tr><td>Kj-tehosähkö 3 (suuri)</td><td class="num">8,8</td><td class="num">16,5</td><td class="num">4,8</td></tr>
-    <tr><td>Sj-tehosähkö 110 kV</td><td class="num">6,8</td><td class="num">14,4</td><td class="num">4,2</td></tr>
+    <tr><td>Yleissähkö (pienjännite)</td><td class="num">41,4</td><td class="num">49,7</td><td class="num">14,4</td></tr>
+    <tr><td>Pj-tehosähkö 1</td><td class="num">25,2</td><td class="num">33,4</td><td class="num">9,7</td></tr>
+    <tr><td>Kj-tehosähkö 1 (20 kV)</td><td class="num">23,0</td><td class="num">31,2</td><td class="num">9,1</td></tr>
+    <tr><td>Kj-tehosähkö 3 (suuri)</td><td class="num">8,8</td><td class="num">17,1</td><td class="num">5,0</td></tr>
+    <tr><td>Sj-tehosähkö 110 kV</td><td class="num">6,8</td><td class="num">15,0</td><td class="num">4,4</td></tr>
   </table>
 
-  <p>Yleissähkön kiila on <strong>3,4-kertainen</strong> 110 kilovoltin liittymään verrattuna. Versio 1.0 arvioi suhteeksi 3,3 pelkistä suuruusluokista; vahvistettu hinnasto antaa 3,4, joten arvio osui.</p>
+  <p>Yleissähkön kiila on <strong>3,3-kertainen</strong> 110 kilovoltin liittymään verrattuna.</p>
 
-  <p>Suuri teollisuusasiakas saa omakäytöstä siis vain murto-osan siitä edusta, jonka maatila saa — ja juuri siksi teollisen kokoluokan hanke rakennetaan myyntiä eikä omakäyttöä varten. Huomattavaa on myös, että pudotus on jyrkin <em>jakeluverkon sisällä</em> (49,1 → 16,5) eikä vasta kantaverkkoon siirryttäessä: ratkaiseva askel on sulakepohjaisesta tuotteesta tehopohjaiseen, ei jännitetason nosto sinänsä.</p>
+  <p>Sama laskenta PKS Sähkönsiirron hinnastolla (1.8.2026; 110 kV: alueverkkohinnasto 1.1.2026), sama kulutusprofiili:</p>
+
+  <table>
+    <tr><th>Tuote</th><th class="num">Siirto</th><th class="num">KIILA</th><th class="num">Preemio (s = 0,290)</th></tr>
+    <tr><td>Yleissiirto (pienjännite)</td><td class="num">43,5</td><td class="num">51,8</td><td class="num">15,0</td></tr>
+    <tr><td>Voimasiirto, vuodenaika</td><td class="num">17,8</td><td class="num">26,0</td><td class="num">7,5</td></tr>
+    <tr><td>Keskijännitesiirto</td><td class="num">16,2</td><td class="num">24,4</td><td class="num">7,1</td></tr>
+    <tr><td>Keskijännitesiirto 2 (suuri)</td><td class="num">11,6</td><td class="num">19,9</td><td class="num">5,8</td></tr>
+    <tr><td>Alueverkkosiirto 110 kV</td><td class="num">4,3</td><td class="num">12,6</td><td class="num">3,7</td></tr>
+  </table>
+
+  <p>Järjestys on sama ja suhde jyrkempi, <strong>4,1</strong>. Alueverkkosiirrossa on mukana vain verkosta oton maksut. Kulutusmaksu peritään myös omalla tuotannolla katetusta kulutuksesta, joten oma tuotanto ei vältä sitä.</p>
+
+  <p>Suuri teollisuusasiakas saa omakäytöstä siis vain murto-osan siitä edusta, jonka maatila saa — ja juuri siksi teollisen kokoluokan hanke rakennetaan myyntiä eikä omakäyttöä varten. Huomattavaa on myös, että pudotus on jyrkin <em>jakeluverkon sisällä</em> (Savon Voima 49,7 → 17,1; PKS 51,8 → 19,9) eikä vasta kantaverkkoon siirryttäessä: ratkaiseva askel on sulakepohjaisesta tuotteesta tehopohjaiseen, ei jännitetason nosto sinänsä.</p>
 
   <div class="finding">
     <div class="finding-label">Seuraus CN-031:n mittakaavajakoon</div>
@@ -192,17 +219,21 @@ Tuotannon verkkopalvelu, alle 1 MVA jakeluverkossa: 0,00 snt/kWh</pre>
     <tr><td>Kuormaprofiili</td><td>Lineaarinen (s)</td><td><strong>Ainoa, joka vaikuttaa</strong></td></tr>
   </table>
 
+  <p>Kaksi ensimmäistä riviä pätevät kuormalle, joka ei reagoi hintaan (§03).</p>
+
   <p>Preemion suuruus määräytyy siis tariffista ja liittymätasosta; tilatyyppien keskinäinen järjestys yksinomaan kuormaprofiilista. Nämä kaksi kannattaa pitää laskennallisesti erillään, koska ne muuttuvat eri syistä ja eri tahtiin.</p>
 
   <h2>§07 Rajoitteet</h2>
 
   <p><strong>Kuormaprofiilit ovat synteettisiä</strong> (TN-023 §03). Tämä pätee kaikkeen yllä olevaan.</p>
 
-  <p><strong>Yhden yhtiön hinnasto.</strong> §05 perustuu Savon Voima Verkon hinnastoon. Jakeluverkkoyhtiöiden väliset erot ovat suuria, joten tasot eivät yleisty sellaisenaan muille alueille; jänniteportaiden välinen järjestys yleistyy.</p>
+  <p><strong>Kahden yhtiön hinnastot.</strong> §01 ja §05:n päätaulukko perustuvat Savon Voima Verkon hinnastoon, §02 ja §05:n vertailutaulukko PKS Sähkönsiirron hinnastoon. Jakeluverkkoyhtiöiden väliset erot ovat suuria, joten tasot eivät yleisty sellaisenaan muille alueille; jänniteportaiden välinen järjestys on sama molemmilla.</p>
 
   <p><strong>Tuotteen valinta ei ole vapaa.</strong> Tehopohjainen tuote edellyttää riittävää tehoa ja mittausta; maatila ei voi siirtyä Kj-tehosähköön pelkällä sopimusmuutoksella. §05:n taulukko kuvaa siis kokoluokkien eroa, ei valikkoa.</p>
 
   <p><strong>PKS-skenaario on ehdollinen eikä päätetty korotus</strong>, ja se on esitetty osana lainsäädäntömuutoksen perustelua. Sitä käytetään tässä ylärajana, ei ennusteena.</p>
+
+  <p><strong>Kuorma ei reagoi hintaan.</strong> Kysyntäjoustoa ja varastoa ei ole mallinnettu, joten §03:n immuniteetti on joustamattoman kuorman ominaisuus eikä yleinen tulos.</p>
 
   <p><strong>Takaisinkytkentää ei ole mallinnettu.</strong> §02:n laatikossa kuvattu kierre on perusteltu mutta laskematta.</p>
 
@@ -212,8 +243,8 @@ Tuotannon verkkopalvelu, alle 1 MVA jakeluverkossa: 0,00 snt/kWh</pre>
 
   <div class="finding">
     <div class="finding-label">Millä havainnolla tämä muistio päivitetään</div>
-    <p>Ensimmäinen ehto (vahvistettu hinnasto §05:een) on täytetty versiossa 1.1. Jäljellä oleva ehto: jos toisen jakeluverkkoyhtiön hinnastolla jänniteportaiden <em>järjestys</em> poikkeaa §05:stä — eli jos jossain kiila kasvaa kokoluokan myötä — luvun johtopäätös on kumottu.</p>
-    <p>Toinen ehto: jos Energiaviraston valvontamalli siirtää tariffirakenteen painopisteen energiasta tehoon, koko kiilan käsite kutistuu ja tämä muistio on kirjoitettava uudelleen tehomaksuperusteisena. Se on tämän hetken merkittävin yksittäinen riski laskennalle.</p>
+    <p>Ensimmäinen ehto (vahvistettu hinnasto §05:een) on täytetty versiossa 1.1. Toinen ehto on testattu kerran versiossa 1.3: PKS Sähkönsiirron hinnastolla järjestys pysyi samana. Ehto jää voimaan: jos jonkin muun jakeluverkkoyhtiön hinnastolla jänniteportaiden <em>järjestys</em> poikkeaa §05:stä — eli jos jossain kiila kasvaa kokoluokan myötä — luvun johtopäätös on kumottu.</p>
+    <p>Kolmas ehto: jos Energiaviraston valvontamalli siirtää tariffirakenteen painopisteen energiasta tehoon, koko kiilan käsite kutistuu ja tämä muistio on kirjoitettava uudelleen tehomaksuperusteisena. Se on tämän hetken merkittävin yksittäinen riski laskennalle.</p>
   </div>
 
   <p class="footer-note">Emopaperi: <a href="/papers/cn-031-sulkeutumiskoko.html">CN-031 — Sulkeutumiskoko</a>. Laskentaketju: <a href="/supplements/tn-023-kuormaprofiilin-arvovaikutus.html">TN-023 — Kuormaprofiilin arvovaikutus</a>. Liittyvät: <a href="/papers/cn-025-agricultural-forestry-exposure.html">CN-025 — The Unprotected Layer</a> · <a href="/papers/wp-015-residualization-spot-markets.html">WP-015 — Residual Market Failure</a></p>
