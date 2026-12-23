@@ -150,7 +150,7 @@ def main():
         print(f"   {r[0][:23]:<24}{r[1]:>8,.0f}{r[2]:>11,.1f}{r[3]:>14,.1f}{r[4]:>8,.1f}")
     print()
 
-    KIILA = 49.1   # EUR/MWh, Savon Voima 1.6.2026, alv 0 % (TN-026 §01)
+    KIILA = 49.7   # EUR/MWh, Savon Voima 1.6.2026, sähkövero II 1,35, alv 0 % (TN-023 §01)
     print(f"4. LUKE-TASOLLE SKAALATUT PROFIILIT JA PREEMIOT (kiila {KIILA} EUR/MWh)")
     print(f"   {'Tila':<12}{'min kW':>8}{'ka kW':>8}{'max kW':>8}{'MWh/a':>8}"
           f"{'omak.':>8}{'preemio':>9}")
