@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex" data-aci-core="0">
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>DRD-09 — Dynamic Resilience Index | ACI</title>
-<meta name="description" content="DRD-09 introduces the Dynamic Resilience Index (DRI) — a composite metric integrating four previously separate indices: C2 Cohesion Index (C2-CI, DRD-03/06)…" />
+<meta name="description" content="DRD-09 introduces the Dynamic Resilience Index (DRI) — a composite metric integrating four previously separate indices: Command-and-Control Continuity Index (C2-CI, DRD-03/06)…" />
 <link rel="canonical" href="https://aethercontinuity.org/supplements/drd-09-dynamic-resilience-index.html"/>
 <style>
 :root {
@@ -114,11 +114,7 @@ td { padding: 6px 10px; border-bottom: 1px solid var(--rule); vertical-align: to
   <strong>Abstract.</strong> DRD-09 introduces the Dynamic Resilience Index (DRI) — a composite
   metric integrating four previously separate indices: C2 Cohesion Index (C2-CI, DRD-03/06),
   Mobility Resilience Index (MRI, DRD-08 §02c), Operational Readiness Multiplier (ORM, CN-014/015),
-  and Cross-Domain Synergy Index (CDSI, CN-015). DRI measures not static defence capacity but
-  dynamic capability — the system's ability to absorb, adapt and recover under operational stress.
-  The key structural finding: static resilience (E, D, platform inventory) is necessary but
-  insufficient. ORM and CDSI — the dynamic, operationally-derived components — determine whether
-  static capacity can be activated under pressure.
+  and Cross-Domain Synergy Index (CDSI, CN-015). DRI combines scenario assumptions about continuity, mobility, task mix and coordination. Its relationship to observed recovery and readiness remains to be tested.
 </div>
 
 <div class="section">
@@ -146,7 +142,7 @@ td { padding: 6px 10px; border-bottom: 1px solid var(--rule); vertical-align: to
       </tr>
       <tr>
         <td><strong>ORM</strong></td>
-        <td>Operational Readiness Multiplier: fraction of crew readiness derived from real operations vs. exercises<br>
+        <td>Operational Readiness Multiplier: share of counted tasks classified as real operations<br>
         <code>ORM = real_tasks / (real_tasks + exercise_tasks)</code></td>
         <td>0–1</td>
         <td>CN-014 · CN-015</td>
@@ -167,22 +163,19 @@ td { padding: 6px 10px; border-bottom: 1px solid var(--rule); vertical-align: to
     <h2>DRI Composite Formula</h2>
   </div>
 
-  <p>DRI is a multiplicative composite — not additive. A system with high static capacity
-  (MRI) but low operational readiness (ORM ≈ 0) cannot activate that capacity under stress.
-  The indices multiply rather than compensate:</p>
+<p>The composite combines four proxies. A zero factor forces the model score to zero by construction. Whether observed capability behaves this way is an empirical question.</p>
 
   <p><code>DRI = C2-CI · MRI · √(ORM · CDSI)</code></p>
 
-  <p>The geometric mean of ORM and CDSI captures their joint effect: operational readiness
-  is only valuable if it is coordinated across domains (CDSI), and cross-domain coordination
-  only produces resilience if crews are genuinely trained through real operations (ORM).</p>
+<div class="finding"><strong>Interpretation correction · 23 December 2026.</strong> We retain the November v1.1 formula and calculations. ORM measures activity mix. With 30 real tasks and 50 exercises it equals 0.375. Adding ten exercises changes it to 0.333… and lowers DRI by 1 − √(80/90) ≈ 5.7% with other inputs fixed, even if skills improve. If both counts are zero, report ORM and DRI as undefined. Report proficiency, coverage and retention separately.</div>
+<p>Use comparable observation periods, task definitions and reporting coverage. The country ratio compares proxy inputs under a chosen formula. It cannot quantify relative national defence capability.</p>
 
   <h3>Finnish baseline estimate (2026)</h3>
   <table>
     <thead><tr><th>Component</th><th>Estimated value</th><th>Basis</th></tr></thead>
     <tbody>
-      <tr><td>C2-CI</td><td>≈ 0.66</td><td>DRD-03 estimate; Decision Lag and RC as weaknesses</td></tr>
-      <tr><td>MRI (R_eff)</td><td>≈ 0.075 <small>[v1.0: 0.24]</small></td><td>E≈0.35, D≈0.40, M≈0.20 → √(0.35·0.40)·0.20 = 0.075 (f(M) = M)</td></tr>
+      <tr><td>C2-CI</td><td>≈ 0.66</td><td>Illustrative input pending observations and scoring details for DRD-03/05</td></tr>
+      <tr><td>MRI (R_eff)</td><td>≈ 0.075 <small>[v1.0: 0.24]</small></td><td>E≈0.35, D≈0.40, M≈0.20 → √(0.35·0.40)·0.20 = 0.075 (rounded, f(M) = M)</td></tr>
       <tr><td>ORM</td><td>≈ 0.38</td><td>~30 real tasks / (~30 + ~50 exercises)</td></tr>
       <tr><td>CDSI</td><td>≈ 0.20</td><td>Ad hoc coordination only, no common protocol</td></tr>
       <tr style="font-weight:600;border-top:2px solid var(--ink)">
@@ -210,16 +203,16 @@ td { padding: 6px 10px; border-bottom: 1px solid var(--rule); vertical-align: to
 <div class="section">
   <div class="section-header">
     <span class="section-num">§ 03</span>
-    <h2>Investment Sensitivity: Which Component Yields Highest DRI Gain?</h2>
+<h2>Sensitivity to assumed changes in the inputs</h2>
   </div>
 
-  <p>Marginal DRI gain from +0.1 increase in each component (from Finnish baseline):</p>
+<p>Finite changes from the Finnish scenario. Each row changes only the stated inputs. Differences use unrounded scores.</p>
 
   <table>
-    <thead><tr><th>Component +0.1</th><th>New DRI</th><th>ΔDR I</th><th>Interpretation</th></tr></thead>
+    <thead><tr><th>Input change</th><th>New DRI</th><th>ΔDRI</th><th>Interpretation</th></tr></thead>
     <tbody>
       <tr><td>C2-CI: 0.66 → 0.76</td><td>0.016</td><td>+0.002 (+15 %)</td><td>Low gain</td></tr>
-      <tr><td>MRI: 0.075 → 0.175</td><td>0.032</td><td>+0.018 (+134 %)</td><td>Highest gain (R-layer, lowest component)</td></tr>
+      <tr><td>MRI: 0.075 → 0.175</td><td>0.032</td><td>+0.018 (+134 %)</td><td>Largest of these steps</td></tr>
       <tr><td>ORM: 0.38 → 0.48</td><td>0.015</td><td>+0.002 (+12 %)</td><td>Low alone…</td></tr>
       <tr><td>CDSI: 0.20 → 0.30</td><td>0.017</td><td>+0.003 (+22 %)</td><td>…but ORM+CDSI together:</td></tr>
       <tr style="font-weight:600">
@@ -228,11 +221,7 @@ td { padding: 6px 10px; border-bottom: 1px solid var(--rule); vertical-align: to
   </table>
 
   <div class="finding">
-    <strong>Key finding (v1.1):</strong> In a multiplicative index the lowest component binds. With the
-    formula-consistent baseline, MRI (≈ 0.075) is that component, and a +0.1 step in MRI (+134 %) exceeds raising
-    both ORM and CDSI by 0.3 (+112 %). ORM and CDSI remain jointly much stronger than either alone. The
-    "strategic flywheel" argument survives in a narrower form: helicopter dual-role integration (CN-015) acts on
-    M inside MRI as well as on ORM and CDSI, so its effect is not confined to the ORM·CDSI term.
+<strong>Interpretation · 23 December 2026.</strong> With positive inputs, the elasticities of DRI are 1 for C2-CI and MRI and ½ for ORM and CDSI. Equal percentage changes in C2-CI and MRI have the same proportional effect. The +0.1 MRI step is large relative to its baseline. These unequal steps do not rank investments by benefit per euro.
     <br><small>[v1.0: "Raising both by 0.3 … produces a larger DRI gain than any single static infrastructure
     investment." This does not hold with the corrected baseline.]</small>
   </div>
