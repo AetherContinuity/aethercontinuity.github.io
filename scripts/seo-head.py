@@ -15,6 +15,8 @@ Mitä tekee (papers/, supplements/, tools/, fiction/, decisions/, juuren *.html)
   3. JSON-LD — lisätään papers/ ja supplements/ -sivuille, joilta se puuttuu
      (Report, tekijänä organisaatio, päivä rekisteristä).
   4. Kansioindeksien canonical osoittamaan kansio-URL:iin (/papers/ jne.).
+     Hakuytimen sivu, jolta canonical puuttuu, saa sen omaan osoitteeseensa
+     (etusivu: /, jolloin /index.html ei näy kopiona).
   6. Hakuydin (data/core-index.json): ytimeen kuulumattomat sivut saavat
      <meta name="robots" content="noindex" data-aci-core="0">. Merkintä
      poistetaan, jos sivu lisätään ytimeen. Sivun omaan robots-tagiin ei kosketa.
@@ -139,6 +141,8 @@ def process(path: Path, dates: dict, core: set | None = None) -> list[str]:
         target = BASE + DUPLICATES[rel]
     elif path.name == "index.html" and path.parent != ROOT:
         target = f"{BASE}/{path.parent.name}/"
+    elif core and url_path(path) in core and not re.search(r'<link\s[^>]*rel="?canonical', head, re.I):
+        target = BASE + url_path(path)  # hakuytimen sivu ilman canonicalia
     if target:
         new = f'<link rel="canonical" href="{target}" />'
         if re.search(r'<link\s+rel="canonical"[^>]*>', head):
