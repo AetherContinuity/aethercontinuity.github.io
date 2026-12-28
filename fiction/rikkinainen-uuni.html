@@ -140,13 +140,13 @@
 
   /* Footer */
 
-  .tts-bar{display:flex;align-items:center;gap:.75rem;margin:1.5rem 0 2.5rem;padding:.75rem 1rem;background:#f0f0ec;border-radius:3px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:.78rem;}
-  .tts-btn{padding:.35rem .9rem;border:1px solid #ccc;background:#fff;cursor:pointer;font-size:.75rem;border-radius:2px;color:#1a1a1a;}
-  .tts-btn:hover{background:#1a1a1a;color:#fff;border-color:#1a1a1a;}
-  .tts-btn:disabled{opacity:.35;cursor:default;}
-  .tts-prog{flex:1;height:3px;background:#ddd;border-radius:2px;overflow:hidden;}
-  .tts-prog-inner{height:100%;background:#1a1a1a;width:0%;transition:width .4s;}
-  .tts-pct{font-size:.7rem;color:#888;min-width:3rem;text-align:right;}
+  .radio{margin:1.5rem 0 2.5rem;padding:.9rem 1rem;background:#f0f0ec;border-left:3px solid var(--accent);font-family:'Helvetica Neue',Arial,sans-serif;font-size:.78rem;line-height:1.5;}
+  .radio audio{display:block;width:100%;margin:.7rem 0;}
+  .radio summary{cursor:pointer;}
+  .radio ol{list-style:none;margin-top:.4rem;}
+  .radio button{width:100%;padding:.5rem 0;border:0;background:none;font:inherit;color:var(--accent);text-align:left;cursor:pointer;}
+  .radio button:hover{text-decoration:underline;}
+  .radio button span{display:inline-block;min-width:3.2em;color:var(--mid);}
   footer {
     margin-top: 4rem;
     padding-top: 1.5rem;
@@ -160,6 +160,7 @@
   @media print {
     body { max-width: 100%; padding: 2cm; font-size: 11pt; }
     .chapter { page-break-inside: avoid; }
+    .radio { display: none; }
   }
 </style>
 </head>
@@ -178,54 +179,31 @@
   </div>
 </div>
 
-<div class="tts-bar">
-  <button class="tts-btn" id="ttsPlay" onclick="ttsToggle()">&#9654; Kuuntele</button>
-  <button class="tts-btn" id="ttsStop" onclick="ttsStop()" disabled>&#9632; Lopeta</button>
-  <div class="tts-prog"><div class="tts-prog-inner" id="ttsPI"></div></div>
-  <span class="tts-pct" id="ttsPct">&ndash;</span>
+<div class="radio">
+  <div class="radio-head"><strong>Kuunnelma</strong> · Radio Teaterski, Odessa · 12 min 46 s · lyhennetty</div>
+  <audio id="radio" controls preload="none" src="/fiction/rikkinainen-uuni-kuunnelma.mp3"></audio>
+  <details><summary>Kohtaukset</summary>
+  <ol>
+    <li><button type="button" data-t="0.0"><span>0:00</span> Jouluaatto</button></li>
+    <li><button type="button" data-t="177.4"><span>2:57</span> Tapaninpäivä</button></li>
+    <li><button type="button" data-t="232.3"><span>3:52</span> Pöytäkirjaan kirjataan huoli</button></li>
+    <li><button type="button" data-t="278.3"><span>4:38</span> Uusivuosi</button></li>
+    <li><button type="button" data-t="302.9"><span>5:02</span> Autotallin ovi</button></li>
+    <li><button type="button" data-t="408.1"><span>6:48</span> Naapurin traktori</button></li>
+    <li><button type="button" data-t="490.2"><span>8:10</span> Pohjois-Savon oraakkeli</button></li>
+    <li><button type="button" data-t="553.0"><span>9:12</span> Mustaa kahvia</button></li>
+    <li><button type="button" data-t="701.8"><span>11:41</span> Työryhmän vastaus</button></li>
+  </ol></details>
 </div>
 <script>
-(function(){
-  var synth=window.speechSynthesis, chunks=[], idx=0, playing=false, paused=false;
-  function collect(){
-    var r=[];
-    document.querySelectorAll('.chapter h2,.chapter p').forEach(function(el){
-      var t=el.innerText.trim(); if(t) r.push(t);
-    });
-    return r.length ? r : [document.body.innerText];
-  }
-  function upd(){
-    var pct=chunks.length?Math.round(idx/chunks.length*100):0;
-    document.getElementById('ttsPI').style.width=pct+'%';
-    document.getElementById('ttsPct').textContent=pct+'%';
-  }
-  function next(){
-    if(!playing||idx>=chunks.length){ttsStop();return;}
-    upd();
-    var u=new SpeechSynthesisUtterance(chunks[idx]);
-    u.lang='fi-FI'; u.rate=0.92;
-    u.onend=function(){idx++;next();};
-    u.onerror=function(){idx++;next();};
-    synth.speak(u);
-  }
-  window.ttsToggle=function(){
-    if(!synth){alert('Puhesynteesi ei tuettu tässä selaimessa');return;}
-    if(paused){synth.resume();paused=false;document.getElementById('ttsPlay').innerHTML='⏸ Tauko';return;}
-    if(playing){synth.pause();paused=true;document.getElementById('ttsPlay').innerHTML='&#9654; Jatka';return;}
-    chunks=collect(); idx=0; playing=true; paused=false;
-    document.getElementById('ttsPlay').innerHTML='⏸ Tauko';
-    document.getElementById('ttsStop').disabled=false;
-    next();
-  };
-  window.ttsStop=function(){
-    synth.cancel(); playing=false; paused=false; idx=0; chunks=[];
-    document.getElementById('ttsPlay').innerHTML='&#9654; Kuuntele';
-    document.getElementById('ttsStop').disabled=true;
-    document.getElementById('ttsPI').style.width='0%';
-    document.getElementById('ttsPct').textContent='–';
-  };
-  window.addEventListener('beforeunload',function(){synth.cancel();});
-})();
+document.querySelectorAll('.radio button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var a=document.getElementById('radio'),t=parseFloat(b.dataset.t);
+    function go(){a.currentTime=t;}
+    if(a.readyState>0)go();else a.addEventListener('loadedmetadata',go,{once:true});
+    a.play();
+  });
+});
 </script>
 
 <div class="chapter">
