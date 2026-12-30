@@ -13,6 +13,7 @@ taso oli arvio, jota ei ollut verrattu tilastoon, ja arviot osoittautuivat
 | `luke/HAKULOKI.md` | Haun tiedot: taulukot, parametrit, statukset |
 | `audit_tuntiaineisto.csv` | TN-023:n tuntiaineisto: tuulen CF, spot, kolme kuormaprofiilia, 8 735 tuntia |
 | `luke_kalibrointi.py` | Laskenta, joka tuottaa TN-023 §03:n ja §05:n korjatut luvut |
+| `lestijarvi_vuokra.py` | CN-031 v1.4: Lestijärven voimalakohtaisen vuokran suuruusluokka tuntiaineistolla (lisätty 30.12.2026) |
 | `finlex/sml933.xml` | Laki sähkömarkkinalain muuttamisesta 933/2025, Akoma Ntoso -muodossa Finlexin avoimesta datasta |
 | `finlex/eduskunta_he45_2025_aikajana.json` | HE 45/2025 vp:n käsittelyaikajana eduskunnassa (35 vaihetta, vastaus 8.10.2025) |
 
