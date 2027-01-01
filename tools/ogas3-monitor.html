@@ -181,6 +181,12 @@ function render() {
     ${stat('RRI', s.rri == null ? 'ei laskettu' : esc(s.rri), s.rri == null ? 'vaatii luokituksen' : '')}
   </div>`;
 
+  const ft = s.finlex_taydennys;
+  if (ft)
+    h += `<p class="note">${esc(ft._note)} Haettu ${esc((ft.haettu || '').slice(0, 10))}: ${fmt(ft.n)} säädöstä, ${fmt(ft.ketjuja)} esitystä,
+      joista ${fmt(ft.ketjuja_vain_taydennyksessa)} ei ollut kaappauksessa lainkaan.
+      <a href="https://github.com/AetherContinuity/ogas3/blob/${esc(REF)}/data/finlex-taydennys/${esc(ft.file)}" style="color:var(--accent)">Täydennys</a></p>`;
+
   // Ketjut
   const counts = oc;
   h += `<h2>Päätösketjut</h2>
@@ -298,7 +304,7 @@ function renderChains() {
         ${r.eduskunta_vastaus !== undefined ? step(r.eduskunta_vastaus, r.eduskunta_vastaus ? 'vastaus ' + esc(r.eduskunta_vastaus) : 'vastaus ?') + '<span class="arrow">→</span>' : ''}
         ${step(r.saadokset.length, r.saadokset.length
           ? 'säädös ' + esc(r.saadokset.length > 3 ? `${r.saadokset[0]} … ${r.saadokset.at(-1)} (${r.saadokset.length})` : r.saadokset.join(', '))
-          : 'säädös ?')}
+          : 'säädös ?')}${r.saadokset_jalkikateen ? step(false, 'haettu jälkikäteen') : ''}
       </div></div>`).join('') : `<p class="empty">Ei osumia.</p>`)
     + (rows.length > shown ? `<button class="more" id="more">Näytä lisää (${fmt(rows.length - shown)})</button>` : '');
   const m = $('#more'); if (m) m.onclick = () => { shown += PAGE; renderChains(); };
