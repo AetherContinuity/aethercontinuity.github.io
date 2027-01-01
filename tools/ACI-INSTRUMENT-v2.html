@@ -906,16 +906,21 @@ footer{border-top:1px solid var(--rule);padding:2rem;max-width:1060px;margin:0 a
 
   <div class="v4-section" id="s18">
   <div class="shdr"><span class="snum">&sect; 18</span><span class="stit">Ajurit ja rakenne — SE1 talven huipussa ja KMA 2025 <a href="/sanasto.html#kma" title="Sanasto" style="text-decoration:none;color:var(--muted);font-size:.8em">ⓘ</a></span></div>
-  <p class="snote">Kolme ajuria, jotka muuttavat korjauskykyä vuosien aikana: <strong>SE1:n marginaali ohenee</strong> (Svk KMA 2025), <strong>CHP-kapasiteetti vähenee</strong> ja <strong>joustamaton kulutus kasvaa</strong>. Kuukausitaulukko lasketaan välimuistin kuukausisarjoista (DS 60, 124, 201, 202, 373; 15 min keskiarvot), joten se pitenee kuukausi kuukaudelta. Huipputuntitaulukko tulee ACI-Genon kuukausiajosta (<code>wem-seuranta</code>). Ei hakuja Fingridiin.</p>
+  <p class="snote">Kolme ajuria, jotka muuttavat korjauskykyä vuosien aikana: <strong>SE1:n marginaali ohenee</strong> (Svk KMA 2025:n skenaario; ei näy vielä vuoden 2026 toteumassa), <strong>CHP-kapasiteetti vähenee</strong> ja <strong>joustamaton kulutus kasvaa</strong>. Kuukausitaulukko lasketaan välimuistin kuukausisarjoista (DS 60, 124, 201, 202, 373; 15 min keskiarvot), joten se pitenee kuukausi kuukaudelta. Huipputuntitaulukko tulee ACI-Genon kuukausiajosta (<code>wem-seuranta</code>). Ei hakuja Fingridiin.</p>
   <div style="font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:.8rem 0 .3rem">Ajurit kuukausittain</div>
   <div id="ajuritTaulu" style="overflow-x:auto;font-size:.7rem">Ladataan…</div>
   <div style="font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:1rem 0 .3rem">SE1-tuonti talven kulutushuipussa</div>
   <div id="huippuTaulu" style="overflow-x:auto;font-size:.7rem">Ladataan…</div>
+  <div style="font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:1rem 0 .3rem">SE1:n oma tase: vuosi KMA 2025:n rinnalla</div>
+  <div id="se1VuosiTaulu" style="overflow-x:auto;font-size:.7rem">Ladataan…</div>
+  <div style="font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:1rem 0 .3rem">SE1:n oma kulutus ja ylijäämä kuukausittain, keskiteho</div>
+  <div id="se1KkTaulu" style="overflow-x:auto;font-size:.7rem">Ladataan…</div>
+  <p class="snote" style="font-size:.66rem"><strong>Miksi:</strong> pohjoisen uusi teollisuuskuorma näkyy SE1:n omassa kulutuksessa ennen kuin se pienentää tuontia Suomeen. Ylijäämä = tuotanto − kulutus. Lähde ENTSO-E (A65, A75, A11), ACI-Genon kuukausiajo. KMA:n luvut ovat 35 säävuoden keskiarvoja, joten yhden vuoden ero ei vahvista eikä kumoa skenaariota. Siirto on fyysinen virta, KMA:n tuntiosuus kauppavirta.</p>
   <div style="font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:1rem 0 .3rem">SE1-tuontituntien osuus: KMA 2025 ja mitattu</div>
   <div class="chart-wrap" style="height:200px"><svg id="chKMA" style="width:100%;height:100%"></svg></div>
   <p class="snote" style="font-size:.66rem">
     <strong>KMA 2025</strong> (Svenska kraftnät, Kortsiktig marknadsanalys, 3/2026): SE1→FI-nettovienti 10 / 8 / 4 / 1 / −1 TWh vuosina 2026–2030; SE1→FI-tuontituntien osuus 87 % (2026) → 43 % (2030) (s. 60); täyttä, noin 1 900 MW:n tuontia yhä noin 1 000 h vuonna 2030; SE1–FI-yhteys sitova 19,6 % ajasta 2030 (s. 62). Välivuosien osuuksia ei ole varmennettu, joten kuvassa on vain päätepisteet.<br>
-    <strong>Rajaukset:</strong> KMA on vaativa suunnitteluskenaario, ei ennuste. KMA:n osuus on vuositaso, mitatut pisteet ovat kuukausia (talvikuukausina tuontia on enemmän kuin vuoden keskimäärin), joten ne eivät ole sama suure. 1 900 MW on Fingridin ilmoittama rajan enimmäiskapasiteetti; flow-based-laskennassa tunnin kahdenvälistä kapasiteettia ei julkaista, ja fyysinen siirto voi ylittää sen (1 930 MW 15.12.2026).
+    <strong>Rajaukset:</strong> KMA on vaativa suunnitteluskenaario, ei ennuste. KMA:n osuus on vuositaso. Siihen verrataan vain mitattua vuosipistettä (vihreä ympyrä); kuukausineliöt eivät ole sama suure, koska talvikuukausina tuontia on enemmän kuin vuoden keskimäärin. 1 900 MW on Fingridin ilmoittama rajan enimmäiskapasiteetti; flow-based-laskennassa tunnin kahdenvälistä kapasiteettia ei julkaista, ja fyysinen siirto voi ylittää sen (1 930 MW 15.12.2026).
     Lähtötaso talvi 2025–26: CHP-osuus kulutuksesta 17–20 %, tarjotun ylössäädön mediaani 1 059 MW (ACI-Geno <code>tiukat-jaksot/README.md</code>; <code>rp-margin-talvi-2025-2026.json</code>).
   </p>
 </div>
@@ -1315,7 +1320,7 @@ footer{border-top:1px solid var(--rule);padding:2rem;max-width:1060px;margin:0 a
       <li><strong>Aurora Line -huomio:
 Aurora Line (400 kV, 380 km, Pyhänselkä–Messaure) otettiin käyttöön marraskuussa 2025, puolitoista kuukautta etuajassa. Fingridin mukaan rajan enimmäiskapasiteetti on nyt 1 900 MW molempiin suuntiin; käytettävissä oleva kapasiteetti vaihtelee järjestelmän tilan mukaan. WEM §12 päivitetty vastaavasti (korjattu 2026-11-16: aiemmin 2 300 MW). Aurora Line 2 on erillinen projekti, vasta selvitysvaiheessa — selvitys valmistuu 2026.
 
-SE1-vientimarginaali ei ole staattinen: Aurora Line lisäsi SE1→FI fyysistä siirtokapasiteettia, mutta SE1-alueen samanaikainen teollinen sähköistymispaine (Stegra 700 MW elektrolyysi Bodenissa, HYBRIT vetyteräs Gällivaressa) voi pitkällä aikavälillä pienentää käytettävissä olevaa vientimarginaalia erityisesti matalan hydro- ja tuulituotannon periodeina. WEM käsittelee SE1-kapasiteettia toistaiseksi eksogeenisena resurssina — malli ei diskonttaa Pohjois-Ruotsin kasvavaa omaa teollista kuormaa FS(p)- tai BCI-logiikassa. Kehitystarve tunnistettu. <strong>Tila 1.12.2026:</strong> Stegran aikataulu on epävarmempi kuin tämä teksti olettaa. Kesäkuussa 2026 kerättiin 1,4 mrd €, mutta yhtiön rahoitusvaje on nimettömien lähteiden mukaan jälleen 20–30 mrd kruunua (Bloomberg, Dagens Industri 11/2026). Ruotsin hallitus palkkasi 27.11. Greenhill & Co:n arvioimaan, tarvitaanko "laajempaa valtion osallistumista" (<a href="https://www.regeringen.se/pressmeddelanden/2026/11/regeringen-ska-analysera-behovet-av-statligt-engagemang-i-stegra/">regeringen.se 30.11.2026</a>). Viive siirtää SE1-kuorman kasvua myöhemmäksi, ja silloin Suomen tuontimarginaali pysyy lähivuosina suurempana. Se ei poista rakenteellista suuntaa.
+SE1-vientimarginaali ei ole staattinen: Aurora Line lisäsi SE1→FI fyysistä siirtokapasiteettia, mutta SE1-alueen samanaikainen teollinen sähköistymispaine (Stegra 700 MW elektrolyysi Bodenissa, HYBRIT vetyteräs Gällivaressa) voi pitkällä aikavälillä pienentää käytettävissä olevaa vientimarginaalia erityisesti matalan hydro- ja tuulituotannon periodeina. WEM käsittelee SE1-kapasiteettia toistaiseksi eksogeenisena resurssina — malli ei diskonttaa Pohjois-Ruotsin kasvavaa omaa teollista kuormaa FS(p)- tai BCI-logiikassa. Kehitystarve tunnistettu. <strong>Tila 1.12.2026:</strong> Stegran aikataulu on epävarmempi kuin tämä teksti olettaa. Kesäkuussa 2026 kerättiin 1,4 mrd €, mutta yhtiön rahoitusvaje on nimettömien lähteiden mukaan jälleen 20–30 mrd kruunua (Bloomberg, Dagens Industri 11/2026). Ruotsin hallitus palkkasi 27.11. Greenhill & Co:n arvioimaan, tarvitaanko "laajempaa valtion osallistumista" (<a href="https://www.regeringen.se/pressmeddelanden/2026/11/regeringen-ska-analysera-behovet-av-statligt-engagemang-i-stegra/">regeringen.se 30.11.2026</a>). Viive siirtää SE1-kuorman kasvua myöhemmäksi, ja silloin Suomen tuontimarginaali pysyy lähivuosina suurempana. Se ei poista rakenteellista suuntaa. <strong>Tila 31.12.2026:</strong> Fokuksen (22.12.2026) mukaan Stegran tuotannon aloitus on siirtynyt vuoteen 2028 ja rahoitusvaje on enintään noin 30 mrd kruunua; tiedot perustuvat osin nimettömiin lähteisiin, eikä yhtiön vahvistusta löytynyt (<a href="https://www.fokus.se/sticket/stegra-stegar-mot-konkurs/">Fokus</a>). LKAB siirsi Kiirunan rautasienihankkeen 2040-luvulle jo syksyllä 2024 (<a href="https://affarerinorr.se/nyheter/2024/oktober/lkab-skjuter-fram-omstallningen-i-kiruna/">Affärer i Norr</a>), siis ennen KMA 2025:tä. SE1:n oma kulutus ja ylijäämä seurataan nyt §18:ssa.
     Kehityssuunnitelma — ENTSO-E Transparency Platform (2026-07, ei viela toteutettu):
     Kaksi jo tunnistettua aukkoa voisi sulkea samalla datalahteella. (1) <strong>Nordic-laajuinen Dunkelflaute-tarkistus:</strong> WP-001:n oma Black Period -maaritelma edellyttaa "koko Pohjoismaiden samanaikaista stressia" (ks. Rakenteellinen rajoite 1 ylla), mutta WEM:n nykyinen WR-komponentti mittaa VAIN Suomen tuulivoimaa (DS 181) - se EI voi todentaa onko matala tuuli VAIN Suomessa vai koko Pohjolassa samanaikaisesti. ENTSO-E Transparency Platform tarjoaa tuulivoimatuotannon KAIKILLE Pohjoismaiden tarjousalueille (SE1-SE4, NO1-NO5, DK1-DK2) samassa formaatissa - tama mahdollistaisi AIDON Nordic-WR-komponentin (nykyisen NVE-reservaaeahaun rinnalle, ei sen tilalle). (2) <strong>SE1:n oma teollinen kuorma suoraan naikyviin:</strong> talla hetkella Stegra/HYBRIT-kuorman kasvu nakyisi WEM:ssa VAIN valillisesti, BCI:n kiristymisen kautta jalkikateen - ENTSO-E:n SE-tarjousalueen oma kulutusdata (vastaava kuin Fingridin DS 124 mutta Ruotsin puolelle) antaisi TAMAN kuorman NAKYA suoraan, ennen kuin se ehtii puristaa Suomen omaa tuontimarginaalia. Kaytannon rajoite: ENTSO-E Transparency Platform vaatii oman rekisteroidyn API-tokenin (sama secret-mallikuvio kuin Copernicus-tunnukset BEM:n NDVI-tyossa) - EI vaadi uutta infrastruktuuria. <b>Tila 2026-10-15:</b> aci-entsoe-proxy on käytössä: Nordic-WR (§11), rajasiirrot, day-ahead-hinta ja A72-vesivarannot (§01 SOURCE, FS(p)). SE-tarjousalueiden kulutus (kohta 2) ei vielä ole mukana. Flow-based-kapasiteetinlaskenta: Pohjoismaat siirtyivät NTC-menetelmästä flow-based-menetelmään 29.10.2024 (vuorokausimarkkinat), 31.10.2025 (Y-1) ja 8.4.2026 (M-1). Enimmäiskapasiteetti 1 900 MW (Fingrid) on raja-arvo, ei NTC — kaupallinen kapasiteetti lasketaan koko pohjoismaisen verkon fyysisten rajoitteiden perusteella ja voi olla tilanteesta riippuen NTC:tä korkeampi tai matalampi. TRR poistui käytöstä 25.8.2026, koska kahdenvälistä NTC:tä ei flow-based-laskennassa enää ole; tilalla on BCI (§12), joka mittaa pullonkaulan sitovuutta hintaerosta.
 
@@ -4696,7 +4701,7 @@ setInterval(init, 30 * 60 * 1000);
 // Lukee vain välimuistin kuukausisarjoja ja ACI-Genon tulostiedostoja. Ei Fingrid-hakuja.
 const WEM_SARJA = 'https://aci-wem-cache.ruotsalainen-marko.workers.dev/wem/sarja';
 const GENO_RAW = 'https://raw.githubusercontent.com/AetherContinuity/ACI-Geno';
-const KMA_SE1 = { netto_twh: {2026:10, 2027:8, 2028:4, 2029:1, 2030:-1}, tuonti_osuus: {2026:.87, 2030:.43} };
+const KMA_SE1 = { ylijaama_twh: {2026:14, 2027:10, 2028:6, 2029:2, 2030:-1}, netto_twh: {2026:10, 2027:8, 2028:4, 2029:1, 2030:-1}, tuonti_osuus: {2026:.87, 2030:.43} };
 async function loadRakenne(){
   const fmt = (v, d=0) => v==null ? '—' : v.toLocaleString('fi-FI', { minimumFractionDigits: d, maximumFractionDigits: d });
   const kk = await fetch(`${WEM_SARJA}/60/`).then(r => r.ok ? r.json() : null).catch(() => null);
@@ -4737,9 +4742,38 @@ async function loadRakenne(){
     <tr><th ${th}>talvi</th><th ${th}>huippu (UTC)</th><th ${th}>kulutus</th><th ${th}>SE1-tuonti</th><th ${th}>osuus 1 900 MW:sta</th><th ${th}>sitova</th></tr>
     ${huiput.map(h => `<tr><td ${td}>${h.talvi}${h.kuukaudet_datassa ? ' (kesken)' : ''}</td><td ${td}>${(h.huippu_utc||'').slice(0,16).replace('T',' ')}</td><td ${td}>${fmt(h.kulutus_mw)} MW</td><td ${td}>${fmt(h.se1_tuonti_mw)} MW</td><td ${td}>${fmt(h.se1_tuonti_mw/1900*100)} %</td><td ${td}>${h.sitova===true?'kyllä':h.sitova===false?'ei':'—'}</td></tr>`).join('')}
   </table>` : '<div style="color:#8b2500">Huipputunteja ei saatu.</div>';
-  drawKMA(rivit);
+  // SE1:n oma tase (2.23.0): kuukausiajon haara ensin, sitten main.
+  const TASE = 'tieto/analyysit/wem-seuranta';
+  let tase = null;
+  for (const url of [`${GENO_RAW}/wem-seuranta/${TASE}/tulokset/se1-tase.json`, `${GENO_RAW}/main/${TASE}/se1-tase.json`]) {
+    tase = await fetch(url).then(r => r.ok ? r.json() : null).catch(() => null);
+    if (tase) break;
+  }
+  renderSE1Tase(tase, fmt, th, td);
+  drawKMA(rivit, tase && tase.vuodet || {});
 }
-function drawKMA(rivit){
+function renderSE1Tase(tase, fmt, th, td){
+  const ev = document.getElementById('se1VuosiTaulu'), ek = document.getElementById('se1KkTaulu');
+  if (!tase) { ev.innerHTML = ek.innerHTML = '<div style="color:#8b2500">SE1-tasetta ei saatu.</div>'; return; }
+  const v = tase.vuodet, pros = x => x == null ? '—' : fmt(x * 100) + ' %';
+  ev.innerHTML = `<table style="border-collapse:collapse;font-family:var(--mono)">
+    <tr><th ${th}>vuosi</th><th ${th}>kulutus TWh</th><th ${th}>ylijäämä TWh</th><th ${th}>KMA</th><th ${th}>netto Suomeen TWh</th><th ${th}>KMA</th><th ${th}>tuontitunnit</th><th ${th}>KMA</th></tr>
+    ${Object.keys(v).sort().map(a => `<tr><td ${td}>${a}${v[a].kesken ? ' *' : ''}</td><td ${td}>${fmt(v[a].kulutus_twh,1)}</td><td ${td}>${fmt(v[a].ylijaama_twh,1)}</td><td ${td}>${fmt(KMA_SE1.ylijaama_twh[a])}</td><td ${td}>${fmt(v[a].netto_fi_twh,1)}</td><td ${td}>${fmt(KMA_SE1.netto_twh[a])}</td><td ${td}>${pros(v[a].fi_tuontituntien_osuus)}</td><td ${td}>${pros(KMA_SE1.tuonti_osuus[a])}</td></tr>`).join('')}
+  </table>`;
+  const o = {}; for (const r of tase.kuukaudet) o[r.kk] = r;
+  const b = Math.max(...tase.kuukaudet.map(r => +r.kk.slice(0, 4))), a = b - 1;
+  let kesken = Object.values(v).some(x => x.kesken), h = '';
+  for (let m = 1; m <= 12; m++) {
+    const mm = String(m).padStart(2, '0'), p = o[`${a}-${mm}`], q = o[`${b}-${mm}`];
+    if (!p && !q) continue;
+    if (q && q.kesken) kesken = true;
+    h += `<tr><td ${td}>${mm}${q && q.kesken ? ' *' : ''}</td>` + ['kulutus_mw', 'ylijaama_mw', 'netto_fi_mw'].map(k => `<td ${td}>${fmt(p ? p[k] : null)}</td><td ${td}>${fmt(q ? q[k] : null)}</td>`).join('') + '</tr>';
+  }
+  ek.innerHTML = `<table style="border-collapse:collapse;font-family:var(--mono)">
+    <tr><th ${th}>kk</th>${['kulutus', 'ylijäämä', 'netto Suomeen'].map(k => `<th ${th}>${k} ${a}</th><th ${th}>${b}</th>`).join('')}</tr>${h}
+  </table><div style="color:var(--muted);font-size:.62rem;margin-top:.2rem">MW, UTC-kuukaudet.${kesken ? ' * kuukausi tai vuosi kesken.' : ''} Haettu ${tase.haettu_utc.slice(0, 10)}.</div>`;
+}
+function drawKMA(rivit, vuodet = {}){
   const svg = document.getElementById('chKMA'); if (!svg) return;
   const W = svg.clientWidth || 600, H = svg.clientHeight || 200, L = 40, R = 10, T = 10, B = 24;
   const x0 = Date.UTC(2026, 0, 1), x1 = Date.UTC(2031, 0, 1);
@@ -4754,13 +4788,17 @@ function drawKMA(rivit){
     const [yy, mm] = r.m.split('-').map(Number), ms = Date.UTC(yy, mm - 1, 15);
     g += `<rect x="${X(ms)-3.5}" y="${Y(r.tuonti)-3.5}" width="7" height="7" fill="#2d5016"/><text x="${X(ms)+6}" y="${Y(r.tuonti)+12}" font-size="9" fill="#2d5016">${r.m} ${Math.round(r.tuonti*100)} %</text>`;
   }
-  g += `<text x="${W-R}" y="${T+8}" font-size="9" text-anchor="end" fill="#999">● KMA vuositaso · ■ mitattu kuukausi</text>`;
+  for (const a of Object.keys(vuodet)) if (+a >= 2026 && +a <= 2030) {
+    const ms = Date.UTC(+a, 6, 1), o = vuodet[a].fi_tuontituntien_osuus;
+    g += `<circle cx="${X(ms)}" cy="${Y(o)}" r="4" fill="#2d5016"/><text x="${X(ms)+6}" y="${Y(o)+24}" font-size="9" fill="#2d5016">mitattu ${Math.round(o*100)} %</text>`;
+  }
+  g += `<text x="${W-R}" y="${T+8}" font-size="9" text-anchor="end" fill="#999">● KMA ja mitattu vuosi · ■ mitattu kuukausi</text>`;
   svg.innerHTML = g;
 }
 
 // ── Version & build stamp ─────────────────────────────────────────────────────
-const WEM_VERSION = '2.22.0';
-const WEM_BUILD   = '2026-12-21e'; // päivitä aina kun teet muutoksia
+const WEM_VERSION = '2.23.0';
+const WEM_BUILD   = '2026-12-31a'; // päivitä aina kun teet muutoksia
 // HUOM (2026-07-08): WEM_VERSION oli aiemmin kiinteasti '2.7.2' vaikka
 // changelog listasi jo muutoksia versioihin 2.7.3-2.7.5 asti, ja nama
 // ominaisuudet (persistenssipreemio, DS 188 Loviisa-korjaus, NTC-korjaus)
