@@ -98,7 +98,7 @@ td.n{font-family:var(--mono);text-align:right;white-space:nowrap}
     havaittu tila: <em>säädös vahvistettu</em> kun Finlexin säädöksen esitöissä viitataan esitykseen;
     <em>eduskunta päättänyt</em> kun eduskunnan vastaus on annettu (vastaus voi olla myös hylkäävä, joten tämä ei
     tarkoita hyväksyttyä); <em>äänestetty</em> kun täysistuntoäänestys on löytynyt; <em>eduskunnassa</em> kun
-    käsittelyvaiheita on mutta vastausta ei vielä; ja muuten <em>määrittämätön</em> — ei koskaan “hylätty” pelkän
+    käsittelymerkintöjä on mutta vastausta ei vielä; ja muuten <em>määrittämätön</em> — ei koskaan “hylätty” pelkän
     puuttuvan tiedon perusteella. Äänestyshaun “ei tietuetta” ei tarkoita ettei äänestetty: hyväksyminen ilman äänestystä ja kesken
     oleva käsittely näyttävät samalta.<br><br>
     <strong>Nosto seurantaan</strong> avaa GitHub-lomakkeen. Nostot käsitellään automaattisesti vain avustajilta;
@@ -293,7 +293,7 @@ function renderChains() {
       <div class="steps">
         ${step(r.hankkeet.length, r.hankkeet.length ? 'hanke ' + esc(r.hankkeet.join(', ')) : 'hanke ?')}<span class="arrow">→</span>
         ${r.vaikuttajat && r.vaikuttajat.length ? step(true, 'vaikuttajia ' + fmt(r.vaikuttajat.length)) + '<span class="arrow">→</span>' : ''}
-        ${step(r.eduskunta_vaiheet, r.eduskunta_vaiheet ? 'käsittely ' + fmt(r.eduskunta_vaiheet) + ' vaihetta' : 'käsittely ?')}<span class="arrow">→</span>
+        ${step(r.eduskunta_vaiheet, r.eduskunta_vaiheet ? 'käsittely ' + fmt(r.eduskunta_vaiheet) + ' merkintää' + (r.eduskunta_eri_vaiheita ? ' / ' + fmt(r.eduskunta_eri_vaiheita) + ' eri vaihetta' : '') : 'käsittely ?')}<span class="arrow">→</span>
         ${step(r.aanestykset, r.aanestykset ? 'äänestyksiä ' + fmt(r.aanestykset) : 'äänestys ?')}<span class="arrow">→</span>
         ${r.eduskunta_vastaus !== undefined ? step(r.eduskunta_vastaus, r.eduskunta_vastaus ? 'vastaus ' + esc(r.eduskunta_vastaus) : 'vastaus ?') + '<span class="arrow">→</span>' : ''}
         ${step(r.saadokset.length, r.saadokset.length
