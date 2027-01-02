@@ -1,5 +1,6 @@
 // WEM:n muutosloki, uusin ensin. Jaettu: ACI-INSTRUMENT-v2.html (versiomerkin title) ja wem-historia.html.
 window.WEM_CHANGES = [
+  '2.23.1: §18 lukuohje: Aurora Linen kapasiteettimuutos (11/2025) ja kylmä alkuvuosi 2026 estävät vuosien 2025 ja 2026 lukemisen tuonnin trendinä; SE1:n kulutuksen muutos annetaan lämpötilakorjattuna (ACI-Geno, se1_lampokorjaus.py). Ei mittarimuutosta.',
   '2.23.0: §18 SE1:n oma tase ENTSO-E:stä (A65, A75, A11): vuositaulukko KMA 2025:n rinnalla (ylijäämä, netto Suomeen, tuontitunnit) ja kuukausitaulukko edelliseen vuoteen verrattuna. Syy: uusi teollisuuskuorma näkyy SE1:n kulutuksessa ennen tuontia Suomeen, ja KMA:n vuositasoa verrattiin aiemmin vain kuukausiin. Data ACI-Genon kuukausiajosta (se1_tase.py). Stegran ja LKAB:n tila päivitetty 31.12.2026. Ei mittarimuutosta.',
   '2.22.0: §14 uusi kortti "mFRR-tuonti tiukoilla varteilla" (DS 381, mFRR-energian nettovienti/-tuonti): keskimääräinen nettotuonti niillä varteilla, joilla RP_margin < 40 %, ja koko W72:ssa. Syy: RP_margin (DS 373/342) mittaa vain suomalaisten osapuolten tarjouksia, joten matala kotimainen marginaali voi olla tuonnilla paikattu tai paikkaamaton. Sama luku DURATION-rivillä. DS 381 välimuistissa (aci-fingrid-acquisition PR #9).',
   '2.21.1: Linkit sanastoon (/sanasto.html): navigaatio, viisikysymyskortti, §14 ja §18.',
