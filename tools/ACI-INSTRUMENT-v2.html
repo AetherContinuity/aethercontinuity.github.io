@@ -916,6 +916,7 @@ footer{border-top:1px solid var(--rule);padding:2rem;max-width:1060px;margin:0 a
   <div style="font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:1rem 0 .3rem">SE1:n oma kulutus ja ylijäämä kuukausittain, keskiteho</div>
   <div id="se1KkTaulu" style="overflow-x:auto;font-size:.7rem">Ladataan…</div>
   <p class="snote" style="font-size:.66rem"><strong>Miksi:</strong> pohjoisen uusi teollisuuskuorma näkyy SE1:n omassa kulutuksessa ennen kuin se pienentää tuontia Suomeen. Ylijäämä = tuotanto − kulutus. Lähde ENTSO-E (A65, A75, A11), ACI-Genon kuukausiajo. KMA:n luvut ovat 35 säävuoden keskiarvoja, joten yhden vuoden ero ei vahvista eikä kumoa skenaariota. Siirto on fyysinen virta, KMA:n tuntiosuus kauppavirta.</p>
+  <p class="snote" style="font-size:.66rem"><strong>Lukuohje (2.1.2027):</strong> vuosien 2025 ja 2026 ero ei ole tuonnin trendi. Aurora Line nosti SE1–FI-virran huipun noin 1 300 MW:sta lähes 2 000 MW:iin marraskuun 2025 puolivälissä, ja tammi–helmikuu 2026 oli Suomessa noin 7 astetta edellisvuotta kylmempi. SE1:n kulutus on luettava lämpötilakorjattuna, jotta kylmä talvi ei näytä uudelta kuormalta: korjattu muutos 2025 → 2026 on −4,8 % (−61 MW, keskivirhe 11 MW), kun Suomessa se on +3,6 %. Syytä ei ole todennettu. Kahden vuoden kertavertailu, ei päivity kuukausiajossa (<a href="https://github.com/AetherContinuity/ACI-Geno/tree/main/tieto/analyysit/wem-seuranta">ACI-Geno: <code>se1_lampokorjaus.py</code></a>).</p>
   <div style="font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:1rem 0 .3rem">SE1-tuontituntien osuus: KMA 2025 ja mitattu</div>
   <div class="chart-wrap" style="height:200px"><svg id="chKMA" style="width:100%;height:100%"></svg></div>
   <p class="snote" style="font-size:.66rem">
@@ -4797,8 +4798,8 @@ function drawKMA(rivit, vuodet = {}){
 }
 
 // ── Version & build stamp ─────────────────────────────────────────────────────
-const WEM_VERSION = '2.23.0';
-const WEM_BUILD   = '2026-12-31a'; // päivitä aina kun teet muutoksia
+const WEM_VERSION = '2.23.1';
+const WEM_BUILD   = '2027-01-02a'; // päivitä aina kun teet muutoksia
 // HUOM (2026-07-08): WEM_VERSION oli aiemmin kiinteasti '2.7.2' vaikka
 // changelog listasi jo muutoksia versioihin 2.7.3-2.7.5 asti, ja nama
 // ominaisuudet (persistenssipreemio, DS 188 Loviisa-korjaus, NTC-korjaus)
